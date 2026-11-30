@@ -388,5 +388,82 @@ body.enter main { opacity: 0; transform: translateY(16px); }
   });
 })();
 </script>
+<style id="neo-sbar-css">
+html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 3px; }
+.neo-sbar { position: fixed; top: 0; right: 0; width: 14px; height: 100dvh; z-index: 70; opacity: 0; transition: opacity .35s ease; touch-action: none; }
+.neo-sbar.show { opacity: 1; }
+.neo-sbar i { position: absolute; top: 0; right: 2px; width: 5px; border-radius: 3px; background: rgba(255,255,255,.55); box-shadow: 0 0 8px rgba(0,0,0,.35); }
+body.gate-locked .neo-sbar { display: none; }
+</style>
+<script id="neo-sbar-js">
+(function () {
+  var bar = document.createElement('div');
+  bar.className = 'neo-sbar';
+  bar.setAttribute('aria-hidden', 'true');
+  var thumb = document.createElement('i');
+  bar.appendChild(thumb);
+  document.body.appendChild(bar);
+  var hideT = null;
+  function metrics() {
+    var doc = document.documentElement;
+    var vh = window.innerHeight;
+    var dh = Math.max(doc.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    return { vh: vh, dh: dh, max: Math.max(1, dh - vh) };
+  }
+  function upd() {
+    var m = metrics();
+    if (m.dh <= m.vh + 4) { bar.classList.remove('show'); return; }
+    var th = Math.max(36, m.vh * m.vh / m.dh);
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var top = (y / m.max) * (m.vh - th);
+    thumb.style.height = th + 'px';
+    thumb.style.transform = 'translateY(' + top + 'px)';
+  }
+  function show() {
+    upd();
+    var m = metrics();
+    if (m.dh <= m.vh + 4) return;
+    bar.classList.add('show');
+    clearTimeout(hideT);
+    hideT = setTimeout(function () { if (!drag) bar.classList.remove('show'); }, 1100);
+  }
+  window.addEventListener('scroll', show, { passive: true });
+  window.addEventListener('resize', upd);
+  var drag = null;
+  bar.addEventListener('pointerdown', function (e) {
+    var m = metrics();
+    if (m.dh <= m.vh + 4) return;
+    var th = Math.max(36, m.vh * m.vh / m.dh);
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var top = (y / m.max) * (m.vh - th);
+    drag = { startY: e.clientY, startTop: top, th: th, m: m, onThumb: e.clientY >= top && e.clientY <= top + th };
+    if (!drag.onThumb) {
+      var nt = Math.min(Math.max(e.clientY - th / 2, 0), m.vh - th);
+      drag.startTop = nt; drag.startY = e.clientY;
+      window.scrollTo(0, (nt / (m.vh - th)) * m.max);
+    }
+    bar.setPointerCapture(e.pointerId);
+    bar.classList.add('show');
+    clearTimeout(hideT);
+    e.preventDefault();
+  });
+  bar.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var nt = Math.min(Math.max(drag.startTop + (e.clientY - drag.startY), 0), drag.m.vh - drag.th);
+    window.scrollTo(0, (nt / (drag.m.vh - drag.th)) * drag.m.max);
+  });
+  function endDrag() {
+    if (!drag) return;
+    drag = null;
+    hideT = setTimeout(function () { bar.classList.remove('show'); }, 700);
+  }
+  bar.addEventListener('pointerup', endDrag);
+  bar.addEventListener('pointercancel', endDrag);
+  upd();
+})();
+</script>
 </body>
 </html>
