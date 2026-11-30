@@ -367,7 +367,7 @@
       })();
     </script>
   <style id="pack-transitions">
-main { transition: opacity .30s ease, transform .30s ease; }
+main { transition: opacity .18s ease, transform .18s ease; }
 body.leave main { opacity: 0; transform: translateY(-14px) scale(.995); }
 body.enter main { opacity: 0; transform: translateY(16px); }
 @media (prefers-reduced-motion: reduce) { main { transition: none; } }
@@ -383,7 +383,7 @@ body.enter main { opacity: 0; transform: translateY(16px); }
     if (!href || href.indexOf('http') === 0) return;
     e.preventDefault();
     document.body.classList.add('leave');
-    setTimeout(function () { location.href = href; }, 290);
+    setTimeout(function () { location.href = href; }, 150);
   });
 })();
 </script>

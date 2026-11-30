@@ -1478,25 +1478,21 @@
       })();
 </script>
 <style id="pack-transitions">
-main { transition: opacity .30s ease, transform .30s ease; }
+main { transition: opacity .18s ease, transform .18s ease; }
 body.leave main { opacity: 0; transform: translateY(-14px) scale(.995); }
 body.enter main { opacity: 0; transform: translateY(16px); }
 @media (prefers-reduced-motion: reduce) { main { transition: none; } }
 </style>
 <style id="neo-pack">
 .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.aurora i { position: absolute; border-radius: 50%; filter: blur(64px); }
-.aurora .a1 { width: 430px; height: 430px; top: -130px; left: -110px; background: radial-gradient(circle, rgba(255,255,255,.14), transparent 65%); animation: dr1 15s ease-in-out infinite alternate; }
-.aurora .a2 { width: 390px; height: 390px; bottom: -150px; right: -120px; background: radial-gradient(circle, rgba(255,255,255,.11), transparent 65%); animation: dr2 19s ease-in-out infinite alternate; }
-.aurora .a3 { width: 300px; height: 300px; top: 42%; left: 55%; background: radial-gradient(circle, rgba(255,255,255,.08), transparent 65%); animation: dr1 23s ease-in-out infinite alternate-reverse; }
+.aurora i { position: absolute; border-radius: 50%; filter: blur(46px); }
+.aurora .a1 { width: 430px; height: 430px; top: -130px; left: -110px; background: radial-gradient(circle, rgba(255,255,255,.10), transparent 65%); animation: dr1 24s ease-in-out infinite alternate; }
+.aurora .a2 { width: 390px; height: 390px; bottom: -150px; right: -120px; background: radial-gradient(circle, rgba(255,255,255,.08), transparent 65%); animation: dr2 30s ease-in-out infinite alternate; }
 @keyframes dr1 { to { transform: translate(70px, 46px) scale(1.16); } }
 @keyframes dr2 { to { transform: translate(-64px, -52px) scale(1.12); } }
 main { position: relative; z-index: 1; }
 .rv { transition: opacity 1.05s cubic-bezier(.2,.7,.2,1), transform 1.05s cubic-bezier(.2,.7,.2,1), filter 1.05s cubic-bezier(.2,.7,.2,1); }
 .rv.pre { opacity: 0; transform: translateY(42px) scale(.965); filter: blur(10px); }
-.post-card { transform-style: preserve-3d; will-change: transform; }
-.post-card .shine { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.30), rgba(255,255,255,.06) 42%, transparent 62%); z-index: 5; }
-.post-card.tilting .shine { opacity: 1; }
 .banner picture img { transform: scale(1.14); will-change: transform; }
 .dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 4px; padding: 7px; border-radius: 999px; background: rgba(18, 21, 19, 0.72); border: 1px solid rgba(255,255,255,0.16); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
 .dock button { width: 46px; height: 46px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .25s ease, color .25s ease, transform .12s ease; }
@@ -1507,7 +1503,6 @@ main { position: relative; z-index: 1; }
 body { padding-bottom: 84px; }
 @media (prefers-reduced-motion: reduce) {
   .aurora i { animation: none; }
-  .post-card .shine { display: none; }
   .rv { transition: none; }
   .banner picture img { transform: none; }
 }
@@ -1523,7 +1518,7 @@ body { padding-bottom: 84px; }
     if (!href || href.indexOf('http') === 0) return;
     e.preventDefault();
     document.body.classList.add('leave');
-    setTimeout(function () { location.href = href; }, 290);
+    setTimeout(function () { location.href = href; }, 150);
   });
 })();
 </script>
@@ -1534,7 +1529,7 @@ body { padding-bottom: 84px; }
   var au = document.createElement('div');
   au.className = 'aurora';
   au.setAttribute('aria-hidden', 'true');
-  au.innerHTML = '<i class="a1"></i><i class="a2"></i><i class="a3"></i>';
+  au.innerHTML = '<i class="a1"></i><i class="a2"></i>';
   document.body.insertBefore(au, document.body.firstChild);
   // Count-up for the plain stats row when it scrolls into view
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
@@ -1560,29 +1555,8 @@ body { padding-bottom: 84px; }
     }, { threshold: .4 });
     io.observe(sp);
   }
-  // 3D tilt + shine on Top Posts posters
+  // Banner parallax
   if (!RM) {
-    document.querySelectorAll('.post-card').forEach(function (card) {
-      if (card.parentElement) card.parentElement.style.perspective = '950px';
-      var sh = document.createElement('i');
-      sh.className = 'shine';
-      card.appendChild(sh);
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.classList.add('tilting');
-        card.style.transition = 'transform .12s ease-out';
-        card.style.transform = 'rotateY(' + ((x - .5) * 17).toFixed(1) + 'deg) rotateX(' + ((.5 - y) * 13).toFixed(1) + 'deg) scale(1.035)';
-        card.style.setProperty('--mx', (x * 100) + '%');
-        card.style.setProperty('--my', (y * 100) + '%');
-      });
-      card.addEventListener('pointerleave', function () {
-        card.classList.remove('tilting');
-        card.style.transition = 'transform .55s cubic-bezier(.2,.8,.25,1)';
-        card.style.transform = '';
-      });
-    });
-    // Banner parallax
     var bimg = document.querySelector('.banner picture img');
     if (bimg) {
       var ticking = false;
