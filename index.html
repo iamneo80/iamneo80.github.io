@@ -763,7 +763,7 @@
       <div class="stats anim d4" id="stats" aria-label="X statistics">
         <div class="stat"><span class="num">369</span><span class="lbl">Following</span></div>
         <div class="stat"><span class="num">21K+</span><span class="lbl">Followers</span></div>
-        <div class="stat"><span class="num">215</span><span class="lbl">Posts</span></div>
+        <div class="stat"><span class="num">28</span><span class="lbl">Videos</span></div>
       </div>
 
 
@@ -777,7 +777,7 @@
       <div class="stats-plain rv" aria-label="Statistics in full">
         <span>Following <b class="pnum" data-count="369">369</b></span>
         <span>Followers <b class="pnum" data-count="21672">21672</b></span>
-        <span>Posts <b class="pnum" data-count="215">215</b></span>
+        <span>Videos <b class="pnum" data-count="28">28</b></span>
       </div>
 
 
@@ -889,7 +889,7 @@
       <section class="collections rv" aria-label="All my works">
         <h2>All my works</h2>
         <a class="coll-card c4" href="all-works.html">
-          <span class="coll-mark">27</span>
+          <span class="coll-mark">28</span>
           <span class="coll-top"><span class="coll-name">All my works</span></span>
           <span class="coll-bottom"><span class="coll-kind">Every video</span><span class="coll-open">Open</span></span>
         </a>
@@ -1010,7 +1010,7 @@
       })();
     </script>
     <script>
-      // Live X stats: following + followers + posts refresh automatically
+      // Live X stats: following + followers refresh automatically
       // from the public FxTwitter API. If the API is unreachable, the
       // built-in numbers stay.
       (function () {
@@ -1021,13 +1021,12 @@
         }
         function apply(following, followers, posts) {
           var cardNums = document.querySelectorAll(".stats .stat .num");
-          if (cardNums.length >= 3) { cardNums[0].textContent = abbrev(following); cardNums[1].textContent = abbrev(followers); cardNums[2].textContent = String(posts); }
+          if (cardNums.length >= 3) { cardNums[0].textContent = abbrev(following); cardNums[1].textContent = abbrev(followers); }
           var pnums = document.querySelectorAll(".stats-plain .pnum");
           if (pnums.length >= 3) {
             pnums[0].setAttribute("data-count", following); pnums[0].textContent = String(following);
             pnums[1].setAttribute("data-count", followers); pnums[1].textContent = String(followers);
-            pnums[2].setAttribute("data-count", posts); pnums[2].textContent = String(posts);
-            setTimeout(function () { pnums[0].textContent = String(following); pnums[1].textContent = String(followers); pnums[2].textContent = String(posts); }, 1800);
+            setTimeout(function () { pnums[0].textContent = String(following); pnums[1].textContent = String(followers); }, 1800);
           }
         }
         try {
