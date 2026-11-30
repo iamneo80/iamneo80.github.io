@@ -182,6 +182,10 @@
       .search-none.show { display: block; }
 
       /* Plain stats row (no card, no button) */
+      .tot-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px auto 0; padding: 11px 16px; border-radius: 999px; background: linear-gradient(120deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04) 58%); border: 1px solid rgba(255,255,255,0.16); font-size: 13.5px; color: var(--ink); }
+      .tot-line svg { width: 15px; height: 15px; flex: 0 0 auto; }
+      .tot-line b { font-weight: 800; }
+      .tot-line .sep { color: var(--muted); }
       .stats-plain {
         display: flex;
         justify-content: space-between;
@@ -765,6 +769,7 @@
         <div class="stat"><span class="num">21K+</span><span class="lbl">Followers</span></div>
         <div class="stat"><span class="num">28</span><span class="lbl">Videos</span></div>
       </div>
+      <div class="tot-line anim d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span><b id="tot-views">8.28M</b> total views</span><span class="sep">&middot;</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg><span><b id="tot-likes">88.7K</b> total likes</span></div>
 
 
       <section class="about rv" id="about" aria-label="About" style="margin-top:36px;">
@@ -1433,6 +1438,45 @@
     })();
   </script>
   <script data-goatcounter="https://iamneo80.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+      // Total views + likes across all videos, computed live from the
+      // public FxTwitter API (same source as the rows). Built-in totals
+      // stay if anything is unreachable.
+      (function () {
+        var vEl = document.getElementById("tot-views");
+        var lEl = document.getElementById("tot-likes");
+        if (!vEl || !lEl || !window.fetch || !window.DOMParser) return;
+        function fmt(n) {
+          if (n >= 1000000) { var v = Math.round(n / 10000) / 100; return (v % 1 === 0 ? v.toFixed(0) : String(v)) + "M"; }
+          if (n >= 1000) { var k = Math.round(n / 100) / 10; return (k % 1 === 0 ? k.toFixed(0) : String(k)) + "K"; }
+          return String(n);
+        }
+        fetch("all-works.html").then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var seen = {}, ids = [];
+          var links = doc.querySelectorAll('a[href*="/status/"]');
+          for (var i = 0; i < links.length; i++) {
+            var m = /status\/(\d+)/.exec(links[i].getAttribute("href") || "");
+            if (m && !seen[m[1]]) { seen[m[1]] = 1; ids.push(m[1]); }
+          }
+          if (!ids.length) return;
+          var tv = 0, tl = 0, done = 0, got = 0;
+          ids.forEach(function (id) {
+            fetch("https://api.fxtwitter.com/iamneo80/status/" + id)
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                var t = d && d.tweet;
+                if (t) { if (typeof t.views === "number") tv += t.views; if (typeof t.likes === "number") tl += t.likes; got++; }
+              })
+              .catch(function () {})
+              .then(function () {
+                done++;
+                if (done === ids.length && got > 0) { vEl.textContent = fmt(tv); lEl.textContent = fmt(tl); }
+              });
+          });
+        }).catch(function () {});
+      })();
+</script>
 <style id="xmas-flakes">
 .flk { position: absolute; color: #ffffff; pointer-events: none; z-index: 2; }
 .flk svg { display: block; width: 100%; height: 100%; }
