@@ -379,6 +379,7 @@ body.enter main { opacity: 0; transform: translateY(16px); }
 (function () {
   document.body.classList.add('enter');
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('enter'); }); });
+  window.addEventListener('pageshow', function () { document.body.classList.remove('leave'); document.body.classList.remove('enter'); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href$=".html"]');
     if (!a) return;

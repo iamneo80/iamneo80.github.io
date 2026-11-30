@@ -1494,13 +1494,6 @@ main { position: relative; z-index: 1; }
 .rv { transition: opacity 1.05s cubic-bezier(.2,.7,.2,1), transform 1.05s cubic-bezier(.2,.7,.2,1), filter 1.05s cubic-bezier(.2,.7,.2,1); }
 .rv.pre { opacity: 0; transform: translateY(42px) scale(.965); filter: blur(10px); }
 .banner picture img { transform: scale(1.14); will-change: transform; }
-.dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 4px; padding: 7px; border-radius: 999px; background: rgba(18, 21, 19, 0.72); border: 1px solid rgba(255,255,255,0.16); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
-.dock button { width: 46px; height: 46px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .25s ease, color .25s ease, transform .12s ease; }
-.dock button svg { width: 22px; height: 22px; }
-.dock button.on { background: #ffffff; color: #0a0c0b; }
-.dock button:active { transform: scale(.9); }
-.newtoast { bottom: 92px; }
-body { padding-bottom: 84px; }
 @media (prefers-reduced-motion: reduce) {
   .aurora i { animation: none; }
   .rv { transition: none; }
@@ -1511,6 +1504,7 @@ body { padding-bottom: 84px; }
 (function () {
   document.body.classList.add('enter');
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('enter'); }); });
+  window.addEventListener('pageshow', function () { document.body.classList.remove('leave'); document.body.classList.remove('enter'); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href$=".html"]');
     if (!a) return;
@@ -1568,27 +1562,6 @@ body { padding-bottom: 84px; }
       window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
       upd();
     }
-  }
-  // Bottom app dock
-  var d = document.createElement('nav');
-  d.className = 'dock';
-  d.setAttribute('aria-label', 'Quick navigation');
-  d.innerHTML = '<button type="button" data-t="top" class="on" aria-label="Home">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>' + '</button><button type="button" data-t="posts" aria-label="Top Posts">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1.2-3.8C16.5 7.5 15.5 9 14.5 9 14 7 13.5 4.8 12 3z"/><path d="M9.5 13.5A2.8 2.8 0 0 0 12 21a2.8 2.8 0 0 0 2.5-7.5"/></svg>' + '</button><button type="button" data-t="collections" aria-label="Collections">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>' + '</button><button type="button" data-t="about" aria-label="About">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>' + '</button>';
-  document.body.appendChild(d);
-  function setOn(t) { d.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-t') === t); }); }
-  d.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    var t = b.getAttribute('data-t');
-    setOn(t);
-    if (t === 'top') { window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
-    var el = document.getElementById(t);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 14, behavior: RM ? 'auto' : 'smooth' });
-  });
-  if (window.IntersectionObserver) {
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) setOn(en.target.id); });
-    }, { rootMargin: '-38% 0px -52% 0px' });
-    ['posts', 'collections', 'about'].forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
   }
 })();
 </script>
