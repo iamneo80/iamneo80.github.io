@@ -362,5 +362,26 @@
         }, { passive: true });
       })();
     </script>
-  </body>
+  <style id="pack-transitions">
+main { transition: opacity .30s ease, transform .30s ease; }
+body.leave main { opacity: 0; transform: translateY(-14px) scale(.995); }
+body.enter main { opacity: 0; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) { main { transition: none; } }
+</style>
+<script id="pack-transitions-js">
+(function () {
+  document.body.classList.add('enter');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('enter'); }); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href$=".html"]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href.indexOf('http') === 0) return;
+    e.preventDefault();
+    document.body.classList.add('leave');
+    setTimeout(function () { location.href = href; }, 290);
+  });
+})();
+</script>
+</body>
 </html>
