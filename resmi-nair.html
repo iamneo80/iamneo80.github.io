@@ -109,6 +109,7 @@
     </style>
       <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#060807" />
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('neo-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 </head>
   <body>
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Age verification">
@@ -124,7 +125,13 @@
       </div>
     </div>
     <main>
-      <div class="topbar"><a class="back" href="index.html">Back</a><button type="button" class="searchbtn" id="searchBtn" aria-label="Search videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button></div>
+      <div class="topbar"><a class="back" href="index.html">Back</a><button class="gtoggle" id="themeToggle" type="button" aria-label="Toggle theme">
+        <span class="ticon sun-i"><svg viewBox="0 0 24 24"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-15.5v2.7m0 15.6v2.7M1.5 12h2.7m15.6 0h2.7M4.6 4.6l1.9 1.9m11 11 1.9 1.9m0-14.8-1.9 1.9m-11 11-1.9 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="tlabel" id="themeLabel">Dark</span>
+        <span class="ticon moon-i"><svg viewBox="0 0 24 24"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1z"/></svg></span>
+        <span class="tlens"></span>
+      </button>
+      <button type="button" class="searchbtn" id="searchBtn" aria-label="Search videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button></div>
       <h1>Resmi Nair<span class="dot">.</span></h1>
       <p class="sub">Collection</p>
       <div class="search" hidden>
@@ -465,5 +472,94 @@ body.gate-locked .neo-sbar { display: none; }
   upd();
 })();
 </script>
+
+<style id="chrome-theme">
+:root{--bg:#060607;--ink:#f5f5f7;--muted:rgba(238,238,242,.55);--glass:rgba(255,255,255,.045);--glass-border:rgba(255,255,255,.12)}
+body{background-color:#060607!important;background-image:radial-gradient(120% 52% at 50% -6%,#1a1b20 0%,#060607 55%)!important;background-attachment:fixed!important;transition:background-color .5s ease,color .5s ease}
+html[data-theme="light"]{--bg:#e9e9ed;--ink:#16161a;--muted:rgba(22,22,32,.56);--glass:rgba(255,255,255,.55);--glass-border:rgba(22,22,32,.10)}
+html[data-theme="light"] body{background-color:#e9e9ed!important;background-image:radial-gradient(120% 52% at 50% -6%,#ffffff 0%,#e9e9ed 55%)!important;color:#16161a!important}
+/* glass toggle (pin reference) */
+.gtoggle{display:flex;align-items:center;justify-content:space-between;width:110px;height:44px;padding:0 5px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:#151517;cursor:pointer;box-shadow:inset 0 2px 8px rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.22);transition:background-color .5s ease,border-color .5s ease;position:relative;overflow:visible;flex:none;color:#f5f5f7}
+html[data-theme="light"] .gtoggle{background:#d9d9df;border-color:rgba(22,22,32,.08);color:#16161a}
+.gtoggle .tlabel{position:absolute;top:50%;transform:translateY(-50%);left:15px;font-size:13.5px;font-weight:600;color:rgba(238,238,242,.55);letter-spacing:.02em;z-index:1;transition:all .4s ease}
+html[data-theme="light"] .gtoggle .tlabel{left:auto;right:15px;color:rgba(22,22,32,.56)}
+.gtoggle .ticon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;z-index:3;flex:none;position:relative;transition:width .45s ease,opacity .3s ease;overflow:hidden}
+.gtoggle .ticon svg{width:16px;height:16px;fill:rgba(238,238,242,.38);color:rgba(238,238,242,.38);transition:all .4s ease}
+.gtoggle .sun-i svg{fill:none}
+.gtoggle .sun-i{opacity:0;width:0}
+html[data-theme="light"] .gtoggle .sun-i{opacity:1;width:34px}
+html[data-theme="light"] .gtoggle .moon-i{opacity:0;width:0}
+.gtoggle .moon-i svg{fill:#f5f5f7;filter:drop-shadow(0 0 18px rgba(255,255,255,.35))}
+html[data-theme="light"] .gtoggle .moon-i svg{fill:rgba(22,22,32,.38);filter:none}
+html[data-theme="light"] .gtoggle .sun-i svg{color:#16161a}
+.gtoggle .tlens{position:absolute;top:50%;left:-5px;width:54px;height:54px;margin-top:-27px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.30),rgba(255,255,255,.06) 62%);border:1px solid rgba(255,255,255,.42);-webkit-backdrop-filter:blur(5px) saturate(170%);backdrop-filter:blur(5px) saturate(170%);box-shadow:0 12px 26px rgba(0,0,0,.38),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -9px 15px rgba(255,255,255,.09);transform:translateX(65px);transition:transform .6s cubic-bezier(.34,1.35,.64,1),background-color .5s ease,border-color .5s ease}
+html[data-theme="light"] .gtoggle .tlens{transform:translateX(0);border-color:rgba(22,22,32,.16);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9),rgba(255,255,255,.28) 62%);box-shadow:0 12px 26px rgba(30,30,50,.22),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -9px 15px rgba(255,255,255,.35)}
+.banner-tools .gtoggle{margin-left:auto}
+.topbar .gtoggle{margin-left:auto}
+/* chrome + liquid buttons */
+.latest-watch,.cta .btn:first-child,.sheet-go,.newtoast-watch,.gate-yes,.gate .yes{background:linear-gradient(180deg,#ffffff 0%,#ccd0d9 42%,#f8f9fb 54%,#a3a8b4 100%)!important;color:#0b0b0d!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -7px 11px rgba(0,0,0,.20),0 14px 28px rgba(0,0,0,.45)!important;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.34,1.8,.64,1),box-shadow .3s ease!important}
+html[data-theme="light"] .latest-watch,html[data-theme="light"] .cta .btn:first-child,html[data-theme="light"] .sheet-go,html[data-theme="light"] .newtoast-watch,html[data-theme="light"] .gate-yes,html[data-theme="light"] .gate .yes{background:linear-gradient(180deg,#45454e,#121215 58%,#1e1e23)!important;color:#fff!important;border-color:rgba(22,22,32,.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -9px 15px rgba(0,0,0,.6),0 14px 28px rgba(30,30,50,.25)!important}
+.latest-watch:active,.cta .btn:active,.sheet-go:active,.newtoast-watch:active{transform:scale(.93)!important}
+.latest-watch::after,.cta .btn:first-child::after,.sheet-go::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:chrShine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes chrShine{0%,55%{left:-90%}88%,100%{left:170%}}
+#share-btn,.coll-open,.to-top,.back,.sort-btn2,.savedbtn{background:linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.045))!important;border:1px solid rgba(255,255,255,.34)!important;color:var(--ink)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(255,255,255,.05),0 8px 18px rgba(0,0,0,.28)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .3s cubic-bezier(.34,1.8,.64,1)!important}
+html[data-theme="light"] #share-btn,html[data-theme="light"] .coll-open,html[data-theme="light"] .to-top,html[data-theme="light"] .back,html[data-theme="light"] .sort-btn2,html[data-theme="light"] .savedbtn{background:linear-gradient(165deg,rgba(255,255,255,.85),rgba(255,255,255,.45))!important;border-color:rgba(22,22,32,.22)!important;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(30,30,50,.14)!important}
+#share-btn:active,.coll-open:active,.to-top:active,.back:active,.sort-btn2:active,.savedbtn:active{transform:scale(.93)!important}
+/* gradient silver headings */
+h1{background:linear-gradient(180deg,#ffffff 20%,#b7bbc6 90%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html[data-theme="light"] h1{background:linear-gradient(180deg,#2a2a30 20%,#767b87 90%);-webkit-background-clip:text;background-clip:text}
+/* light surfaces */
+html[data-theme="light"] .stats,html[data-theme="light"] .about-card,html[data-theme="light"] .latest-slider,html[data-theme="light"] .coll-card,html[data-theme="light"] .tot-line,html[data-theme="light"] .gate-card,html[data-theme="light"] .item,html[data-theme="light"] .pmodal-card{background:rgba(255,255,255,.6)!important;border-color:rgba(22,22,32,.10)!important;color:#16161a!important;box-shadow:0 24px 48px rgba(30,30,50,.13),inset 0 1px 0 rgba(255,255,255,.8)!important}
+html[data-theme="light"] .menu,html[data-theme="light"] .gs-panel,html[data-theme="light"] .newtoast,html[data-theme="light"] .sheet,html[data-theme="light"] .sort-pop{background:rgba(250,250,252,.94)!important;border-color:rgba(22,22,32,.10)!important;color:#16161a!important}
+html[data-theme="light"] .a1,html[data-theme="light"] .a2{opacity:.3!important}
+html[data-theme="light"] .sbar i{background:rgba(20,20,30,.4)!important}
+html[data-theme="light"] .nm,html[data-theme="light"] .latest-title,html[data-theme="light"] .coll-name{color:#16161a!important}
+html[data-theme="light"] .meta,html[data-theme="light"] .coll-kind,html[data-theme="light"] .sub{color:rgba(22,22,32,.56)!important}
+html[data-theme="light"] .coll-mark{color:#16161a!important}
+html[data-theme="light"] .ic{background:rgba(255,255,255,.65)!important;border-color:rgba(22,22,32,.14)!important;color:#16161a!important}
+html[data-theme="light"] .searchbtn,html[data-theme="light"] .icon-btn{background:rgba(255,255,255,.6)!important;border-color:rgba(22,22,32,.14)!important;color:#16161a!important}
+html[data-theme="light"] .save{color:rgba(22,22,32,.6)!important}
+html[data-theme="light"] .sort-opt{color:#16161a!important}
+</style>
+
+<style id="chrome-sub">
+.item{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .4s ease}
+.item:active{transform:scale(.985)}
+.ic{background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.3)}
+</style>
+
+<script id="chrome-js">
+(function(){
+  var root=document.documentElement, lbl=document.getElementById('themeLabel');
+  function apply(t){ root.setAttribute('data-theme',t); if(lbl) lbl.textContent = t==='light' ? 'Light' : 'Dark'; try{localStorage.setItem('neo-theme',t);}catch(e){} }
+  apply(root.getAttribute('data-theme')||'dark');
+  var tg=document.getElementById('themeToggle');
+  if(tg) tg.addEventListener('click',function(){ apply(root.getAttribute('data-theme')==='light'?'dark':'light'); });
+})();
+</script>
+
+
+<style id="chrome-fix">
+html[data-theme="light"] section h2{color:#16161a!important}
+html[data-theme="light"] .kicker{color:rgba(22,22,32,.55)!important}
+html[data-theme="light"] .latest-label{color:rgba(22,22,32,.55)!important}
+html[data-theme="light"] .latest-play{background:rgba(255,255,255,.75)!important;border-color:rgba(22,22,32,.16)!important}
+html[data-theme="light"] .latest-play svg{fill:#16161a!important;color:#16161a!important}
+html[data-theme="light"] .post-card,html[data-theme="light"] .tp-title-in,html[data-theme="light"] .post-meta,html[data-theme="light"] .post-meta .view{color:#ffffff!important}
+html[data-theme="light"] .tagline{color:rgba(22,22,32,.6)!important}
+.topbar{gap:10px}
+.topbar .searchbtn{flex:none}
+.banner-tools{gap:10px}
+.banner-tools .icon-btn{flex:none}
+html[data-theme="light"] .ic svg{color:#16161a!important;fill:#16161a!important}
+html[data-theme="light"] .save svg,html[data-theme="light"] .save svg *{stroke:rgba(22,22,32,.75)!important}
+
+@media (min-width:960px){
+  main{max-width:1080px!important}
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .list .none{grid-column:1/-1}
+}
+</style>
+
 </body>
 </html>
