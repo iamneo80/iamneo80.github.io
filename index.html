@@ -749,6 +749,16 @@
   .coll-grid .coll-card.open .f-cards img:nth-child(3){transform:translate(42px,-38px) rotate(10deg)}
 }
 .coll-card[href="others.html"]::before{display:none!important}
+.coll-card::before{display:none!important}
+.coll-card,.coll-card .f-front{border-radius:24px!important}
+@media (min-width:960px){
+  .about-card{font-size:18px!important;line-height:1.7!important;padding:26px 30px!important}
+  .about-card p{max-width:62ch}
+}
+@media (max-width:959px){
+  .coll-grid .coll-card{min-height:134px}
+  .coll-grid .coll-top{left:14px!important;bottom:56px!important}
+}
 </style>
 </head>
   <body>
@@ -1804,7 +1814,7 @@ html[data-theme="light"] .f-front{background:linear-gradient(165deg,rgba(255,255
     });
     flakes.forEach(function(f){ front.appendChild(f); });
     var kind=front.querySelector('.coll-kind');
-    if(kind && count) kind.textContent = kind.textContent + ' \u00B7 ' + count + ' ' + unit;
+    if(kind && count) kind.textContent = count + ' ' + unit;
     card.appendChild(cards); card.appendChild(front);
   });
 })();
