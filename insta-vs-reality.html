@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <style>
-      :root { --bg: #060807; --ink: #f2f5f2; --muted: #93a197; --green: #ffffff; --glass: rgba(255,255,255,0.05); --glass-border: rgba(255,255,255,0.1); }
+      :root { --bg: #101014; --ink: #f2f5f2; --muted: #93a197; --green: #ffffff; --glass: rgba(255,255,255,0.05); --glass-border: rgba(255,255,255,0.1); }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
       body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -109,7 +109,39 @@
     </style>
       <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#060807" />
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('neo-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
+
+
+<style id="motion-bg">
+.aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: linear-gradient(168deg, #15151a 0%, #0d0d10 46%, #16161c 100%); }
+.aurora i { position: absolute; border-radius: 50%; will-change: transform; }
+.aurora .a1 { width: 520px; height: 520px; top: -160px; left: -130px; background: radial-gradient(circle, rgba(255,255,255,.13), transparent 65%); animation: dr1 26s ease-in-out infinite alternate; }
+.aurora .a2 { width: 460px; height: 460px; bottom: -170px; right: -130px; background: radial-gradient(circle, rgba(255,255,255,.10), transparent 65%); animation: dr2 34s ease-in-out infinite alternate; }
+.aurora .a3 { width: 640px; height: 640px; top: 34%; left: 46%; background: radial-gradient(circle, rgba(255,255,255,.065), transparent 65%); animation: dr3 42s ease-in-out infinite alternate; }
+.aurora .sheen { border-radius: 0; width: 170%; height: 130%; top: -15%; left: -35%; background: linear-gradient(112deg, transparent 32%, rgba(255,255,255,.038) 48%, rgba(255,255,255,.012) 54%, transparent 68%); animation: drSheen 38s ease-in-out infinite alternate; }
+@keyframes dr1 { to { transform: translate(72px, 48px) scale(1.16); } }
+@keyframes dr2 { to { transform: translate(-66px, -54px) scale(1.13); } }
+@keyframes dr3 { to { transform: translate(-88px, -40px) scale(1.1); } }
+@keyframes drSheen { to { transform: translateX(7%) rotate(.6deg); } }
+@media (prefers-reduced-motion: reduce) { .aurora i { animation: none !important; } }
+main { position: relative; z-index: 1; }
+.topbar { position: relative; z-index: 2; }
+</style>
+<script id="motion-bg-js">
+document.addEventListener('DOMContentLoaded', function () { var au = document.createElement('div'); au.className = 'aurora'; au.setAttribute('aria-hidden', 'true'); au.innerHTML = '<i class="a1"></i><i class="a3"></i><i class="sheen"></i><i class="a2"></i>'; document.body.insertBefore(au, document.body.firstChild); });
+</script>
+
+<style id="glass-ui-pack">
+.item{
+  background:linear-gradient(155deg,rgba(255,255,255,.095),rgba(255,255,255,.032) 55%,rgba(255,255,255,.055))!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 14px 28px rgba(0,0,0,.32)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.topbar .back,.topbar .searchbtn,.sort-btn2,#savedBtn{
+  background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.05))!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 22px rgba(0,0,0,.30)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+</style>
 </head>
   <body>
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Age verification">
@@ -125,12 +157,7 @@
       </div>
     </div>
     <main>
-      <div class="topbar"><a class="back" href="index.html">Back</a><button class="gtoggle" id="themeToggle" type="button" aria-label="Toggle theme">
-        <span class="ticon sun-i"><svg viewBox="0 0 24 24"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-15.5v2.7m0 15.6v2.7M1.5 12h2.7m15.6 0h2.7M4.6 4.6l1.9 1.9m11 11 1.9 1.9m0-14.8-1.9 1.9m-11 11-1.9 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="tlabel" id="themeLabel">Dark</span>
-        <span class="ticon moon-i"><svg viewBox="0 0 24 24"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1z"/></svg></span>
-        <span class="tlens"></span>
-      </button>
+      <div class="topbar"><a class="back" href="index.html">Back</a>
       <button type="button" class="searchbtn" id="searchBtn" aria-label="Search videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button></div>
       <h1>Insta vs Reality<span class="dot">.</span></h1>
       <p class="sub">Collection</p>
@@ -524,15 +551,7 @@ html[data-theme="light"] .sort-opt{color:#16161a!important}
 .ic{background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.3)}
 </style>
 
-<script id="chrome-js">
-(function(){
-  var root=document.documentElement, lbl=document.getElementById('themeLabel');
-  function apply(t){ root.setAttribute('data-theme',t); if(lbl) lbl.textContent = t==='light' ? 'Light' : 'Dark'; try{localStorage.setItem('neo-theme',t);}catch(e){} }
-  apply(root.getAttribute('data-theme')||'dark');
-  var tg=document.getElementById('themeToggle');
-  if(tg) tg.addEventListener('click',function(){ apply(root.getAttribute('data-theme')==='light'?'dark':'light'); });
-})();
-</script>
+
 
 
 <style id="chrome-fix">
