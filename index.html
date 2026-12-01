@@ -1728,7 +1728,7 @@ html[data-theme="light"] section h2::after{background:linear-gradient(90deg,rgba
 .coll-card.open .f-cards img:nth-child(1){transform:translate(-54px,-48px) rotate(-11deg)}
 .coll-card.open .f-cards img:nth-child(2){transform:translate(0,-58px) rotate(0deg)}
 .coll-card.open .f-cards img:nth-child(3){transform:translate(54px,-48px) rotate(11deg)}
-@media (hover:hover) and (pointer:fine){.coll-card:hover .f-cards img:nth-child(1){transform:translate(-54px,-48px) rotate(-11deg)}.coll-card:hover .f-cards img:nth-child(2){transform:translate(0,-58px) rotate(0deg)}.coll-card:hover .f-cards img:nth-child(3){transform:translate(54px,-48px) rotate(11deg)}}
+
 .f-front{position:absolute;left:0;right:0;bottom:0;height:78px;z-index:2;border-radius:0 0 24px 24px;background:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.045));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-top:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 -12px 30px rgba(0,0,0,.25);overflow:hidden}
 html[data-theme="light"] .f-front{background:linear-gradient(165deg,rgba(255,255,255,.78),rgba(255,255,255,.42));border-top-color:rgba(22,22,32,.12)}
 .f-front .coll-top{position:absolute;left:20px;bottom:32px}
@@ -1779,9 +1779,10 @@ document.addEventListener('click',function(e){
   var card=e.target && e.target.closest ? e.target.closest('.coll-card') : null;
   if(!card) return;
   if(!card.querySelector('.f-cards')) return;
-  if(!card.classList.contains('open')){ e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
-    document.querySelectorAll('.coll-card.open').forEach(function(c){ c.classList.remove('open'); });
-    card.classList.add('open'); }
+  e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+  var wasOpen=card.classList.contains('open');
+  document.querySelectorAll('.coll-card.open').forEach(function(c){ c.classList.remove('open'); });
+  if(!wasOpen) card.classList.add('open');
 },true);
 </script>
 
