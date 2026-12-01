@@ -142,6 +142,34 @@ document.addEventListener('DOMContentLoaded', function () { var au = document.cr
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 22px rgba(0,0,0,.30)!important;
   -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 </style>
+
+<style id="gate-modern">
+/* Age gate — Glass Rise (Neo picked sample A, 2026-12-02) */
+.gate{animation:gateBgIn .9s ease backwards}
+@keyframes gateBgIn{from{opacity:0}to{opacity:1}}
+.gate-card{animation:gateRise 1s cubic-bezier(.3,1.35,.35,1) .1s backwards!important;transition:transform .45s ease,filter .45s ease,opacity .45s ease}
+@keyframes gateRise{from{opacity:0;transform:translateY(46px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.gate-card>*{animation:gateSt .6s cubic-bezier(.22,1,.36,1) backwards}
+.gate-card>*:nth-child(1){animation-delay:.38s}
+.gate-card>*:nth-child(2){animation-delay:.5s}
+.gate-card>*:nth-child(3){animation-delay:.6s}
+.gate-card>*:nth-child(4){animation-delay:.74s}
+.gate-card>*:nth-child(5){animation-delay:.88s}
+.gate-card>.gate-btns{animation:none!important}
+@keyframes gateSt{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.gate-badge{width:76px!important;height:76px!important;padding:0!important;margin:0 auto 20px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;font-size:26px!important;letter-spacing:-.02em!important;color:#fff!important;border:2px solid transparent!important;background:linear-gradient(rgba(18,24,20,.92),rgba(18,24,20,.92)) padding-box,linear-gradient(140deg,#ffffff,#7d8f83 55%,#e8f0ea) border-box!important}
+.gate-yes,.gate-btns .yes{position:relative;overflow:hidden}
+.gate-yes::after,.gate-btns .yes::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:gateShine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes gateShine{0%,55%{left:-80%}85%,100%{left:130%}}
+.gate-btn,.gate-btns button{transition:transform .18s cubic-bezier(.34,1.6,.4,1),background .2s ease,border-color .2s ease!important}
+.gate-btn:active,.gate-btns button:active{transform:scale(.93)!important}
+.gate-rem input{appearance:none;-webkit-appearance:none;width:36px!important;height:21px!important;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);position:relative;cursor:pointer;flex:none;transition:background .25s ease;margin:0}
+.gate-rem input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.34,1.4,.4,1)}
+.gate-rem input:checked{background:rgba(255,255,255,.88)}
+.gate-rem input:checked::after{left:17px;background:#0a140d}
+.gate.gate-out .gate-card,.gate.hide .gate-card{opacity:0;transform:scale(.94) translateY(10px);filter:blur(6px)}
+@media (prefers-reduced-motion: reduce){.gate,.gate-card,.gate-card>*{animation:none!important}.gate-yes::after,.gate-btns .yes::after{animation:none!important;display:none}}
+</style>
 </head>
   <body>
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Age verification">
