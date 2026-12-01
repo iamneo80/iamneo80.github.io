@@ -740,7 +740,9 @@
   .coll-grid .coll-name{font-size:16.5px}
   .coll-grid .coll-kind{font-size:10.5px;line-height:1.4}
   .coll-grid .coll-open{padding:6px 11px;font-size:12px}
-  .coll-grid .f-cards img{width:42px;height:58px;margin-left:-21px;bottom:52px;left:58%}
+  .coll-grid .f-cards img{width:42px;height:58px;margin-left:-21px;bottom:54px;left:50%}
+  .coll-grid .f-cards img:nth-child(1){transform:rotate(-5deg) translateX(-5px)}
+  .coll-grid .f-cards img:nth-child(3){transform:rotate(5deg) translateX(5px)}
   .coll-grid .coll-bottom{left:14px!important;right:14px!important;width:auto!important}
   .coll-grid .coll-kind{padding-right:0!important;flex:1;min-width:0}
   .coll-grid .coll-open{flex:none}
@@ -749,8 +751,8 @@
   .coll-grid .coll-card.open .f-cards img:nth-child(3){transform:translate(42px,-38px) rotate(10deg)}
 }
 .coll-card[href="others.html"]::before{display:none!important}
-.coll-card::before{display:none!important}
-.coll-card,.coll-card .f-front{border-radius:24px!important}
+.coll-card{border-radius:14px 22px 22px 22px!important}
+.coll-card .f-front{border-radius:13px 21px 21px 21px!important}
 @media (min-width:960px){
   .about-card{font-size:18px!important;line-height:1.7!important;padding:26px 30px!important}
   .about-card p{max-width:62ch}
