@@ -1749,9 +1749,10 @@ html[data-theme="light"] .f-front{background:linear-gradient(165deg,rgba(255,255
 
 <script id="chrome-folders">
 (function(){
-  var thumbs={ 'mallu.html':['top6','top2','top1'], 'resmi-nair.html':['top2','top7','top6'], 'insta-vs-reality.html':['top1','top4','top3'], 'all-works.html':['top4','top5','top2'], 'others.html':['top3','top1'] };
+  var thumbs={ 'mallu.html':['top6','top3','top1'], 'resmi-nair.html':['top1','top6','top3'], 'insta-vs-reality.html':['top1','top4','top3'], 'all-works.html':['top4','top1','top6'] };
   document.querySelectorAll('.coll-card').forEach(function(card){
     var href=card.getAttribute('href')||'';
+    if(href==='others.html') return;
     var mark=card.querySelector('.coll-mark');
     var count=mark ? mark.textContent.trim() : '';
     var unit = href==='others.html' ? 'posts' : 'videos';
@@ -1777,6 +1778,7 @@ document.addEventListener('click',function(e){
   if(e.target && e.target.closest && e.target.closest('.coll-open')) return;
   var card=e.target && e.target.closest ? e.target.closest('.coll-card') : null;
   if(!card) return;
+  if(!card.querySelector('.f-cards')) return;
   if(!card.classList.contains('open')){ e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
     document.querySelectorAll('.coll-card.open').forEach(function(c){ c.classList.remove('open'); });
     card.classList.add('open'); }
