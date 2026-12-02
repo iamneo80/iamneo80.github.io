@@ -1,5 +1,5 @@
 // N E O — offline cache: pages network-first so updates show fast, assets cache-first
-var CACHE = 'neo-v49';
+var CACHE = 'neo-v50';
 var CORE = ['./', 'index.html', 'mallu.html', 'resmi-nair.html', 'insta-vs-reality.html', 'all-works.html', 'others.html',
   'photo.webp', 'photo.jpg', 'avatar.webp', 'avatar.jpg', 'avatar-xmas.webp', 'avatar-xmas.jpg', 'favicon.png', 'apple-touch-icon.png',
   'icon-192.png', 'icon-512.png', 'top1.webp', 'top1.jpg', 'top2.webp', 'top2.jpg', 'top3.webp', 'top3.jpg', 'top4.webp', 'top4.jpg', 'top5.webp', 'top5.jpg', 'top6.webp', 'top6.jpg', 'top7.webp', 'top8.jpg', 'top8.webp', 'top9.jpg', 'top9.webp', 'top10.jpg', 'top10.webp', 'f-diya.jpg', 'f-diya.webp', 'f-insta.jpg', 'f-insta.webp', 'f-fifa.jpg', 'f-fifa.webp', 'f-resmi06.jpg', 'f-resmi06.webp', 'f-resmi02.jpg', 'f-resmi02.webp', 'f-part05.jpg', 'f-part05.webp', 'f-resmi03.jpg', 'f-resmi03.webp', 'f-miaz.jpg', 'f-miaz.webp', 'f-yasmina.jpg', 'f-yasmina.webp', 'f-iluvanii.jpg', 'f-iluvanii.webp', 'top7.jpg', 'manifest.webmanifest'];
