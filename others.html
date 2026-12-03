@@ -203,7 +203,13 @@ document.addEventListener('DOMContentLoaded', function () { var au = document.cr
 .gate-rem input:checked::after{left:17px;background:#0a140d}
 .gate.gate-out .gate-card,.gate.hide .gate-card{opacity:0;transform:scale(.94) translateY(10px);filter:blur(6px)}
 @media (prefers-reduced-motion: reduce){.gate,.gate-card,.gate-card>*{animation:none!important}.gate-yes::after,.gate-btns .yes::after{animation:none!important;display:none}}
+
+.gate-btns,.gate-btns *{animation:none!important;transition:none!important}
+.gate-yes::after,.gate-btns .yes::after{display:none!important}
 </style>
+<script>try{var r=+localStorage.getItem("neo-age-remember")||0;if(sessionStorage.getItem("neo-age-ok")==="1"||(r&&Date.now()-r<2592000000)){document.documentElement.classList.add("age-ok");sessionStorage.setItem("neo-age-ok","1");}}catch(e){}</script>
+<style id="gate-first">html:not(.age-ok) body{visibility:hidden}html:not(.age-ok) .gate{visibility:visible;display:flex!important}html.age-ok .gate{display:none!important}html:not(.age-ok){overflow:hidden}</style>
+<style id="perf-static">.aurora .a1,.aurora .a2,.aurora .a3,.aurora .sheen{animation:none!important}</style>
 </head>
   <body>
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Age verification">
@@ -253,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function () { var au = document.cr
       (function () {
         var gate = document.getElementById('gate');
         document.body.style.overflow = 'hidden';
-        function unlock() { gate.classList.add('hide'); document.body.style.overflow = ''; try { sessionStorage.setItem('neo-age-ok', '1'); var rb = document.getElementById('gate-rem'); if (rb && rb.checked) localStorage.setItem('neo-age-remember', '' + Date.now()); } catch (e) {} setTimeout(function () { gate.remove(); }, 400); }
+        function unlock() { document.documentElement.classList.add('age-ok'); gate.classList.add('hide'); document.body.style.overflow = ''; try { sessionStorage.setItem('neo-age-ok', '1'); var rb = document.getElementById('gate-rem'); if (rb && rb.checked) localStorage.setItem('neo-age-remember', '' + Date.now()); } catch (e) {} setTimeout(function () { gate.remove(); }, 400); }
         var ok = false;
         try { ok = sessionStorage.getItem('neo-age-ok') === '1'; if (!ok) { var rem = +localStorage.getItem('neo-age-remember') || 0; if (rem && Date.now() - rem < 30 * 24 * 3600 * 1000) ok = true; } } catch (e) {}
         if (ok) { unlock(); }
