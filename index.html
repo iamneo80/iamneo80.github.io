@@ -800,6 +800,15 @@
 <style id="theme-pureblack">:root{--bg:#050505!important}html body{background-color:#050505!important;background-image:none!important}.aurora{display:none!important}</style>
 <style id="clear-glass-btn">html body .latest-watch{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.38)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 18px rgba(0,0,0,.25)!important;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}html body .coll-card.c5 .coll-open{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.38)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 18px rgba(0,0,0,.25)!important;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}</style>
 <style id="latest-flat">.latest-slider::before{display:none!important}.latest-slider{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html body .latest-card{background:rgba(255,255,255,.05)!important;border:none!important;box-shadow:none!important;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}</style>
+<style id="feat-share-full">
+.sheet-share{display:block;width:100%;margin-top:10px;padding:14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:15.5px;cursor:pointer;font-family:inherit;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fullview{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center}
+.fullview.open{display:flex}
+.fullview img{height:100%;max-width:100%;object-fit:contain}
+.fv-x{position:absolute;top:16px;right:20px;background:none;border:none;color:#fff;font-size:32px;font-weight:300;cursor:pointer;line-height:1}
+.fv-cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:13.5px}
+#sheetImg{cursor:zoom-in}
+</style>
 </head>
   <body>
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -1031,6 +1040,10 @@
           <span class="coll-mark">2</span>
           <span class="coll-top"><span class="coll-name">Others</span></span>
           <span class="coll-bottom"><span class="coll-kind">Not my works</span><span class="coll-open">Open</span></span>
+        </a>
+        <a class="coll-card c5 saved-card" href="saved.html">
+          <span class="coll-top"><span class="coll-name">Saved videos</span></span>
+          <span class="coll-bottom"><span class="coll-kind">Your bookmarked videos</span><span class="coll-open">Open</span></span>
         </a>
       </section>
 
@@ -1522,7 +1535,9 @@
         <div><p class="sheet-title" id="sheetTitle"></p><p class="sheet-meta" id="sheetMeta"></p></div>
       </div>
       <a class="sheet-go" id="sheetGo" href="#" target="_blank" rel="noopener noreferrer">View on X</a>
+      <button class="sheet-share" id="sheetShare" type="button">Share this post</button>
     </div>
+    <div class="fullview" id="fullView"><img id="fvImg" alt=""/><button class="fv-x" id="fvX" type="button" aria-label="Close">&times;</button><p class="fv-cap" id="fvCap"></p></div>
     <script>
       // Top Posts preview sheet: tapping a poster opens a sheet instead of leaving for X
       (function () {
@@ -1547,6 +1562,39 @@
             back.classList.add('open'); sheet.classList.add('open');
           });
         });
+      })();
+    </script>
+    <script id="feat-share-full-js">
+      // Sheet Share button + poster full view (features 3 & 4)
+      (function () {
+        var btn = document.getElementById('sheetShare'), go = document.getElementById('sheetGo');
+        if (btn && go) {
+          btn.addEventListener('click', function () {
+            var url = go.getAttribute('href') || '';
+            var title = (document.getElementById('sheetTitle') || {}).textContent || 'NEO on X';
+            if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); }
+            else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () {
+                btn.textContent = 'Link copied';
+                setTimeout(function () { btn.textContent = 'Share this post'; }, 1600);
+              }).catch(function () {});
+            }
+          });
+        }
+        var fv = document.getElementById('fullView'), fvImg = document.getElementById('fvImg'),
+            fvCap = document.getElementById('fvCap'), sImg = document.getElementById('sheetImg');
+        function closeFv() { if (fv) fv.classList.remove('open'); }
+        if (fv && sImg) {
+          sImg.addEventListener('click', function () {
+            fvImg.src = sImg.getAttribute('src');
+            fvCap.textContent = ((document.getElementById('sheetTitle') || {}).textContent || '') + ' \u00B7 Full view';
+            fv.classList.add('open');
+          });
+        }
+        var fvX = document.getElementById('fvX');
+        if (fvX) fvX.addEventListener('click', closeFv);
+        if (fv) fv.addEventListener('click', function (e) { if (e.target === fv) closeFv(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFv(); });
       })();
     </script>
         <script>
