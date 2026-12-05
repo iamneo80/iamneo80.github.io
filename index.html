@@ -1912,7 +1912,7 @@ html[data-theme="light"] .f-front{background:linear-gradient(165deg,rgba(255,255
   var thumbs={ 'mallu.html':['f-diya','f-insta','f-fifa'], 'resmi-nair.html':['f-resmi06','f-resmi02','f-resmi03'], 'insta-vs-reality.html':['f-part05','top3','top1'], 'all-works.html':['f-miaz','f-yasmina','f-iluvanii'] };
   document.querySelectorAll('.coll-card').forEach(function(card){
     var href=card.getAttribute('href')||'';
-    if(href==='others.html') return;
+    if(href==='others.html'||href==='saved.html') return;
     var mark=card.querySelector('.coll-mark');
     var count=mark ? mark.textContent.trim() : '';
     var unit = href==='others.html' ? 'posts' : 'videos';
