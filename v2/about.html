@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#050505" />
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+<title>About — N E O</title>
+<meta name="description" content="About NEO — video edits on X." />
+<style>
+:root{--bg:#050505;--ink:#f4f1ea;--muted:#9aa79c;--text:#f4f1ea;--green:#ffffff;--glass:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:#050505;color:#f4f1ea;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
+img{user-select:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 46px}
+@media(max-width:700px){.wrap{padding:0 18px}}
+section.blk{margin-top:96px}
+@media(max-width:700px){section.blk{margin-top:64px}}
+.search-strip{position:relative;z-index:40}
+
+nav.topnav{display:flex;align-items:center;justify-content:space-between;padding:24px 46px;max-width:1440px;margin:0 auto;position:relative;z-index:30}
+.logo{font-size:27px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo i{color:#b9bec9;font-style:normal}
+.navlinks{display:flex;gap:34px;font-size:14.5px;color:#c9c9c9}
+.navlinks a{color:inherit;text-decoration:none;position:relative;padding:4px 0}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:0;height:1.5px;width:0;background:#f4f1ea;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.navlinks a:hover::after{width:100%}
+.navlinks a.on{color:#fff}
+.navlinks a.on::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center}
+.srch{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f4f1ea;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.srch svg{width:17px;height:17px}
+.cta-w{background:#f4f1ea;color:#0a0a0a;border:none;padding:11px 22px;border-radius:999px;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+@media(max-width:700px){
+  nav.topnav{flex-wrap:wrap;padding:16px 18px 6px;row-gap:4px}
+  .logo{font-size:24px}
+  .srch{width:36px;height:36px}
+  .cta-w{padding:9px 16px;font-size:13.5px}
+  .navlinks{order:3;width:100%;gap:22px;padding:8px 0 6px;font-size:13.5px;overflow-x:auto;white-space:nowrap}
+}
+footer.site{border-top:1px solid rgba(255,255,255,.1);padding:32px 0 38px;text-align:center;margin-top:80px}
+footer.site p{color:#a7a7a7;font-size:14px}
+footer.site a{color:#f4f1ea;text-decoration:none}
+.label{font-size:12.5px;letter-spacing:3.5px;color:#9aa0ab;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}
+.serif{font-family:'Playfair Display',Georgia,serif}
+h2.sec{font-size:56px;font-weight:500;line-height:1.08;margin-top:20px}
+h2.sec em{font-style:italic;font-weight:600}
+@media(max-width:700px){h2.sec{font-size:36px}}
+.rv.pre{opacity:0;transform:translateY(26px)}
+.rv{transition:opacity .8s ease,transform .8s ease}
+.btnw{background:#f4f1ea;color:#0a0a0a;border:none;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;position:relative;overflow:hidden}
+.btng{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#f4f1ea;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;position:relative;overflow:hidden}
+.shine::before{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s;pointer-events:none}
+.shine:hover::before{left:130%}
+.badge-rot{animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-rot text{font-size:10.2px;letter-spacing:2.6px;fill:#c9c9c9;font-family:system-ui,sans-serif}
+.badge-rot .arr{fill:#f4f1ea;font-size:15px;letter-spacing:0}
+
+.abwrap{max-width:1240px;margin:0 auto;padding:0 46px}
+@media(max-width:700px){.abwrap{padding:0 18px}}
+.abhead{margin-top:44px}
+h1.ab{font-size:72px;font-weight:500;line-height:1.06;margin-top:22px}
+h1.ab em{font-style:italic;font-weight:600}
+@media(max-width:700px){h1.ab{font-size:42px}}
+.abgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;margin-top:52px;align-items:start}
+@media(max-width:900px){.abgrid{grid-template-columns:1fr;gap:40px}}
+.abcopy{font-size:29px;line-height:1.5;font-weight:500}
+.abcopy i{color:#a7a7a7}
+@media(max-width:700px){.abcopy{font-size:20px}}
+.abbtns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.sig{margin-top:40px}
+.sig .nm{font-size:24px;font-style:italic}
+.sig .rl{color:#9aa0ab;font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;margin-top:6px}
+.abimg{position:relative;justify-self:center}
+.abimg img.face{height:560px;max-width:88vw;object-fit:contain;display:block}
+@media(max-width:700px){.abimg img.face{height:430px}}
+.chip{position:absolute;background:rgba(20,20,22,.66);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 15px;box-shadow:0 20px 44px rgba(0,0,0,.55);animation:floaty 6.5s ease-in-out infinite;z-index:3}
+.chip b{font-size:15.5px;display:block}
+.chip span{font-size:12px;color:#b9bec9}
+.chip.tl{left:-8px;top:56px}
+.chip.br{right:-4px;bottom:64px;animation-delay:-3s}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-9px}}
+.abimg .badge-rot{position:absolute;top:-16px;right:6px;width:96px;height:96px;z-index:3}
+@media(max-width:700px){.abimg .badge-rot{width:74px;height:74px}}
+.statsband{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);margin-top:64px}
+.statsband div{flex:1;min-width:120px;padding:20px 10px;text-align:center}
+.statsband b{font-size:24px;display:block}
+.statsband span{font-size:10.5px;letter-spacing:1.8px;color:#9aa0ab;text-transform:uppercase;display:block;margin-top:5px}
+@media(max-width:700px){.statsband b{font-size:19px}}
+.ctaband{text-align:center;margin-top:76px}
+.ctaband h2{font-size:44px;font-weight:500}
+.ctaband h2 em{font-style:italic;font-weight:600}
+.ctaband p{color:#a7a7a7;font-size:15.5px;margin:14px 0 26px}
+@media(max-width:700px){.ctaband h2{font-size:32px}}
+</style>
+<style>
+.gate { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(4,6,5,0.5); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); opacity: 1; transition: opacity 0.35s ease; }
+
+      .gate.hide { opacity: 0; pointer-events: none; }
+
+      .gate-card { width: 100%; max-width: 340px; text-align: center; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); border-radius: 26px; padding: 30px 26px 26px; -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); animation: gateIn 0.45s cubic-bezier(0.22,1,0.36,1); }
+
+      .gate-badge { display: inline-block; color: var(--green); border: 1.5px solid rgba(255,255,255,0.65); border-radius: 12px; padding: 5px 12px; font-weight: 800; letter-spacing: 0.08em; font-size: 17px; }
+
+      .gate-q { margin-top: 16px; font-size: 18.5px; font-weight: 700; }
+
+      .gate-btns { margin-top: 22px; display: flex; gap: 12px; }
+
+      .gate-btns button { flex: 1; font: inherit; font-weight: 700; font-size: 15.5px; padding: 13px 0; border-radius: 999px; cursor: pointer; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--ink); }
+
+      .gate-btns button:hover { border-color: rgba(255,255,255,0.55); }
+
+      .gate-btns .yes { color: #06130b; background: var(--green); border-color: transparent; }
+
+      .gate-msg { margin-top: 16px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+      .gate-rem { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: 13px; color: var(--muted); cursor: pointer; }
+
+      .gate-rem input { width: 16px; height: 16px; accent-color: #ffffff; cursor: pointer; }
+
+      .go .ripple-ink, .latest-watch .ripple-ink, .yes .ripple-ink, .gate-yes .ripple-ink { background: rgba(0, 0, 0, 0.13); }
+
+    
+      /* Button animations - iOS-style press feedback */
+      .back, .item, .surprise, .gate-btns button { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease; }
+
+      .back:active, .surprise:active, .gate-btns button:active { transform: scale(0.94); }
+
+</style>
+
+<style id="gate-modern">
+/* Age gate — Glass Rise (Neo picked sample A, 2026-12-02) */
+.gate{animation:gateBgIn .9s ease backwards}
+
+.gate-card{animation:gateRise 1s cubic-bezier(.3,1.35,.35,1) .1s backwards!important;transition:transform .45s ease,filter .45s ease,opacity .45s ease}
+
+.gate-card>*{animation:gateSt .6s cubic-bezier(.22,1,.36,1) backwards}
+
+.gate-card>*:nth-child(1){animation-delay:.38s}
+
+.gate-card>*:nth-child(2){animation-delay:.5s}
+
+.gate-card>*:nth-child(3){animation-delay:.6s}
+
+.gate-card>*:nth-child(4){animation-delay:.74s}
+
+.gate-card>*:nth-child(5){animation-delay:.88s}
+
+.gate-card>.gate-btns{animation:none!important}
+
+.gate-badge{width:76px!important;height:76px!important;padding:0!important;margin:0 auto 20px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;font-size:26px!important;letter-spacing:-.02em!important;color:#fff!important;border:2px solid transparent!important;background:linear-gradient(rgba(18,24,20,.92),rgba(18,24,20,.92)) padding-box,linear-gradient(140deg,#ffffff,#7d8f83 55%,#e8f0ea) border-box!important}
+
+.gate-yes,.gate-btns .yes{position:relative;overflow:hidden}
+
+.gate-yes::after,.gate-btns .yes::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:gateShine 2.8s ease-in-out infinite;pointer-events:none}
+
+.gate-btn,.gate-btns button{transition:transform .18s cubic-bezier(.34,1.6,.4,1),background .2s ease,border-color .2s ease!important}
+
+.gate-btn:active,.gate-btns button:active{transform:scale(.93)!important}
+
+.gate-rem input{appearance:none;-webkit-appearance:none;width:36px!important;height:21px!important;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);position:relative;cursor:pointer;flex:none;transition:background .25s ease;margin:0}
+
+.gate-rem input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.34,1.4,.4,1)}
+
+.gate-rem input:checked{background:rgba(255,255,255,.88)}
+
+.gate-rem input:checked::after{left:17px;background:#0a140d}
+
+.gate.gate-out .gate-card,.gate.hide .gate-card{opacity:0;transform:scale(.94) translateY(10px);filter:blur(6px)}
+.gate-yes::after,.gate-btns .yes::after{animation:none!important;display:none}
+
+
+.gate-btns,.gate-btns *{animation:none!important;transition:none!important}
+
+.gate-yes::after,.gate-btns .yes::after{display:none!important}
+html:not(.age-ok) .gate{visibility:visible;display:flex!important}
+html.age-ok .gate{display:none!important}
+
+body.gate-locked .neo-sbar { display: none; }
+</style>
+<style id="gate-modern">
+/* Age gate — Glass Rise (Neo picked sample A, 2026-12-02) */
+.gate{animation:gateBgIn .9s ease backwards}
+@keyframes gateBgIn{from{opacity:0}to{opacity:1}}
+.gate-card{animation:gateRise 1s cubic-bezier(.3,1.35,.35,1) .1s backwards!important;transition:transform .45s ease,filter .45s ease,opacity .45s ease}
+@keyframes gateRise{from{opacity:0;transform:translateY(46px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.gate-card>*{animation:gateSt .6s cubic-bezier(.22,1,.36,1) backwards}
+.gate-card>*:nth-child(1){animation-delay:.38s}
+.gate-card>*:nth-child(2){animation-delay:.5s}
+.gate-card>*:nth-child(3){animation-delay:.6s}
+.gate-card>*:nth-child(4){animation-delay:.74s}
+.gate-card>*:nth-child(5){animation-delay:.88s}
+.gate-card>.gate-btns{animation:none!important}
+@keyframes gateSt{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.gate-badge{width:76px!important;height:76px!important;padding:0!important;margin:0 auto 20px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;font-size:26px!important;letter-spacing:-.02em!important;color:#fff!important;border:2px solid transparent!important;background:linear-gradient(rgba(18,24,20,.92),rgba(18,24,20,.92)) padding-box,linear-gradient(140deg,#ffffff,#7d8f83 55%,#e8f0ea) border-box!important}
+.gate-yes,.gate-btns .yes{position:relative;overflow:hidden}
+.gate-yes::after,.gate-btns .yes::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:gateShine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes gateShine{0%,55%{left:-80%}85%,100%{left:130%}}
+.gate-btn,.gate-btns button{transition:transform .18s cubic-bezier(.34,1.6,.4,1),background .2s ease,border-color .2s ease!important}
+.gate-btn:active,.gate-btns button:active{transform:scale(.93)!important}
+.gate-rem input{appearance:none;-webkit-appearance:none;width:36px!important;height:21px!important;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);position:relative;cursor:pointer;flex:none;transition:background .25s ease;margin:0}
+.gate-rem input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.34,1.4,.4,1)}
+.gate-rem input:checked{background:rgba(255,255,255,.88)}
+.gate-rem input:checked::after{left:17px;background:#0a140d}
+.gate.gate-out .gate-card,.gate.hide .gate-card{opacity:0;transform:scale(.94) translateY(10px);filter:blur(6px)}
+@media (prefers-reduced-motion: reduce){.gate,.gate-card,.gate-card>*{animation:none!important}.gate-yes::after,.gate-btns .yes::after{animation:none!important;display:none}}
+
+.gate-btns,.gate-btns *{animation:none!important;transition:none!important}
+.gate-yes::after,.gate-btns .yes::after{display:none!important}
+</style>
+<script>try{var r=+localStorage.getItem("neo-age-remember")||0;if(sessionStorage.getItem("neo-age-ok")==="1"||(r&&Date.now()-r<2592000000)){document.documentElement.classList.add("age-ok");sessionStorage.setItem("neo-age-ok","1");}}catch(e){}</script>
+<style id="gate-first">html:not(.age-ok) body{visibility:hidden}html:not(.age-ok) .gate{visibility:visible;display:flex!important}html.age-ok .gate{display:none!important}html:not(.age-ok){overflow:hidden}</style>
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Age verification">
+      <div class="gate-card">
+        <span class="gate-badge">18+</span>
+        <p class="gate-q" id="gate-q">Are you 18 or older?</p>
+        <div class="gate-btns" id="gate-btns">
+          <button type="button" class="yes" id="gate-yes">Yes</button>
+          <button type="button" id="gate-no">No</button>
+        </div>
+        <label class="gate-rem"><input type="checkbox" id="gate-rem" /><span>Remember me on this device</span></label>
+        <p class="gate-msg" id="gate-msg" hidden>This page is 18+ only.</p>
+      </div>
+    </div>
+
+<nav class="topnav">
+  <a class="logo serif" href="index.html">Neo<i>.</i></a>
+  <div class="navlinks"><a href="index.html">Home</a><a href="about.html" class="on">About</a><a href="index.html#topposts">Top Posts</a><a href="collections.html">Collections</a></div>
+  <div class="navr"><button class="srch" id="nav-search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button><a class="cta-w shine magnetic" href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">Follow on X ↗</a></div>
+</nav>
+<div class="abwrap">
+  <div class="abhead">
+    <div class="label">About</div>
+    <h1 class="ab serif">The editor behind<br /><em>the edits.</em></h1>
+  </div>
+  <div class="abgrid">
+    <div>
+      <p class="abcopy serif">Hello, I'm NEO. I create NSFW video edits on X, transforming raw clips into fast, scroll-stopping content. <i>Check out my account and follow if you enjoy the work.</i></p>
+      <div class="abbtns">
+        <a class="btnw shine magnetic" href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">Follow on X →</a>
+        <a class="btng magnetic" href="index.html#latest">▶ Watch Latest</a>
+      </div>
+      <div class="sig">
+        <div class="nm serif">— Neo</div>
+        <div class="rl">Video Editor • On X only</div>
+      </div>
+    </div>
+    <div class="abimg">
+      <img class="face" src="neo-ava.png" alt="Neo" />
+      <div class="chip tl"><b><span data-stat="followers-ab">24.5K</span> Followers</b><span>on X</span></div>
+      <div class="chip br"><b><span data-tot="views">8.7M+</span> views</b><span>across 28 videos</span></div>
+      <svg class="badge-rot" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cirCA" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#cirCA">NEO • VIDEO EDITS • ON X • </textPath></text><text x="50" y="56" text-anchor="middle" class="arr">↗</text></svg>
+    </div>
+  </div>
+  <div class="statsband stats">
+    <div><b data-stat="following">369</b><span>Following</span></div>
+    <div><b data-stat="followers">24,526</b><span>Followers</span></div>
+    <div><b>28</b><span>Videos</span></div>
+    <div><b data-tot="views">8.28M</b><span>Total views</span></div>
+    <div><b data-tot="likes">88.7K</b><span>Total likes</span></div>
+  </div>
+  <div class="ctaband">
+    <h2 class="serif">Enjoy the work? <em>Follow along.</em></h2>
+    <p>New edits drop on X first. Follow to catch them as they land.</p>
+    <a class="btnw shine magnetic" href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">Follow on X →</a>
+  </div>
+</div>
+<footer class="site">
+  <p>&copy; 2026 Neo. All posts live on <a href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">X</a>.</p>
+  <span id="pageviews" hidden style="display:none"><span id="pv-num">0</span></span>
+</footer>
+<script>
+      (function () {
+        var gate = document.getElementById('gate');
+        document.body.style.overflow = 'hidden';
+        function unlock() { document.documentElement.classList.add('age-ok'); gate.classList.add('hide'); document.body.style.overflow = ''; try { sessionStorage.setItem('neo-age-ok', '1'); var rb = document.getElementById('gate-rem'); if (rb && rb.checked) localStorage.setItem('neo-age-remember', '' + Date.now()); } catch (e) {} setTimeout(function () { gate.remove(); }, 400); }
+        var ok = false;
+        try { ok = sessionStorage.getItem('neo-age-ok') === '1'; if (!ok) { var rem = +localStorage.getItem('neo-age-remember') || 0; if (rem && Date.now() - rem < 30 * 24 * 3600 * 1000) ok = true; } } catch (e) {}
+        if (ok) { unlock(); }
+        document.getElementById('gate-yes').addEventListener('click', unlock);
+        document.getElementById('gate-no').addEventListener('click', function () {
+          document.getElementById('gate-q').textContent = '18+ only';
+          document.getElementById('gate-btns').style.display = 'none';
+          document.getElementById('gate-msg').hidden = false;
+        });
+      })();
+    </script>
+<script>
+      // Live X stats: following + followers refresh automatically
+      // from the public FxTwitter API. If the API is unreachable, the
+      // built-in numbers stay. (Transplanted from index.html; apply()
+      // now writes to [data-stat] hooks in the new layout.)
+      (function () {
+        function fmtFull(n) { return n.toLocaleString("en-US"); }
+        function fmtAbbr(n) {
+          if (n >= 1000000) { var v = Math.floor(n / 100000) / 10; return (v % 1 === 0 ? v.toFixed(0) : String(v)) + "M"; }
+          if (n >= 1000) { var k = Math.round(n / 100) / 10; return (k % 1 === 0 ? k.toFixed(0) : String(k)) + "K"; }
+          return String(n);
+        }
+        function setAll(sel, txt) { document.querySelectorAll(sel).forEach(function (e) { e.textContent = txt; }); }
+        function apply(following, followers) {
+          setAll('[data-stat="following"]', fmtFull(following));
+          setAll('[data-stat="followers"]', fmtFull(followers));
+          setAll('[data-stat="followers-ab"]', fmtAbbr(followers));
+        }
+        try {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          if (ctrl) setTimeout(function () { ctrl.abort(); }, 6000);
+          fetch("https://api.fxtwitter.com/iamneo80", ctrl ? { signal: ctrl.signal } : undefined)
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (!d || !d.user) return;
+              var g = parseInt(d.user.following, 10), f = parseInt(d.user.followers, 10), t = parseInt(d.user.tweets, 10);
+              if (isNaN(g) || isNaN(f) || isNaN(t) || g < 0 || f < 1000 || t < 1) return;
+              apply(g, f);
+            })
+            .catch(function () { /* API unavailable - built-in numbers stay */ });
+        } catch (e) { /* no fetch - built-in numbers stay */ }
+      })();
+    </script>
+<script>
+      // Total views + likes across all videos, computed live from the
+      // public FxTwitter API (same source as the rows). Built-in totals
+      // stay if anything is unreachable.
+      (function () {
+        var vEls = document.querySelectorAll('[data-tot="views"]');
+        var lEls = document.querySelectorAll('[data-tot="likes"]');
+        if (!vEls.length || !lEls.length || !window.fetch || !window.DOMParser) return;
+        function fmt(n) {
+          if (n >= 1000000) { var v = Math.round(n / 10000) / 100; return (v % 1 === 0 ? v.toFixed(0) : String(v)) + "M"; }
+          if (n >= 1000) { var k = Math.round(n / 100) / 10; return (k % 1 === 0 ? k.toFixed(0) : String(k)) + "K"; }
+          return String(n);
+        }
+        fetch("../all-works.html").then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var seen = {}, ids = [];
+          var links = doc.querySelectorAll('a[href*="/status/"]');
+          for (var i = 0; i < links.length; i++) {
+            var m = /status\/(\d+)/.exec(links[i].getAttribute("href") || "");
+            if (m && !seen[m[1]]) { seen[m[1]] = 1; ids.push(m[1]); }
+          }
+          if (!ids.length) return;
+          var tv = 0, tl = 0, done = 0, got = 0;
+          ids.forEach(function (id) {
+            fetch("https://api.fxtwitter.com/iamneo80/status/" + id)
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                var t = d && d.tweet;
+                if (t) { if (typeof t.views === "number") tv += t.views; if (typeof t.likes === "number") tl += t.likes; got++; }
+              })
+              .catch(function () {})
+              .then(function () {
+                done++;
+                if (done === ids.length && got > 0) { vEls.forEach(function (e) { e.textContent = fmt(tv); }); lEls.forEach(function (e) { e.textContent = fmt(tl); }); }
+              });
+          });
+        }).catch(function () {});
+      })();
+</script>
+<script>
+      // Magnetic buttons + hero parallax (desktop fine pointers only)
+      (function () {
+        if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.querySelectorAll('.magnetic').forEach(function (el) {
+          el.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)';
+          el.addEventListener('mousemove', function (e) {
+            var r = el.getBoundingClientRect();
+            var x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height;
+            el.style.transform = 'translate(' + (x * 7) + 'px,' + (y * 5) + 'px)';
+          });
+          el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+        });
+      })();
+    </script>
+<script>
+      
+    </script>
+</body>
+</html>
