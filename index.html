@@ -809,6 +809,29 @@
 .fv-cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:13.5px}
 #sheetImg{cursor:zoom-in}
 </style>
+<style id="hisfolder">
+.coll-card{border:none!important;box-shadow:0 12px 28px rgba(0,0,0,.35)!important}
+.coll-card::before{display:none!important}
+.f-back{position:absolute;left:5px;right:5px;top:11px;bottom:5px;background:linear-gradient(180deg,#2e2e33 0%,#232327 55%,#1a1a1d 100%);border:none;border-radius:8px 20px 20px 20px;box-shadow:0 10px 22px rgba(0,0,0,.45);z-index:0}
+.f-back::before{content:'';position:absolute;left:0;top:-11px;width:46%;height:12px;background:linear-gradient(180deg,#333338,#2e2e33);border:none;border-radius:9px 15px 0 0}
+.f-front{top:auto!important;bottom:5px!important;left:5px!important;right:5px!important;height:56%!important;background:linear-gradient(180deg,rgba(240,243,248,.20) 0%,rgba(205,210,220,.09) 45%,rgba(165,170,182,.13) 100%)!important;border:none!important;border-radius:0 0 19px 19px!important;clip-path:polygon(0 0,34% 0,45% 15%,100% 15%,100% 100%,0 100%);box-shadow:none!important;z-index:3!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.f-front .coll-top{bottom:30px!important}
+.f-front .coll-bottom{bottom:11px!important}
+.f-cards img{width:96px;height:130px;margin-left:-48px;bottom:30px;border:none;border-radius:10px}
+.f-cards img:nth-child(1){transform:translate(-44px,-18px) rotate(-11deg)}
+.f-cards img:nth-child(2){transform:translate(0,-26px) rotate(0deg)}
+.f-cards img:nth-child(3){transform:translate(44px,-18px) rotate(11deg)}
+.coll-card.open .f-cards img:nth-child(1){transform:translate(-70px,-66px) rotate(-13deg)}
+.coll-card.open .f-cards img:nth-child(2){transform:translate(0,-80px) rotate(0deg)}
+.coll-card.open .f-cards img:nth-child(3){transform:translate(70px,-66px) rotate(13deg)}
+.coll-grid .f-cards img{width:76px!important;height:104px!important;margin-left:-38px!important;bottom:44px!important}
+.coll-grid .f-cards img:nth-child(1){transform:translate(-34px,-14px) rotate(-11deg)}
+.coll-grid .f-cards img:nth-child(2){transform:translate(0,-20px) rotate(0deg)}
+.coll-grid .f-cards img:nth-child(3){transform:translate(34px,-14px) rotate(11deg)}
+.coll-grid .coll-card.open .f-cards img:nth-child(1){transform:translate(-52px,-52px) rotate(-13deg)}
+.coll-grid .coll-card.open .f-cards img:nth-child(2){transform:translate(0,-64px) rotate(0deg)}
+.coll-grid .coll-card.open .f-cards img:nth-child(3){transform:translate(52px,-52px) rotate(13deg)}
+</style>
 </head>
   <body>
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -1927,7 +1950,8 @@ html[data-theme="light"] .f-front{background:linear-gradient(165deg,rgba(255,255
     flakes.forEach(function(f){ front.appendChild(f); });
     var kind=front.querySelector('.coll-kind');
     if(kind && count) kind.textContent = count + ' ' + unit;
-    card.appendChild(cards); card.appendChild(front);
+    var back=document.createElement('span'); back.className='f-back';
+    card.appendChild(back); card.appendChild(cards); card.appendChild(front);
   });
 })();
 </script>
