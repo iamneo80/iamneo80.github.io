@@ -19,10 +19,10 @@
 <meta property="og:image" content="https://iamneo80.github.io/photo.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
-:root{--bg:#0B0B10;--ink:#f4f1ea;--muted:#9aa79c;--text:#f4f1ea;--green:#ffffff;--glass:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.12)}
+:root{--bg:#26282A;--ink:#f4f1ea;--muted:#9aa79c;--text:#f4f1ea;--green:#ffffff;--glass:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.12)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{color-scheme:dark;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;overflow-x:clip}
-body{background:radial-gradient(1100px 720px at 85% -5%, rgba(99,91,175,.17), rgba(99,91,175,0) 60%),radial-gradient(900px 650px at 6% 14%, rgba(70,70,95,.20), rgba(70,70,95,0) 55%),linear-gradient(180deg,#0D0D13 0%,#08080C 55%,#060608 100%);background-attachment:fixed;color:#f4f1ea;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
+body{background:#26282A;color:#f4f1ea;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
 img{user-select:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 46px}
 @media(max-width:700px){.wrap{padding:0 18px}}
@@ -113,7 +113,7 @@ h2.sec em{font-style:italic;font-weight:600}
   .mini{padding:7px 10px 7px 7px}
   .mini img{width:34px;height:46px}
   .mini b{font-size:11.5px}.mini span{font-size:10.5px}
-  .mini[data-mini="2111244845604057303"],.mini[data-mini="2019715227202527493"]{display:none}
+  
   .mini[data-mini="2125297785608327429"]{left:0!important;right:auto!important;top:16px!important}
   .mini[data-mini="2052163352231858537"]{left:auto!important;right:0!important;top:118px!important}
 }
@@ -388,8 +388,8 @@ h2.sec em{font-style:italic;font-weight:600}
 .themebtn .ic-moon{display:none}
 html[data-theme="light"] .themebtn .ic-sun{display:none}
 html[data-theme="light"] .themebtn .ic-moon{display:block}
-html[data-theme="light"]{--bg:#F3EFE6;--ink:#181510;--text:#181510;--muted:#6F6A5C;--glass:rgba(255,255,255,.55);--glass-border:rgba(24,21,16,.13)}
-html[data-theme="light"] body{background:radial-gradient(1100px 720px at 85% -5%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%),radial-gradient(900px 650px at 6% 14%, rgba(214,205,182,.35), rgba(214,205,182,0) 55%),linear-gradient(180deg,#F6F3EC 0%,#F1EDE2 55%,#EDE8DB 100%);background-attachment:fixed;color:#181510}
+html[data-theme="light"]{--bg:#F5F5F5;--ink:#181510;--text:#181510;--muted:#6F6A5C;--glass:rgba(255,255,255,.55);--glass-border:rgba(24,21,16,.13)}
+html[data-theme="light"] body{background:#F5F5F5;color:#181510}
 html[data-theme="light"] .navlinks{color:#55503F}
 html[data-theme="light"] .navlinks a.on{color:#181510}
 html[data-theme="light"] .navlinks a::after{background:#181510}
@@ -406,6 +406,23 @@ html[data-theme="light"] .stackb p b{color:#181510}
 html[data-theme="light"] .stackb .stk img{border-color:#F3EFE6}
 html[data-theme="light"] .herobadge text{fill:#181510}
 html[data-theme="light"] .marquee{border-top-color:rgba(24,21,16,.1)}
+</style>
+
+<style>/* hero minis ring - phone layout (Neo 2026-12-08) */
+@media(max-width:700px){
+  .hero .seatstage{height:350px}
+  .hero .seat{width:240px}
+  .hero .mini{width:106px;padding:6px 8px 6px 6px;gap:7px}
+  .hero .mini img{width:30px;height:42px}
+  .hero .mini b{font-size:10px}
+  .hero .mini span{font-size:9px}
+  .hero .m1{left:0!important;right:auto!important;top:0!important}
+  .hero .m2{right:0!important;left:auto!important;top:0!important}
+  .hero .m3{left:0!important;right:auto!important;top:70px!important}
+  .hero .m4{right:0!important;left:auto!important;top:70px!important}
+  .hero .m5{left:0!important;right:auto!important;top:140px!important}
+  .hero .m6{right:0!important;left:auto!important;top:140px!important}
+}
 </style>
 </head>
 <body>
@@ -437,7 +454,7 @@ html[data-theme="light"] .marquee{border-top-color:rgba(24,21,16,.1)}
 </nav>
 <main>
 <header class="hero">
-  <h1 class="serif"><span class="w" style="animation-delay:0.00s">Edits</span> <span class="w" style="animation-delay:0.09s">that</span> <span class="w" style="animation-delay:0.18s">stop</span><br /><em><span class="w" style="animation-delay:0.27s">the</span> <span class="w" style="animation-delay:0.36s">scroll.</span></em></h1>
+  <h1 class="serif"><span class="w" style="animation-delay:0.00s">Short</span> <span class="w" style="animation-delay:0.09s">edits.</span><br /><em><span class="w" style="animation-delay:0.18s">Long</span> <span class="w" style="animation-delay:0.27s">stares.</span></em></h1>
   <p class="sub">Posting on X. Nothing else!</p>
   <div class="btns">
     <a class="btnw shine magnetic" href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">Follow on X →</a>
@@ -447,35 +464,35 @@ html[data-theme="light"] .marquee{border-top-color:rgba(24,21,16,.1)}
   <div class="sidestat r"><b><span data-stat="followers-ab">24.5K</span></b><span>Followers<br />And growing every week.</span></div>
   <div class="seatstage">
     <img class="seat" src="neo-hero.png" alt="Neo" />
-    <div class="mini" data-mini="2052163352231858537" data-depth="14" style="left:5%;top:336px;animation-delay:-4.1s" role="button" tabindex="0" aria-label="INSTA vs REALITY (part-03)">
+    <div class="mini m1" data-mini="2052163352231858537" data-depth="14" style="left:46px;top:400px;animation-delay:-4.1s" role="button" tabindex="0" aria-label="INSTA vs REALITY (part-03)">
       <img src="top1.jpg" alt="" style="object-position:center 12%" />
       <div><b>INSTA vs REALITY (part-03)</b><span class="mini-views">1.58M views</span></div>
     </div>
-    <div class="mini" data-mini="2125297785608327429" data-depth="30" style="right:5%;top:64px;animation-delay:-0.1s" role="button" tabindex="0" aria-label="Hailey Rose NSFW Edit">
+    <div class="mini m2" data-mini="2125297785608327429" data-depth="30" style="right:46px;top:430px;animation-delay:-0.1s" role="button" tabindex="0" aria-label="Hailey Rose NSFW Edit">
       <img src="top10.jpg" alt="" style="object-position:center 12%" />
       <div><b>Hailey Rose NSFW Edit<span class="nw">NEW</span></b><span class="mini-views">247.2K views</span></div>
     </div>
-    <div class="mini" data-mini="2111244845604057303" data-depth="22" style="left:11%;bottom:170px;animation-delay:-2.1s" role="button" tabindex="0" aria-label="INSTA vs REALITY (part-05)">
+    <div class="mini m3" data-mini="2111244845604057303" data-depth="22" style="left:46px;top:610px;animation-delay:-2.1s" role="button" tabindex="0" aria-label="INSTA vs REALITY (part-05)">
       <img src="top4.jpg" alt="" style="object-position:center 30%" />
       <div><b>INSTA vs REALITY (part-05)</b><span class="mini-views">624.1K views</span></div>
     </div>
-    <div class="mini" data-mini="2019715227202527493" data-depth="38" style="right:9%;bottom:300px;animation-delay:-3.1s" role="button" tabindex="0" aria-label="Resmi NSFW Edit (3)">
+    <div class="mini m4" data-mini="2019715227202527493" data-depth="38" style="right:46px;top:610px;animation-delay:-3.1s" role="button" tabindex="0" aria-label="Resmi NSFW Edit (3)">
       <img src="top2.jpg" alt="" style="object-position:center 8%" />
       <div><b>Resmi NSFW Edit (3)</b><span class="mini-views">478.2K views</span></div>
     </div>
-    
-    <div class="herobadge"><svg class="badge-rot" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cirCH" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#cirCH">NEO • VIDEO EDITS • ON X • </textPath></text><text x="50" y="56" text-anchor="middle" class="arr">↗</text></svg></div>
+    <div class="mini m5" data-mini="2004992673334395073" data-depth="18" style="left:46px;top:770px;animation-delay:-1.4s" role="button" tabindex="0" aria-label="Diya Gowda Edit">
+      <img src="top6.jpg" alt="" style="object-position:center 25%" />
+      <div><b>Diya Gowda Edit</b><span class="mini-views">352.1K views</span></div>
+    </div>
+    <div class="mini m6" data-mini="2050328769408483716" data-depth="26" style="right:46px;top:770px;animation-delay:-5.2s" role="button" tabindex="0" aria-label="INSTA vs REALITY (part-01)">
+      <img src="top9.jpg" alt="" style="object-position:center 15%" />
+      <div><b>INSTA vs REALITY (part-01)</b><span class="mini-views">258K views</span></div>
+    </div>
   </div>
-  <div class="stackb">
-    <div class="stk"><img src="top1.jpg" alt="" /><img src="top4.jpg" alt="" /><img src="top10.jpg" alt="" /><img src="top2.jpg" alt="" /></div>
-    <p><b data-tot="views">8.7M+</b> views across all videos</p>
-  </div>
-  <div class="newedits">+ New edits every week</div>
 </header>
 <div class="marquee"><div class="serif">INSTA vs REALITY ✦ RESMI NAIR ✦ HAILEY ROSE ✦ SYDNEY SWEENEY ✦ DIYA GOWDA ✦ MALLU EDITS ✦ FAV STARS ✦ </div></div>
 <div class="wrap">
   <section class="blk rv" id="latest" aria-label="Latest videos">
-    <div class="label">Latest</div>
     <h2 class="sec serif">Fresh off<br /><em>the timeline</em></h2>
     <div class="latwrap latest-slider">
       <div class="latrow" id="latrow">
