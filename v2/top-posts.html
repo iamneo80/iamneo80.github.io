@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#050505" />
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+<title>Top Posts — N E O</title>
+<meta name="description" content="N E O on X." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="N E O — @iamneo80" />
+<meta property="og:description" content="Posting on X. Nothing else!" />
+<meta property="og:url" content="https://iamneo80.github.io/" />
+<meta property="og:image" content="https://iamneo80.github.io/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+:root{--bg:#0B0B10;--ink:#f4f1ea;--muted:#9aa79c;--text:#f4f1ea;--green:#ffffff;--glass:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{background:radial-gradient(1100px 720px at 85% -5%, rgba(99,91,175,.17), rgba(99,91,175,0) 60%),radial-gradient(900px 650px at 6% 14%, rgba(70,70,95,.20), rgba(70,70,95,0) 55%),linear-gradient(180deg,#0D0D13 0%,#08080C 55%,#060608 100%);background-attachment:fixed;color:#f4f1ea;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
+img{user-select:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 46px}
+@media(max-width:700px){.wrap{padding:0 18px}}
+section.blk{margin-top:96px}
+@media(max-width:700px){section.blk{margin-top:64px}}
+.search-strip{position:relative;z-index:40}
+
+nav.topnav{display:flex;align-items:center;justify-content:space-between;padding:24px 46px;max-width:1440px;margin:0 auto;position:relative;z-index:30}
+.logo{font-size:27px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo i{color:#b9bec9;font-style:normal}
+.navlinks{display:flex;gap:34px;font-size:14.5px;color:#c9c9c9}
+.navlinks a{color:inherit;text-decoration:none;position:relative;padding:4px 0}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:0;height:1.5px;width:0;background:#f4f1ea;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.navlinks a:hover::after{width:100%}
+.navlinks a.on{color:#fff}
+.navlinks a.on::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center}
+.srch{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f4f1ea;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.srch svg{width:17px;height:17px}
+.cta-w{background:#f4f1ea;color:#0a0a0a;border:none;padding:11px 22px;border-radius:999px;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+@media(max-width:700px){
+  nav.topnav{flex-wrap:wrap;padding:16px 18px 6px;row-gap:4px}
+  .logo{font-size:24px}
+  .srch{width:36px;height:36px}
+  .cta-w{padding:9px 16px;font-size:13.5px}
+  .navlinks{order:3;width:100%;gap:22px;padding:8px 0 6px;font-size:13.5px;overflow-x:auto;white-space:nowrap}
+}
+footer.site{border-top:1px solid rgba(255,255,255,.1);padding:32px 0 38px;text-align:center;margin-top:80px}
+footer.site p{color:#a7a7a7;font-size:14px}
+footer.site a{color:#f4f1ea;text-decoration:none}
+.label{font-size:12.5px;letter-spacing:3.5px;color:#9aa0ab;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}
+.serif{font-family:'Playfair Display',Georgia,serif}
+h2.sec{font-size:56px;font-weight:500;line-height:1.08;margin-top:20px}
+h2.sec em{font-style:italic;font-weight:600}
+@media(max-width:700px){h2.sec{font-size:36px}}
+.rv.pre{opacity:0;transform:translateY(26px)}
+.rv{transition:opacity .8s ease,transform .8s ease}
+.btnw{background:#f4f1ea;color:#0a0a0a;border:none;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;position:relative;overflow:hidden}
+.btng{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#f4f1ea;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;position:relative;overflow:hidden}
+.shine::before{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s;pointer-events:none}
+.shine:hover::before{left:130%}
+.badge-rot{animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-rot text{font-size:10.2px;letter-spacing:2.6px;fill:#c9c9c9;font-family:system-ui,sans-serif}
+.badge-rot .arr{fill:#f4f1ea;font-size:15px;letter-spacing:0}
+
+/* ---- hero ---- */
+.hero{position:relative;max-width:1360px;margin:0 auto;padding:34px 46px 0;min-height:860px;overflow:hidden}
+.hero h1{font-size:88px;font-weight:500;line-height:1.05;position:relative;z-index:6}
+.hero h1 em{font-style:italic;font-weight:600}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(26px);animation:wup .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wup{to{opacity:1;transform:none}}
+.hero .sub{color:#a7a7a7;font-size:17px;margin-top:18px;position:relative;z-index:6}
+.hero .btns{display:flex;gap:12px;margin-top:26px;position:relative;z-index:6}
+.seat{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:620px;max-width:92vw;z-index:2;pointer-events:none}
+.mini{position:absolute;background:rgba(20,20,22,.66);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:15px;padding:9px 12px 9px 9px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 44px rgba(0,0,0,.55);cursor:pointer;z-index:5;animation:floaty 6.5s ease-in-out infinite;transition:box-shadow .3s}
+.mini:hover{box-shadow:0 30px 60px rgba(0,0,0,.75)}
+.mini img{width:42px;height:58px;object-fit:cover;border-radius:9px}
+.mini b{font-size:13px;display:block;line-height:1.25}
+.mini span{font-size:11.5px;color:#b9bec9}
+.mini .nw{background:#f4f1ea;color:#0a0a0a;font-size:9px;font-weight:700;padding:2px 6px;border-radius:99px;margin-left:5px;vertical-align:2px}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-9px}}
+.sidestat{position:absolute;top:300px;z-index:5;max-width:210px}
+.sidestat b{font-size:31px;display:block;font-weight:700}
+.sidestat span{color:#a7a7a7;font-size:14px;line-height:1.5;display:block;margin-top:5px}
+.sidestat.l{left:46px;top:478px}.sidestat.r{right:46px;text-align:right}
+.herobadge{position:absolute;right:120px;bottom:190px;width:104px;height:104px;z-index:5}
+.stackb{position:absolute;left:46px;bottom:34px;z-index:6;display:flex;align-items:center;gap:13px}
+.stackb .stk{display:flex}
+.stackb .stk img{width:37px;height:50px;object-fit:cover;border-radius:8px;border:2px solid #050505;margin-left:-13px;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.stackb .stk img:first-child{margin-left:0}
+.stackb p{font-size:14.5px;color:#c9c9c9}
+.stackb p b{color:#fff}
+.newedits{position:absolute;right:46px;bottom:40px;z-index:6;color:#c9c9c9;font-size:14.5px}
+@media(max-width:1100px){.sidestat{display:none}.herobadge{right:36px;bottom:230px}}
+@media(max-width:700px){
+  .hero{padding:26px 18px 0;min-height:0;overflow:visible}
+  .hero h1{font-size:47px}
+  .hero .sub{font-size:14.5px;margin-top:13px}
+  .hero .btns{margin-top:20px}
+  .hero .btns .btnw,.hero .btns .btng{padding:12px 19px;font-size:14px}
+  .seatstage{position:relative;height:302px;margin-top:14px}
+  .seat{width:336px}
+  .herobadge{width:72px;height:72px;right:8px;bottom:104px}
+  .stackb{position:static;margin-top:14px}
+  .newedits{display:none}
+  .mini{padding:7px 10px 7px 7px}
+  .mini img{width:34px;height:46px}
+  .mini b{font-size:11.5px}.mini span{font-size:10.5px}
+  .mini[data-mini="2111244845604057303"],.mini[data-mini="2019715227202527493"]{display:none}
+  .mini[data-mini="2125297785608327429"]{left:0!important;right:auto!important;top:16px!important}
+  .mini[data-mini="2052163352231858537"]{left:auto!important;right:0!important;top:118px!important}
+}
+/* ---- marquee ---- */
+.marquee{overflow:hidden;white-space:nowrap;padding:26px 0 4px;border-top:1px solid rgba(255,255,255,.07);margin-top:10px}
+.marquee div{display:inline-block;font-size:21px;font-style:italic;color:#8f959f;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---- about ---- */
+.aboutcopy{font-size:27px;line-height:1.5;max-width:900px;margin-top:26px;font-weight:500}
+.aboutcopy i{color:#a7a7a7}
+@media(max-width:700px){.aboutcopy{font-size:19.5px}}
+.statsband{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);margin-top:38px;position:relative}
+.statsband div{flex:1;min-width:120px;padding:20px 10px;text-align:center}
+.statsband b{font-size:24px;display:block}
+.statsband span{font-size:10.5px;letter-spacing:1.8px;color:#9aa0ab;text-transform:uppercase;display:block;margin-top:5px}
+@media(max-width:700px){.statsband b{font-size:19px}}
+/* ---- latest ---- */
+.latwrap{margin-top:28px;position:relative}
+.latrow{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.latrow::-webkit-scrollbar{display:none}
+.lat{flex:0 0 auto;width:172px;scroll-snap-align:start;text-decoration:none;color:var(--ink);position:relative}
+.lat .ph{width:172px;height:234px;border-radius:14px;overflow:hidden;position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.lat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lat:hover img{transform:scale(1.05)}
+.lat .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;color:rgba(255,255,255,.28)}
+.lat b{font-size:14px;display:block;margin-top:10px;line-height:1.35}
+.lat span{font-size:12px;color:#9aa0ab}
+.lat .nw{position:absolute;top:9px;left:9px;background:#f4f1ea;color:#0a0a0a;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:99px;z-index:2}
+@media(max-width:700px){.lat{width:128px}.lat .ph{width:128px;height:174px}.lat b{font-size:12.5px}}
+/* ---- fan ---- */
+.fanstage{position:relative;height:540px;perspective:1500px;margin-top:16px}
+.faninner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.fancard{position:absolute;left:50%;top:50%;width:308px;height:440px;margin:-220px 0 0 -154px;border-radius:18px;overflow:hidden;cursor:pointer;background:#101012;box-shadow:0 34px 70px rgba(0,0,0,.65);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .65s,filter .65s;will-change:transform}
+.fancard>img{width:100%;height:100%;object-fit:cover;display:block}
+.fancard .tp-badge.newb{position:absolute;top:12px;left:12px;background:#f4f1ea;color:#0a0a0a;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;z-index:3}
+.fancard .tp-badge.million{display:none}
+.faninfo{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(13,13,15,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 15px;display:none;align-items:center;gap:10px;z-index:3}
+.fancard.is-center .faninfo{display:flex}
+.faninfo .tt{flex:1;min-width:0}
+.faninfo .tp-title-in{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faninfo .fv2{font-size:12px;color:#c9c9c9;margin-top:2px}
+.faninfo .view{flex:none;background:#f4f1ea;color:#0a0a0a;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px}
+.fanfloor{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:560px;max-width:80vw;height:60px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.13),transparent 70%);pointer-events:none}
+.fanbar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.fanbar button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;font-size:16px;cursor:pointer}
+.fanbar button:active{transform:scale(.93)}
+.fanbar .ct{font-size:16px;font-weight:700}
+.fanbar .ct span{color:#8b9099;font-size:13px;font-weight:400}
+.fanstats{display:flex;justify-content:center;gap:52px;margin-top:24px;flex-wrap:wrap}
+.fanstats div{text-align:center}
+.fanstats b{font-size:21px;display:block}
+.fanstats span{font-size:10px;letter-spacing:1.8px;color:#9aa0ab;text-transform:uppercase;display:block;margin-top:4px}
+@media(max-width:700px){
+  .fanstage{height:360px}
+  .fancard{width:196px;height:280px;margin:-140px 0 0 -98px;border-radius:15px}
+  .fanstats{gap:30px}
+  .fanstats b{font-size:16.5px}
+  .faninfo{left:8px;right:8px;bottom:8px;padding:9px 11px}
+  .faninfo .tp-title-in{font-size:12px}
+}
+/* ---- collections rows ---- */
+.rows{display:flex;flex-direction:column;gap:16px;margin-top:40px}
+.row2{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px 26px 18px 18px;cursor:pointer;text-decoration:none;color:var(--ink);transition:transform .4s cubic-bezier(.2,.8,.2,1),background .4s;position:relative}
+.row2:hover{transform:translateY(-4px);background:rgba(255,255,255,.075)}
+.row2 .thumbs{display:flex;flex:0 0 auto}
+.row2 .thumbs img{width:58px;height:78px;object-fit:cover;border-radius:9px;margin-left:-14px;box-shadow:0 12px 26px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.row2 .thumbs img:first-child{margin-left:0}
+.row2 .thumbs img:nth-child(1){transform:rotate(-6deg)}
+.row2 .thumbs img:nth-child(3){transform:rotate(6deg)}
+.row2:hover .thumbs img:nth-child(1){transform:rotate(-11deg) translateX(-4px)}
+.row2:hover .thumbs img:nth-child(2){transform:translateY(-6px)}
+.row2:hover .thumbs img:nth-child(3){transform:rotate(11deg) translateX(4px)}
+.row2 h3{font-size:31px;font-weight:600;flex:1}
+.row2 h3 span{display:block;font-family:system-ui;font-size:13.5px;font-weight:400;color:#a7a7a7;margin-top:4px}
+.row2 .open{background:#f4f1ea;color:#0a0a0a;padding:9px 20px;border-radius:999px;font-weight:600;font-size:14px;flex:0 0 auto}
+.row2 .open.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#f4f1ea}
+@media(max-width:700px){
+  .rows{gap:12px;margin-top:28px}
+  .row2{gap:14px;padding:12px 14px;border-radius:18px}
+  .row2 .thumbs img{width:40px;height:54px;border-radius:7px;margin-left:-10px}
+  .row2 h3{font-size:19.5px}
+  .row2 h3 span{font-size:11.5px;margin-top:2px}
+  .row2 .open{padding:7px 15px;font-size:12.5px}
+}
+/* ---- follow row / misc ---- */
+.followrow{display:flex;gap:12px;justify-content:center;margin-top:70px;flex-wrap:wrap}
+.totop{display:block;text-align:center;margin-top:34px;color:#9aa0ab;font-size:13.5px;text-decoration:none}
+
+.search-strip{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.search-strip.open{max-height:76px}
+.search-in{max-width:880px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:10px}
+.search-back{flex:none;font:inherit;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#f4f1ea;cursor:pointer}
+.search-in input{flex:1;font:inherit;font-size:15px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#f4f1ea;outline:none}
+.search-in input:focus{border-color:rgba(255,255,255,.55)}
+</style>
+<style>
+.gate {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(6, 8, 7, 0.6);
+        -webkit-backdrop-filter: blur(20px) saturate(150%);
+        backdrop-filter: blur(20px) saturate(150%);
+        transition: opacity 0.45s ease;
+      }
+
+      .gate.gate-out { opacity: 0; pointer-events: none; }
+
+      .gate-card {
+        text-align: center;
+        max-width: 340px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 28px;
+        padding: 36px 28px 30px;
+        box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.85);
+        animation: gateIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .gate-badge {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        background: rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--green);
+      }
+
+      .gate-card h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+
+      .gate-card p { font-size: 14.5px; color: var(--muted); line-height: 1.55; margin-bottom: 24px; }
+
+      .gate-btns { display: flex; gap: 10px; justify-content: center; }
+
+      .gate-rem { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 13px; color: var(--muted); cursor: pointer; }
+
+      .gate-rem input { width: 16px; height: 16px; accent-color: #ffffff; cursor: pointer; }
+
+      /* Global search results */
+      .gs-panel { position: fixed; top: 70px; left: 12px; right: 12px; z-index: 44; max-width: 560px; margin: 0 auto; border-radius: 16px; border: 1px solid var(--glass-border); background: rgba(16, 20, 17, 0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); overflow: hidden; display: none; }
+
+      .gs-panel.show { display: block; }
+
+      .gs-row { display: flex; align-items: center; gap: 10px; padding: 12px 15px; color: var(--text); text-decoration: none; font-size: 14.5px; font-weight: 600; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
+      .gs-row:first-child { border-top: none; }
+
+      .gs-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      .gs-tag { flex: none; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+      .go .ripple-ink, .latest-watch .ripple-ink, .yes .ripple-ink, .gate-yes .ripple-ink { background: rgba(0, 0, 0, 0.13); }
+
+      .newtoast { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 45; max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 18px; border: 1px solid var(--glass-border); background: rgba(18, 22, 19, 0.88); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); transform: translateY(180%); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+      .newtoast.show { transform: translateY(0); }
+
+      .newtoast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+
+      .newtoast-lbl { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+      .newtoast-title { font-size: 15.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      .newtoast-watch { flex: none; background: var(--green); color: #06130b; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; text-decoration: none; }
+
+      .newtoast-x { flex: none; font: inherit; font-size: 17px; line-height: 1; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05); color: var(--muted); cursor: pointer; }
+
+      .gate-btn {
+        appearance: none;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 11px 30px;
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .gate-btn:active { transform: scale(0.96); }
+
+      .gate-yes { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.65); color: var(--green); }
+
+      .gate-yes:hover { background: rgba(255, 255, 255, 0.24); }
+
+      .gate-no { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); color: var(--muted); }
+
+      .gate-no:hover { color: var(--ink); }
+</style>
+<style>
+.sheet-back { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+      .sheet-back.open { opacity: 1; pointer-events: auto; }
+      .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; max-width: 520px; margin: 0 auto; background: rgba(18,20,19,0.92); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.14); border-bottom: none; border-radius: 26px 26px 0 0; padding: 14px 18px 26px; transform: translateY(105%); transition: transform 0.32s cubic-bezier(0.22,1,0.36,1); }
+      .sheet.open { transform: translateY(0); }
+      .sheet-grip { display: block; width: 40px; height: 4.5px; border-radius: 3px; background: rgba(255,255,255,0.3); margin: 0 auto 14px; }
+      .sheet-row { display: flex; gap: 14px; align-items: center; }
+      .sheet-row img { width: 64px; height: 100px; object-fit: cover; border-radius: 12px; flex: none; }
+      .sheet-title { font-size: 17.5px; font-weight: 700; line-height: 1.3; }
+      .sheet-meta { color: var(--muted); font-size: 13.5px; font-weight: 600; margin-top: 5px; }
+      .sheet-meta svg { width: 14px; height: 14px; vertical-align: -2.5px; }
+      .sheet-x { position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; font-size: 16px; cursor: pointer; }
+      .sheet-go { display: block; margin-top: 18px; text-align: center; padding: 14px; border-radius: 999px; background: #ffffff; color: #101312; font-weight: 800; font-size: 15.5px; text-decoration: none; }
+</style>
+<style id="feat-share-full">
+.sheet-share{display:block;width:100%;margin-top:10px;padding:14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:15.5px;cursor:pointer;font-family:inherit;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fullview{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center}
+.fullview.open{display:flex}
+.fullview img{height:100%;max-width:100%;object-fit:contain}
+.fv-x{position:absolute;top:16px;right:20px;background:none;border:none;color:#fff;font-size:32px;font-weight:300;cursor:pointer;line-height:1}
+.fv-cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:13.5px}
+#sheetImg{cursor:zoom-in}
+</style>
+<style id="gate-modern">
+/* Age gate — Glass Rise (Neo picked sample A, 2026-12-02) */
+.gate{animation:gateBgIn .9s ease backwards}
+@keyframes gateBgIn{from{opacity:0}to{opacity:1}}
+.gate-card{animation:gateRise 1s cubic-bezier(.3,1.35,.35,1) .1s backwards!important;transition:transform .45s ease,filter .45s ease,opacity .45s ease}
+@keyframes gateRise{from{opacity:0;transform:translateY(46px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.gate-card>*{animation:gateSt .6s cubic-bezier(.22,1,.36,1) backwards}
+.gate-card>*:nth-child(1){animation-delay:.38s}
+.gate-card>*:nth-child(2){animation-delay:.5s}
+.gate-card>*:nth-child(3){animation-delay:.6s}
+.gate-card>*:nth-child(4){animation-delay:.74s}
+.gate-card>*:nth-child(5){animation-delay:.88s}
+.gate-card>.gate-btns{animation:none!important}
+@keyframes gateSt{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.gate-badge{width:76px!important;height:76px!important;padding:0!important;margin:0 auto 20px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;font-size:26px!important;letter-spacing:-.02em!important;color:#fff!important;border:2px solid transparent!important;background:linear-gradient(rgba(18,24,20,.92),rgba(18,24,20,.92)) padding-box,linear-gradient(140deg,#ffffff,#7d8f83 55%,#e8f0ea) border-box!important}
+.gate-yes,.gate-btns .yes{position:relative;overflow:hidden}
+.gate-yes::after,.gate-btns .yes::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:gateShine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes gateShine{0%,55%{left:-80%}85%,100%{left:130%}}
+.gate-btn,.gate-btns button{transition:transform .18s cubic-bezier(.34,1.6,.4,1),background .2s ease,border-color .2s ease!important}
+.gate-btn:active,.gate-btns button:active{transform:scale(.93)!important}
+.gate-rem input{appearance:none;-webkit-appearance:none;width:36px!important;height:21px!important;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);position:relative;cursor:pointer;flex:none;transition:background .25s ease;margin:0}
+.gate-rem input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.34,1.4,.4,1)}
+.gate-rem input:checked{background:rgba(255,255,255,.88)}
+.gate-rem input:checked::after{left:17px;background:#0a140d}
+.gate.gate-out .gate-card,.gate.hide .gate-card{opacity:0;transform:scale(.94) translateY(10px);filter:blur(6px)}
+@media (prefers-reduced-motion: reduce){.gate,.gate-card,.gate-card>*{animation:none!important}.gate-yes::after,.gate-btns .yes::after{animation:none!important;display:none}}
+
+.gate-btns,.gate-btns *{animation:none!important;transition:none!important}
+.gate-yes::after,.gate-btns .yes::after{display:none!important}
+</style>
+<script>try{var r=+localStorage.getItem("neo-age-remember")||0;if(sessionStorage.getItem("neo-age-ok")==="1"||(r&&Date.now()-r<2592000000)){document.documentElement.classList.add("age-ok");sessionStorage.setItem("neo-age-ok","1");}}catch(e){}</script>
+<style id="gate-first">html:not(.age-ok) body{visibility:hidden}html:not(.age-ok) .gate{visibility:visible;display:flex!important}html.age-ok .gate{display:none!important}html:not(.age-ok){overflow:hidden}</style>
+<style id="xmas-flakes">
+.flk { position: absolute; color: #ffffff; pointer-events: none; z-index: 2; }
+.flk svg { display: block; width: 100%; height: 100%; }
+.about-card { position: relative; }
+.stats, .latest-slider, .coll-card { position: relative; overflow: hidden; }
+@keyframes flkFall { from { transform: translate(0, -22px) rotate(var(--r)); } to { transform: translate(var(--sway), var(--fall)) rotate(calc(var(--r) + 160deg)); } }
+.flk-off .flk { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .flk { animation: none !important; } }
+</style>
+
+
+
+
+<script>try{var _t=localStorage.getItem('neo-theme');if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<style>/* theme modes (Neo 2026-12-08): trending black dark + off-white light, toggle in nav */
+.themebtn svg{width:18px;height:18px}
+.themebtn .ic-moon{display:none}
+html[data-theme="light"] .themebtn .ic-sun{display:none}
+html[data-theme="light"] .themebtn .ic-moon{display:block}
+html[data-theme="light"]{--bg:#F3EFE6;--ink:#181510;--text:#181510;--muted:#6F6A5C;--glass:rgba(255,255,255,.55);--glass-border:rgba(24,21,16,.13)}
+html[data-theme="light"] body{background:radial-gradient(1100px 720px at 85% -5%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%),radial-gradient(900px 650px at 6% 14%, rgba(214,205,182,.35), rgba(214,205,182,0) 55%),linear-gradient(180deg,#F6F3EC 0%,#F1EDE2 55%,#EDE8DB 100%);background-attachment:fixed;color:#181510}
+html[data-theme="light"] .navlinks{color:#55503F}
+html[data-theme="light"] .navlinks a.on{color:#181510}
+html[data-theme="light"] .navlinks a::after{background:#181510}
+html[data-theme="light"] .logo i{color:#8A8578}
+html[data-theme="light"] .srch{border-color:rgba(24,21,16,.25);background:rgba(255,255,255,.5);color:#181510}
+html[data-theme="light"] .cta-w{background:#181510;color:#F6F3EC}
+html[data-theme="light"] .btnw{background:#181510;color:#F6F3EC}
+html[data-theme="light"] .btng{background:rgba(24,21,16,.06);border-color:rgba(24,21,16,.18);color:#181510}
+html[data-theme="light"] .mini{background:rgba(255,255,255,.62);border-color:rgba(24,21,16,.12);color:#181510;box-shadow:0 18px 40px rgba(24,21,16,.14)}
+html[data-theme="light"] .sidestat span{color:#6F6A5C}
+html[data-theme="light"] .newedits{color:#55503F}
+html[data-theme="light"] .stackb p{color:#55503F}
+html[data-theme="light"] .stackb p b{color:#181510}
+html[data-theme="light"] .stackb .stk img{border-color:#F3EFE6}
+html[data-theme="light"] .herobadge text{fill:#181510}
+html[data-theme="light"] .marquee{border-top-color:rgba(24,21,16,.1)}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <div class="gate-badge" aria-hidden="true">18+</div>
+        <h2 id="gate-title">Age verification</h2>
+        <p id="gate-text">This page is for adults only.<br />Are you 18 or older?</p>
+        <div class="gate-btns" id="gate-btns">
+          <button class="gate-btn gate-yes" id="gate-yes" type="button">Yes</button>
+          <button class="gate-btn gate-no" id="gate-no" type="button">No</button>
+        </div>
+        <label class="gate-rem"><input type="checkbox" id="gate-rem" /><span>Remember me on this device</span></label>
+      </div>
+    </div>
+
+<div class="search-strip" id="search-strip">
+      <div class="search-in">
+        <button class="search-back" id="search-back" type="button">Back</button>
+        <input id="search-input" type="search" placeholder="Search posts&hellip;" autocomplete="off" />
+      </div>
+    </div>
+    <div class="gs-panel" id="gs-panel"></div>
+
+<nav class="topnav">
+  <a class="logo serif" href="index.html">Neo<i>.</i></a>
+  <div class="navlinks"><a href="index.html">Home</a><a href="about.html">About</a><a href="top-posts.html" class="on">Top Posts</a><a href="collections.html">Collections</a></div>
+  <div class="navr"><button class="srch themebtn" id="theme-toggle" type="button" aria-label="Toggle theme"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button><button class="srch" id="nav-search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button><a class="cta-w shine magnetic" href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">Follow on X ↗</a></div>
+</nav>
+<main>
+<div class="wrap">
+  <section class="blk rv" id="topposts" aria-label="Top posts">
+    <div class="label">Top Posts</div>
+    <h2 class="sec serif">The ones they<br /><em>replay.</em></h2>
+    <div class="fanstage" id="fanstage">
+      <div class="fanfloor"></div>
+      <div class="faninner" id="faninner">
+        <div class="fancard" data-id="2052163352231858537">
+          <img src="top1.jpg" alt="INSTA vs REALITY (part-03) poster" style="object-position:center 12%" />
+          
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">INSTA vs REALITY (part-03)</p><p class="fv2"><span class="fi-views">1.58M</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>1.58M &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>15.24K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>903 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>17</span></span>
+        </div>
+        <div class="fancard" data-id="2111244845604057303">
+          <img src="top4.jpg" alt="INSTA vs REALITY (part-05) poster" style="object-position:center 30%" />
+          <span class="tp-badge newb">New</span>
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">INSTA vs REALITY (part-05)</p><p class="fv2"><span class="fi-views">624.1K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>624.1K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>5.99K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>969 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>27</span></span>
+        </div>
+        <div class="fancard" data-id="2050328989517119771">
+          <img src="top3.jpg" alt="INSTA vs REALITY (part-02) poster" style="object-position:center 88%" />
+          
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">INSTA vs REALITY (part-02)</p><p class="fv2"><span class="fi-views">584.3K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>584.3K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>4.56K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>626 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>23</span></span>
+        </div>
+        <div class="fancard" data-id="2072757864557646256">
+          <img src="top5.jpg" alt="Sydney Sweeney NSFW Edit poster" style="object-position:center 15%" />
+          
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">Sydney Sweeney NSFW Edit</p><p class="fv2"><span class="fi-views">543.7K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>543.7K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>6.7K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>311 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>3</span></span>
+        </div>
+        <div class="fancard" data-id="2019715227202527493">
+          <img src="top2.jpg" alt="Resmi NSFW Edit (3) poster" style="object-position:center 8%" />
+          
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">Resmi NSFW Edit (3)</p><p class="fv2"><span class="fi-views">478.2K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>478.2K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>2.93K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>422 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>19</span></span>
+        </div>
+        <div class="fancard" data-id="2004992673334395073">
+          <img src="top6.jpg" alt="Diya Gowda Edit poster" style="object-position:center 25%" />
+          
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">Diya Gowda Edit</p><p class="fv2"><span class="fi-views">352.1K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>352.1K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>1.78K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>316 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>6</span></span>
+        </div>
+        <div class="fancard" data-id="2065859609039159714">
+          <img src="top7.jpg" alt="Resmi NSFW Edit (5) poster" style="object-position:center 15%" />
+          
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">Resmi NSFW Edit (5)</p><p class="fv2"><span class="fi-views">271.1K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>271.1K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>1.76K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>270 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>12</span></span>
+        </div>
+        <div class="fancard" data-id="2056678914089787616">
+          <img src="top8.jpg" alt="Fav Stars 1 poster" style="object-position:center 12%" />
+          
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">Fav Stars 1</p><p class="fv2"><span class="fi-views">260.9K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>260.9K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>3.66K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>239 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>27</span></span>
+        </div>
+        <div class="fancard" data-id="2050328769408483716">
+          <img src="top9.jpg" alt="INSTA vs REALITY (part-01) poster" style="object-position:center 15%" />
+          
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">INSTA vs REALITY (part-01)</p><p class="fv2"><span class="fi-views">258K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>258K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>2.47K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>305 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>9</span></span>
+        </div>
+        <div class="fancard" data-id="2125297785608327429">
+          <img src="top10.jpg" alt="Hailey Rose NSFW Edit poster" style="object-position:center 12%" />
+          <span class="tp-badge newb">New</span>
+          <div class="faninfo"><div class="tt"><p class="tp-title-in">Hailey Rose NSFW Edit</p><p class="fv2"><span class="fi-views">247.2K</span> views</p></div><span class="view">View →</span></div>
+          <span class="post-meta" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>247.2K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>6.43K &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>460 &middot; <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>8</span></span>
+        </div>
+        
+      </div>
+    </div>
+    <div class="fanbar"><button id="fanPrev" type="button" aria-label="Previous">←</button><div class="ct"><b id="fanNum">01</b> <span>/ 10</span></div><button id="fanNext" type="button" aria-label="Next">→</button></div>
+    <div class="fanstats">
+      <div><b id="fs-views">—</b><span>Views</span></div>
+      <div><b id="fs-likes">—</b><span>Likes</span></div>
+      <div><b id="fs-reposts">—</b><span>Reposts</span></div>
+      <div><b id="fs-comments">—</b><span>Comments</span></div>
+    </div>
+  </section>
+  <div class="followrow">
+    <a class="btnw shine magnetic" href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">Follow on X</a>
+    <button class="btng magnetic" id="share-btn" type="button"><span id="share-label">Share</span></button>
+  </div>
+  <a class="totop" href="#">Back to top</a>
+</div>
+</main>
+<footer class="site">
+  <p>&copy; 2026 Neo. All posts live on <a href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">X</a>.</p>
+  <span id="pageviews" hidden><span id="pv-num">0</span></span>
+</footer>
+<div class="sheet-back" id="sheetBack"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="false">
+      <span class="sheet-grip"></span>
+      <button class="sheet-x" id="sheetX" type="button" aria-label="Close">&times;</button>
+      <div class="sheet-row">
+        <img id="sheetImg" alt="" />
+        <div><p class="sheet-title" id="sheetTitle"></p><p class="sheet-meta" id="sheetMeta"></p></div>
+      </div>
+      <a class="sheet-go" id="sheetGo" href="#" target="_blank" rel="noopener noreferrer">View on X</a>
+      <button class="sheet-share" id="sheetShare" type="button">Share this post</button>
+    </div>
+    <div class="fullview" id="fullView"><img id="fvImg" alt=""/><button class="fv-x" id="fvX" type="button" aria-label="Close">&times;</button><p class="fv-cap" id="fvCap"></p></div>
+
+<script>
+      // 18+ age gate — asks once per session
+      (function () {
+        var gate = document.getElementById("gate");
+        var ok = false;
+        try { ok = sessionStorage.getItem("neo-age-ok") === "1"; if (!ok) { var rem = +localStorage.getItem("neo-age-remember") || 0; if (rem && Date.now() - rem < 30 * 24 * 3600 * 1000) { ok = true; sessionStorage.setItem("neo-age-ok", "1"); } } } catch (e) { }
+        if (ok) { gate.remove(); return; }
+        gate.hidden = false;
+        document.body.classList.add("gate-locked");
+        document.getElementById("gate-yes").addEventListener("click", function () {
+          try { sessionStorage.setItem("neo-age-ok", "1"); var remBox = document.getElementById("gate-rem"); if (remBox && remBox.checked) localStorage.setItem("neo-age-remember", "" + Date.now()); } catch (e) { }
+          gate.classList.add("gate-out"); document.documentElement.classList.add("age-ok");
+          document.body.classList.remove("gate-locked");
+          setTimeout(function () { gate.remove(); }, 480);
+        });
+        document.getElementById("gate-no").addEventListener("click", function () {
+          document.getElementById("gate-title").textContent = "18+ only";
+          document.getElementById("gate-text").textContent = "Sorry, you must be 18 or older to view this page.";
+          document.getElementById("gate-btns").remove();
+        });
+      })();
+    </script>
+<script>
+      (function () {
+        var searchBtn = document.getElementById('nav-search');
+        var strip = document.getElementById('search-strip');
+        var input = document.getElementById('search-input');
+        var backBtn = document.getElementById('search-back');
+        if (!searchBtn || !strip || !input) return;
+        searchBtn.addEventListener('click', function () {
+          var open = strip.classList.toggle('open');
+          if (open) input.focus();
+        });
+        backBtn.addEventListener('click', function () {
+          input.value = '';
+          input.dispatchEvent(new Event('input'));
+          strip.classList.remove('open');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') strip.classList.remove('open');
+        });
+      })();
+    </script>
+<script>
+      // Global search: home search also finds every video by name
+      (function () {
+        var input = document.getElementById("search-input");
+        var panel = document.getElementById("gs-panel");
+        if (!input || !panel || !window.fetch || !window.DOMParser) return;
+        var videos = [];
+        fetch("../all-works.html").then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          Array.prototype.forEach.call(doc.querySelectorAll("a.item"), function (a) {
+            var clone = a.cloneNode(true);
+            var b = clone.querySelector(".badge"); if (b) b.remove();
+            var g = clone.querySelector(".go"); if (g) g.remove();
+            var nm = clone.textContent.trim();
+            if (nm) videos.push({ name: nm, href: a.getAttribute("href") });
+          });
+        }).catch(function () { });
+        function hide() { panel.classList.remove("show"); panel.innerHTML = ""; }
+        input.addEventListener("input", function () {
+          var q = input.value.trim().toLowerCase();
+          if (!q) { hide(); return; }
+          var hits = videos.filter(function (v) { return v.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+          if (!hits.length) { hide(); return; }
+          panel.innerHTML = hits.map(function () { return '<a class="gs-row" target="_blank" rel="noopener noreferrer"><span class="gs-name"></span><span class="gs-tag">Video</span></a>'; }).join("");
+          Array.prototype.forEach.call(panel.querySelectorAll(".gs-row"), function (row, i) {
+            row.setAttribute("href", hits[i].href);
+            row.querySelector(".gs-name").textContent = hits[i].name;
+          });
+          panel.classList.add("show");
+        });
+        var back = document.getElementById("search-back");
+        if (back) back.addEventListener("click", hide);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+      })();
+    </script>
+<script>
+      // Live X stats: following + followers refresh automatically
+      // from the public FxTwitter API. If the API is unreachable, the
+      // built-in numbers stay. (Transplanted from index.html; apply()
+      // now writes to [data-stat] hooks in the new layout.)
+      (function () {
+        function fmtFull(n) { return n.toLocaleString("en-US"); }
+        function fmtAbbr(n) {
+          if (n >= 1000000) { var v = Math.floor(n / 100000) / 10; return (v % 1 === 0 ? v.toFixed(0) : String(v)) + "M"; }
+          if (n >= 1000) { var k = Math.round(n / 100) / 10; return (k % 1 === 0 ? k.toFixed(0) : String(k)) + "K"; }
+          return String(n);
+        }
+        function setAll(sel, txt) { document.querySelectorAll(sel).forEach(function (e) { e.textContent = txt; }); }
+        function apply(following, followers) {
+          setAll('[data-stat="following"]', fmtFull(following));
+          setAll('[data-stat="followers"]', fmtFull(followers));
+          setAll('[data-stat="followers-ab"]', fmtAbbr(followers));
+        }
+        try {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          if (ctrl) setTimeout(function () { ctrl.abort(); }, 6000);
+          fetch("https://api.fxtwitter.com/iamneo80", ctrl ? { signal: ctrl.signal } : undefined)
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (!d || !d.user) return;
+              var g = parseInt(d.user.following, 10), f = parseInt(d.user.followers, 10), t = parseInt(d.user.tweets, 10);
+              if (isNaN(g) || isNaN(f) || isNaN(t) || g < 0 || f < 1000 || t < 1) return;
+              apply(g, f);
+            })
+            .catch(function () { /* API unavailable - built-in numbers stay */ });
+        } catch (e) { /* no fetch - built-in numbers stay */ }
+      })();
+    </script>
+<script>
+      // Total views + likes across all videos, computed live from the
+      // public FxTwitter API (same source as the rows). Built-in totals
+      // stay if anything is unreachable.
+      (function () {
+        var vEls = document.querySelectorAll('[data-tot="views"]');
+        var lEls = document.querySelectorAll('[data-tot="likes"]');
+        if (!vEls.length || !lEls.length || !window.fetch || !window.DOMParser) return;
+        function fmt(n) {
+          if (n >= 1000000) { var v = Math.round(n / 10000) / 100; return (v % 1 === 0 ? v.toFixed(0) : String(v)) + "M"; }
+          if (n >= 1000) { var k = Math.round(n / 100) / 10; return (k % 1 === 0 ? k.toFixed(0) : String(k)) + "K"; }
+          return String(n);
+        }
+        fetch("../all-works.html").then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var seen = {}, ids = [];
+          var links = doc.querySelectorAll('a[href*="/status/"]');
+          for (var i = 0; i < links.length; i++) {
+            var m = /status\/(\d+)/.exec(links[i].getAttribute("href") || "");
+            if (m && !seen[m[1]]) { seen[m[1]] = 1; ids.push(m[1]); }
+          }
+          if (!ids.length) return;
+          var tv = 0, tl = 0, done = 0, got = 0;
+          ids.forEach(function (id) {
+            fetch("https://api.fxtwitter.com/iamneo80/status/" + id)
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                var t = d && d.tweet;
+                if (t) { if (typeof t.views === "number") tv += t.views; if (typeof t.likes === "number") tl += t.likes; got++; }
+              })
+              .catch(function () {})
+              .then(function () {
+                done++;
+                if (done === ids.length && got > 0) { vEls.forEach(function (e) { e.textContent = fmt(tv); }); lEls.forEach(function (e) { e.textContent = fmt(tl); }); }
+              });
+          });
+        }).catch(function () {});
+      })();
+</script>
+<script>
+      // Latest row: newest 5 videos from All my works (biggest X post ID wins),
+      // same derivation as the live Latest spotlight; live views per card.
+      (function () {
+        var row = document.getElementById("latrow");
+        if (!row || !window.fetch) return;
+        var POSTERS = { "2125297785608327429": "top10.jpg", "2121203583626658143": "f-resmi06.jpg", "2111244845604057303": "top4.jpg" };
+        function fmtViews(n) {
+          if (n >= 999500) { var v = Math.round(n / 10000) / 100; return (v % 1 === 0 ? v.toFixed(0) : String(v)) + "M"; }
+          if (n >= 1000) return (Math.round(n / 100) / 10) + "K";
+          return String(n);
+        }
+        function loadViews(scope) {
+          scope.querySelectorAll("[data-latest]").forEach(function (a) {
+            var el = a.querySelector(".lat-views");
+            if (!el) return;
+            fetch("https://api.fxtwitter.com/iamneo80/status/" + a.getAttribute("data-latest"))
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                if (!d || !d.tweet) return;
+                var v = parseInt(d.tweet.views, 10);
+                if (isNaN(v) || v < 1) return;
+                el.textContent = fmtViews(v) + " views";
+              })
+              .catch(function () { });
+          });
+        }
+        function cardHTML(v, idx) {
+          var badge = idx < 2 ? '<span class="nw">NEW</span>' : '';
+          var ph = POSTERS[v.id]
+            ? '<img src="' + POSTERS[v.id] + '" alt="" loading="lazy" />'
+            : '<span class="mono serif">' + (v.name.charAt(0) || 'N') + '</span>';
+          return '<a class="lat" href="' + v.href + '" target="_blank" rel="noopener noreferrer" data-latest="' + v.id + '">'
+            + badge + '<div class="ph">' + ph + '</div><b></b><span class="lat-views">\u2014 views</span></a>';
+        }
+        loadViews(row);
+        if (!window.DOMParser) return;
+        fetch("../all-works.html").then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var vids = [];
+          Array.prototype.forEach.call(doc.querySelectorAll("a.item"), function (a) {
+            var m = /status\/(\d+)/.exec(a.getAttribute("href") || "");
+            if (!m) return;
+            var clone = a.cloneNode(true);
+            var b = clone.querySelector(".badge"); if (b) b.remove();
+            var g = clone.querySelector(".go"); if (g) g.remove();
+            var nmEl = clone.querySelector(".nm"); vids.push({ id: m[1], href: a.getAttribute("href"), name: nmEl ? nmEl.textContent.trim() : clone.textContent.trim() });
+          });
+          vids.sort(function (x, y) { return x.id.length !== y.id.length ? y.id.length - x.id.length : (x.id < y.id ? 1 : -1); });
+          vids = vids.slice(0, 5);
+          if (vids.length < 2) return;
+          row.innerHTML = vids.map(cardHTML).join("");
+          Array.prototype.forEach.call(row.querySelectorAll(".lat"), function (a, i) {
+            a.querySelector("b").textContent = vids[i].name;
+          });
+          loadViews(row);
+        }).catch(function () { /* built-in latest cards stay */ });
+      })();
+    </script>
+<script>
+      // Live Top Posts stats: each poster's views/likes refresh automatically
+      // from the public FxTwitter API. If a fetch fails, the stored numbers stay.
+      // (Transplanted from index.html; targets the fan cards + hero mini-cards.)
+      (function () {
+        function fmtViews(n) {
+          if (n >= 999500) { var v = Math.round(n / 10000) / 100; return (v % 1 === 0 ? v.toFixed(0) : String(v)) + "M"; }
+          if (n >= 1000) return (Math.round(n / 100) / 10) + "K";
+          return String(n);
+        }
+        function fmtLikes(n) {
+          if (n >= 1000) { var v = Math.round(n / 10) / 100; return (v % 1 === 0 ? v.toFixed(0) : String(v)) + "K"; }
+          return String(n);
+        }
+        var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>', HRT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/></svg>', RPT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>', CMT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+        var cards = document.querySelectorAll(".fanstage .fancard");
+        cards.forEach(function (card) {
+          var id = card.getAttribute("data-id");
+          if (!id) return;
+          var meta = card.querySelector(".post-meta span");
+          if (!meta) return;
+          try {
+            var ctrl = ("AbortController" in window) ? new AbortController() : null;
+            if (ctrl) setTimeout(function () { ctrl.abort(); }, 6000);
+            fetch("https://api.fxtwitter.com/iamneo80/status/" + id, ctrl ? { signal: ctrl.signal } : undefined)
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                if (!d || !d.tweet) return;
+                var v = parseInt(d.tweet.views, 10), l = parseInt(d.tweet.likes, 10);
+                if (isNaN(v) || isNaN(l) || v < 1 || l < 0) return;
+                var rt = parseInt(d.tweet.retweets, 10), rp2 = parseInt(d.tweet.replies, 10);
+                meta.innerHTML = EYE + fmtViews(v) + " \u00B7 " + HRT + fmtLikes(l) + " \u00B7 " + RPT + fmtLikes(isNaN(rt) ? 0 : rt) + " \u00B7 " + CMT + fmtLikes(isNaN(rp2) ? 0 : rp2);
+                document.querySelectorAll('[data-mini="' + id + '"] .mini-views').forEach(function (el) {
+                  el.textContent = fmtViews(v) + " views";
+                });
+              })
+              .catch(function () { /* stored numbers stay */ });
+          } catch (e) { /* stored numbers stay */ }
+        });
+      })();
+    </script>
+<script>
+      // Top Posts 3D card fan (approved design): arc layout, auto-rotate,
+      // arrows + counter, click-to-centre, stage tilt, phone swipe, shuffle on load.
+      (function () {
+        var stage = document.getElementById('fanstage');
+        if (!stage) return;
+        var inner = document.getElementById('faninner');
+        var cards = Array.prototype.slice.call(stage.querySelectorAll('.fancard'));
+        for (var i = cards.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+        }
+        cards.forEach(function (c) { inner.appendChild(c); });
+        var cur = 0, N = cards.length;
+        function params() {
+          return window.innerWidth <= 700
+            ? { x: 124, z: -120, r: 26, s: .84, x2: 196, z2: -190, o2: .3 }
+            : { x: 268, z: -150, r: 33, s: 0, x2: 452, z2: -320, o2: .55 };
+        }
+        function setT(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+        function renderStats() {
+          var c = cards[cur]; if (!c) return;
+          var meta = c.querySelector('.post-meta span');
+          var parts = (meta ? meta.textContent : '').split('\u00B7').map(function (s) { return s.trim(); });
+          if (parts.length >= 4) {
+            setT('fs-views', parts[0]); setT('fs-likes', parts[1]);
+            setT('fs-reposts', parts[2]); setT('fs-comments', parts[3]);
+          }
+          var fv = c.querySelector('.fi-views');
+          if (fv && parts.length && fv.textContent !== parts[0]) fv.textContent = parts[0];
+        }
+        function off(i) { var o = (i - cur) % N; if (o > N / 2) o -= N; if (o < -N / 2) o += N; return o; }
+        function layout() {
+          var P = params();
+          cards.forEach(function (c, i) {
+            var o = off(i), ao = Math.abs(o);
+            var tx = 0, tz = 0, ry = 0, op = 0, sc = '';
+            if (o === 0) { op = 1; }
+            else if (ao === 1) { tx = o * P.x; tz = P.z; ry = -o * P.r; op = .92; if (P.s) sc = ' scale(' + P.s + ')'; }
+            else if (ao === 2) { tx = (o / ao) * P.x2; tz = P.z2; ry = -(o / ao) * (P.r + 17); op = P.o2; }
+            else { tx = (o / ao) * (P.x2 + (ao - 2) * 140); tz = P.z2 - 140; ry = -(o / ao) * 62; op = 0; }
+            c.style.transform = 'translateX(' + tx + 'px) translateZ(' + tz + 'px) rotateY(' + ry + 'deg)' + sc;
+            c.style.opacity = op;
+            c.style.zIndex = String(30 - ao);
+            c.style.pointerEvents = ao > 2 ? 'none' : 'auto';
+            c.style.filter = 'brightness(' + (1 - Math.min(ao * 0.16, 0.45)) + ')';
+            c.classList.toggle('is-center', o === 0);
+          });
+          var num = document.getElementById('fanNum');
+          if (num) num.textContent = String(cur + 1).padStart(2, '0');
+          renderStats();
+        }
+        function go(d) { cur = (cur + d + N) % N; layout(); }
+        var timer = null;
+        function start() { if (!timer) timer = setInterval(function () { if (!document.hidden) go(1); }, 4200); }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        function restart() { stop(); start(); }
+        document.getElementById('fanPrev').addEventListener('click', function () { go(-1); restart(); });
+        document.getElementById('fanNext').addEventListener('click', function () { go(1); restart(); });
+        stage.addEventListener('mouseenter', stop);
+        stage.addEventListener('mouseleave', start);
+        inner.addEventListener('click', function (e) {
+          var card = e.target && e.target.closest ? e.target.closest('.fancard') : null;
+          if (!card) return;
+          var idx = cards.indexOf(card);
+          if (idx > -1 && idx !== cur) { e.preventDefault(); e.stopPropagation(); cur = idx; layout(); restart(); }
+        }, true);
+        var sx = null;
+        stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener('touchend', function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx; sx = null;
+          if (Math.abs(dx) > 36) { go(dx < 0 ? 1 : -1); restart(); }
+        }, { passive: true });
+        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+          var tx2 = 0, ty2 = 0, cx2 = 0, cy2 = 0;
+          stage.addEventListener('mousemove', function (e) {
+            var r = stage.getBoundingClientRect();
+            tx2 = (e.clientX - r.left) / r.width - .5;
+            ty2 = (e.clientY - r.top) / r.height - .5;
+          });
+          stage.addEventListener('mouseleave', function () { tx2 = 0; ty2 = 0; });
+          (function loop() {
+            cx2 += (tx2 - cx2) * .06; cy2 += (ty2 - cy2) * .06;
+            inner.style.transform = 'rotateY(' + (cx2 * 7) + 'deg) rotateX(' + (-cy2 * 5) + 'deg)';
+            requestAnimationFrame(loop);
+          })();
+        }
+        if (window.MutationObserver) {
+          new MutationObserver(function () { renderStats(); }).observe(stage, { subtree: true, characterData: true, childList: true });
+        }
+        window.addEventListener('resize', layout);
+        layout(); start();
+        window.__fanCentre = function (id) {
+          for (var i = 0; i < N; i++) {
+            if (cards[i].getAttribute('data-id') === id) { cur = i; layout(); restart(); return; }
+          }
+        };
+      })();
+    </script>
+<script>
+      // Hero: floating mini-cards parallax (desktop) + click centres the fan
+      (function () {
+        var hero = document.querySelector('.hero');
+        if (!hero) return;
+        var minis = hero.querySelectorAll('.mini');
+        minis.forEach(function (m) {
+          function act() {
+            if (window.__fanCentre) window.__fanCentre(m.getAttribute('data-mini'));
+            var tp = document.getElementById('topposts');
+            if (tp) tp.scrollIntoView({ behavior: 'smooth' });
+          }
+          m.addEventListener('click', act);
+          m.addEventListener('keydown', function (e) { if (e.key === 'Enter') act(); });
+        });
+        if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var tx = 0, ty = 0, cx = 0, cy = 0;
+        document.addEventListener('mousemove', function (e) {
+          tx = e.clientX / window.innerWidth - .5;
+          ty = e.clientY / window.innerHeight - .5;
+        });
+        (function loop() {
+          cx += (tx - cx) * .055; cy += (ty - cy) * .055;
+          minis.forEach(function (m) {
+            var d = parseFloat(m.getAttribute('data-depth')) || 14;
+            m.style.translate = (-cx * d) + 'px ' + (-cy * d) + 'px';
+          });
+          requestAnimationFrame(loop);
+        })();
+      })();
+    </script>
+<script>
+      // Top Posts preview sheet: tapping the centred fan card opens the sheet
+      // (transplanted from index.html; selector rebound to the fan cards)
+      (function () {
+        var back = document.getElementById('sheetBack'), sheet = document.getElementById('sheet');
+        if (!back || !sheet) return;
+        var sImg = document.getElementById('sheetImg'), sTitle = document.getElementById('sheetTitle'),
+            sMeta = document.getElementById('sheetMeta'), sGo = document.getElementById('sheetGo');
+        function closeSheet() { back.classList.remove('open'); sheet.classList.remove('open'); }
+        document.getElementById('sheetX').addEventListener('click', closeSheet);
+        back.addEventListener('click', closeSheet);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+        document.querySelectorAll('.fanstage .fancard').forEach(function (c) {
+          c.addEventListener('click', function (e) {
+            e.preventDefault();
+            var img = c.querySelector('img');
+            if (img) sImg.src = img.getAttribute('src');
+            var t = c.querySelector('.tp-title-in');
+            sTitle.textContent = t ? t.textContent : '';
+            var meta = c.querySelector('.post-meta span');
+            sMeta.innerHTML = meta ? meta.innerHTML : '';
+            sGo.setAttribute('href', 'https://x.com/iamneo80/status/' + c.getAttribute('data-id'));
+            back.classList.add('open'); sheet.classList.add('open');
+          });
+        });
+      })();
+    </script>
+<script id="feat-share-full-js">
+      // Sheet Share button + poster full view (features 3 & 4)
+      (function () {
+        var btn = document.getElementById('sheetShare'), go = document.getElementById('sheetGo');
+        if (btn && go) {
+          btn.addEventListener('click', function () {
+            var url = go.getAttribute('href') || '';
+            var title = (document.getElementById('sheetTitle') || {}).textContent || 'NEO on X';
+            if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); }
+            else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () {
+                btn.textContent = 'Link copied';
+                setTimeout(function () { btn.textContent = 'Share this post'; }, 1600);
+              }).catch(function () {});
+            }
+          });
+        }
+        var fv = document.getElementById('fullView'), fvImg = document.getElementById('fvImg'),
+            fvCap = document.getElementById('fvCap'), sImg = document.getElementById('sheetImg');
+        function closeFv() { if (fv) fv.classList.remove('open'); }
+        if (fv && sImg) {
+          sImg.addEventListener('click', function () {
+            fvImg.src = sImg.getAttribute('src');
+            fvCap.textContent = ((document.getElementById('sheetTitle') || {}).textContent || '') + ' \u00B7 Full view';
+            fv.classList.add('open');
+          });
+        }
+        var fvX = document.getElementById('fvX');
+        if (fvX) fvX.addEventListener('click', closeFv);
+        if (fv) fv.addEventListener('click', function (e) { if (e.target === fv) closeFv(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFv(); });
+      })();
+    </script>
+<script>
+      // Share button: native share sheet, falling back to copying the link
+      (function () {
+        var btn = document.getElementById("share-btn");
+        if (!btn) return;
+        var label = document.getElementById("share-label");
+        btn.addEventListener("click", function () {
+          var data = { title: "N E O", text: "N E O on X", url: "https://iamneo80.github.io/" };
+          if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(data.url).then(function () {
+              label.textContent = "Link copied";
+              setTimeout(function () { label.textContent = "Share"; }, 2000);
+            }).catch(function () {});
+          }
+        });
+      })();
+    </script>
+<script>
+      // Scroll reveal for below-fold sections
+      (function () {
+        var els = document.querySelectorAll(".rv");
+        if (!els.length || !("IntersectionObserver" in window)) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        els.forEach(function (el) { el.classList.add("pre"); });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+<script>
+      // Subtle tap ripple on buttons and pills
+      (function () {
+        if (!window.PointerEvent) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var SEL = "button, .btn, .go, .latest-watch, .coll-open, .back, .newtoast-watch";
+        document.addEventListener("pointerdown", function (e) {
+          var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+          if (!t) return;
+          var r = t.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          t.classList.add("ripple-host");
+          var d = Math.max(r.width, r.height);
+          var s = document.createElement("span");
+          s.className = "ripple-ink";
+          s.style.width = s.style.height = d + "px";
+          s.style.left = (e.clientX - r.left - d / 2) + "px";
+          s.style.top = (e.clientY - r.top - d / 2) + "px";
+          t.appendChild(s);
+          setTimeout(function () { s.remove(); }, 600);
+        }, { passive: true });
+      })();
+    </script>
+<script>
+      // Tell returning visitors when a newer video has arrived since their last visit
+      (function () {
+        if (!window.fetch || !window.DOMParser) return;
+        function cmpId(x, y) { return x.length !== y.length ? x.length - y.length : (x < y ? -1 : x > y ? 1 : 0); }
+        fetch("../all-works.html").then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var newest = null;
+          Array.prototype.forEach.call(doc.querySelectorAll("a.item"), function (a) {
+            var m = /status\/(\d+)/.exec(a.getAttribute("href") || "");
+            if (!m) return;
+            if (!newest || cmpId(m[1], newest.id) > 0) {
+              var clone = a.cloneNode(true);
+              var b = clone.querySelector(".badge"); if (b) b.remove();
+              var g = clone.querySelector(".go"); if (g) g.remove();
+              newest = { id: m[1], href: a.getAttribute("href"), name: clone.textContent.trim() };
+            }
+          });
+          if (!newest) return;
+          var seen = null;
+          try { seen = localStorage.getItem("neo-seen-newest"); } catch (e) { }
+          try { localStorage.setItem("neo-seen-newest", newest.id); } catch (e) { }
+          if (!seen || cmpId(newest.id, seen) <= 0) return;
+          var toast = document.getElementById("newToast");
+          document.getElementById("newToastTitle").textContent = newest.name;
+          document.getElementById("newToastWatch").setAttribute("href", newest.href);
+          setTimeout(function () { toast.classList.add("show"); }, 900);
+          setTimeout(function () { toast.classList.remove("show"); }, 12900);
+          document.getElementById("newToastX").addEventListener("click", function () { toast.classList.remove("show"); });
+        }).catch(function () { });
+      })();
+    </script>
+<script>
+      // Magnetic buttons + hero parallax (desktop fine pointers only)
+      (function () {
+        if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.querySelectorAll('.magnetic').forEach(function (el) {
+          el.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)';
+          el.addEventListener('mousemove', function (e) {
+            var r = el.getBoundingClientRect();
+            var x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height;
+            el.style.transform = 'translate(' + (x * 7) + 'px,' + (y * 5) + 'px)';
+          });
+          el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+        });
+      })();
+    </script>
+<script>
+      
+    </script>
+<script>
+    // Page views (GoatCounter — cookie-free, no personal data)
+    (function () {
+      if (!window.fetch) return;
+      fetch("https://iamneo80.goatcounter.com/counter/TOTAL.json").then(function (r) { return r.json(); }).then(function (d) {
+        var n = parseInt(d && d.count, 10);
+        if (!isFinite(n)) return;
+        var num = document.getElementById("pv-num");
+        var wrap = document.getElementById("pageviews");
+        if (num) num.textContent = "" + n;
+        if (wrap) wrap.hidden = false;
+      }).catch(function () { });
+    })();
+  </script>
+
+
+<script>document.getElementById('theme-toggle').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script>
+</body>
+</html>
