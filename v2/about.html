@@ -123,7 +123,7 @@ body.pgout{opacity:0;transition:opacity .22s ease}
 <p>This site links to adult content on X. You must be 18 or older to enter.</p>
 <div class="btns"><button class="btn fill" id="gate-yes" type="button">I am 18+</button><a class="btn line" href="https://www.google.com">Exit</a></div>
 <label class="rem"><input type="checkbox" id="gate-rem"> Remember me on this device</label>
-</div><nav><div class="logo">Neo.</div><div class="links"><a href="index.html">Home</a><a class="on" href="about.html">About</a><a href="top-posts.html">Top Posts</a><a href="collections.html">Collections</a></div><div class="navr"><button class="srch" id="srch" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="burger" id="burger" aria-label="Menu">&#9776;</button><button class="tgl" id="tgl" aria-label="Toggle theme">&#9788;</button><a class="follow" href="https://x.com/iamneo80">Follow on X &#8599;</a></div></nav><div class="menu" id="menu"><button class="x" id="menu-x" aria-label="Close menu">&#10005;</button><a class="" href="index.html"><em>home</em></a><a class="on" href="about.html"><em>about</em></a><a class="" href="top-posts.html">Top <em>posts</em></a><a class="" href="collections.html"><em>collections</em></a><div class="mtag">Posting on X. Nothing else!</div><a class="btn fill" style="font-size:16px;margin-top:26px;align-self:flex-start;text-transform:none;letter-spacing:0" href="https://x.com/iamneo80">Follow on X &#8599;</a></div>
+</div><nav><a class="logo" href="index.html" style="text-decoration:none;color:inherit">Neo.</a><div class="links"><a href="index.html">Home</a><a class="on" href="about.html">About</a><a href="top-posts.html">Top Posts</a><a href="collections.html">Collections</a></div><div class="navr"><button class="srch" id="srch" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="burger" id="burger" aria-label="Menu">&#9776;</button><button class="tgl" id="tgl" aria-label="Toggle theme">&#9788;</button><a class="follow" href="https://x.com/iamneo80">Follow on X</a></div></nav><div class="menu" id="menu"><button class="x" id="menu-x" aria-label="Close menu">&#10005;</button><a class="" href="index.html"><em>home</em></a><a class="on" href="about.html"><em>about</em></a><a class="" href="top-posts.html">Top <em>posts</em></a><a class="" href="collections.html"><em>collections</em></a><div class="mtag">Posting on X. Nothing else!</div><a class="btn fill" style="font-size:16px;margin-top:26px;align-self:flex-start;text-transform:none;letter-spacing:0" href="https://x.com/iamneo80">Follow on X</a></div>
 <div class="searchbox" id="searchbox"><button class="x" id="search-x" aria-label="Close search">&#10005;</button>
 <input id="search-input" type="search" placeholder="Search videos" autocomplete="off">
 <div class="sresults" id="sresults"></div></div>
@@ -137,7 +137,7 @@ body.pgout{opacity:0;transition:opacity .22s ease}
 <div class="statsband"><span><b data-followers>26.6K</b>Followers</span><span><b>29</b>Videos</span><span><b data-total-views>8.7M+</b>Total views</span><span><b data-total-likes>88.7K+</b>Total likes</span></div>
 <div class="cta"><h2>Enjoy the work? <em>Follow along.</em></h2>
 <p>New edits drop on X first. Follow to catch them as they land.</p>
-<a class="btn fill" href="https://x.com/iamneo80">Follow on X &#8599;</a> <a class="btn line" href="https://x.com/iamneo80/status/2135431814860959859" target="_blank" rel="noopener noreferrer">&#9654; Watch latest</a></div>
+<a class="btn fill" href="https://x.com/iamneo80">Follow on X</a> <a class="btn line" href="https://x.com/iamneo80/status/2135431814860959859" target="_blank" rel="noopener noreferrer">&#9654; Watch latest</a></div>
 </main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
@@ -158,7 +158,7 @@ document.getElementById('menu-x').addEventListener('click',function(){menu.class
 var box=document.getElementById('searchbox'),btn=document.getElementById('srch'),input=document.getElementById('search-input'),res=document.getElementById('sresults'),items=null;
 function render(q){if(!items){res.innerHTML='<div class="none">Loading&hellip;</div>';return;}
 q=q.trim().toLowerCase();var hits=q?items.filter(function(i){return i.name.toLowerCase().indexOf(q)>-1;}):items.slice(0,8);
-res.innerHTML=hits.length?hits.map(function(i){return '<a href="'+i.href+'" target="_blank" rel="noopener noreferrer">'+i.name+'<span>&#8599;</span></a>';}).join(''):'<div class="none">No videos found.</div>';}
+res.innerHTML=hits.length?hits.map(function(i){return '<a href="'+i.href+'" target="_blank" rel="noopener noreferrer">'+i.name+'<span></span></a>';}).join(''):'<div class="none">No videos found.</div>';}
 if(btn&&box){btn.addEventListener('click',function(){box.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){input.focus();},60);
 if(!items){fetch('all-works.html').then(function(r){return r.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');items=[];
 doc.querySelectorAll('a.item').forEach(function(a){var nm=a.querySelector('.nm');if(nm)items.push({name:nm.textContent.trim(),href:a.href});});render(input.value);}).catch(function(){items=[];render(input.value);});}
@@ -203,9 +203,9 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
  var list=document.querySelector('.vrows');
  if(list){
    var bar=document.createElement('div'); bar.className='sortbar';
-   if(rows.length<3)return; bar.innerHTML='<button data-s="new" class="on">Default</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
+   bar.innerHTML='<button data-s="new" class="on">Default</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
    list.parentNode.insertBefore(bar,list);
-   var rows=[].slice.call(list.querySelectorAll('.vrow'));
+   var rows=[].slice.call(list.querySelectorAll('.vrow')); if(rows.length<3){bar.remove();}
    var orig=rows.slice();
    function num(el,k){var v=el.querySelector('.meta');return parseFloat((el.dataset[k]||'0'));}
    bar.addEventListener('click',function(e){
