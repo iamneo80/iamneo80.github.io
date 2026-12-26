@@ -325,7 +325,7 @@ document.getElementById('tgl').addEventListener('click',function(){var h=documen
 try{var t=+localStorage.getItem('neo-age-remember');if(t&&Date.now()-t<30*24*3600*1000){g.remove();return;}}catch(e){}
 document.body.style.overflow='hidden';
 document.getElementById('gate-yes').addEventListener('click',function(){
-try{if(document.getElementById('gate-rem').checked)localStorage.setItem('neo-age-remember',String(Date.now()));}catch(e){}
+try{localStorage.setItem('neo-age-remember',String(Date.now()));}catch(e){}
 g.classList.add('out');document.body.style.overflow='';setTimeout(function(){g.remove();},550);});})();
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
