@@ -54,7 +54,7 @@ footer{padding:44px;text-align:center;color:var(--mut);font-size:14px}
 
 /* features pack */
 body{animation:pgin .45s ease both}
-@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pgin{from{opacity:0}to{opacity:1}}
 body.pgout{opacity:0;transition:opacity .22s ease}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -85,6 +85,16 @@ a{text-decoration:none}
 .rowitem,.vrow{transition:transform .15s ease,opacity .15s ease}
 .rowitem:active,.vrow:active{transform:scale(.99);opacity:.75}
 .menu a:active{opacity:.55}
+
+/* age gate motion */
+.gate{justify-content:center!important}
+.gate .age{animation:gateAge .7s cubic-bezier(.2,.9,.3,1.15) both}
+.gate p{animation:gateUp .6s .15s ease both}
+.gate .btns{animation:gateUp .6s .28s ease both}
+.gate .rem{animation:gateUp .6s .4s ease both}
+@keyframes gateAge{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes gateUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.gate.out{opacity:0;transform:scale(1.04);transition:opacity .45s ease,transform .45s ease}
 </style><style>
 .gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s}
 .gate.out{opacity:0;pointer-events:none}
