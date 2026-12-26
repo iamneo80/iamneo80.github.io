@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<title>Mallu Collection — Neo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#101012;--ink:#f4f1ea;--mut:#9a9a94;--line:rgba(244,241,234,.16);--card:#1a1b1e}
+html[data-theme="light"]{--bg:#F4F1EA;--ink:#16130e;--mut:#6f6a5c;--line:rgba(22,19,14,.16);--card:#ffffff}
+body{background:var(--bg);color:var(--ink);font-family:'Archivo',-apple-system,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 44px}
+.logo{font-family:'Archivo',sans-serif;font-size:25px;font-weight:900;letter-spacing:-.01em}
+.links{display:flex;gap:34px;font-size:15px}
+.links a{color:var(--ink);text-decoration:none;opacity:.7}
+.links a.on{opacity:1;border-bottom:2px solid var(--ink);padding-bottom:3px}
+.navr{display:flex;gap:10px;align-items:center}
+.tgl{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:17px}
+.follow{background:var(--ink);color:var(--bg);padding:12px 24px;border-radius:40px;font-weight:700;font-size:15px;text-decoration:none}
+.hero{min-height:calc(100vh - 82px);display:flex;flex-direction:column;justify-content:center;padding:10px 44px 0}
+.kicker{font-size:14px;letter-spacing:.42em;text-transform:uppercase;color:var(--mut);margin-bottom:14px;animation:up .9s cubic-bezier(.2,.8,.25,1) both}
+h1{font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.015em;font-size:clamp(72px,11.5vw,208px)}
+h1 .ln{display:block;overflow:hidden}
+h1 .ln>span{display:block;animation:rise 1s cubic-bezier(.2,.8,.25,1) both}
+h1 .ln:nth-child(2)>span{animation-delay:.12s}
+h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+h1 .serif{font-family:'Playfair Display',Georgia,serif;font-style:italic;text-transform:none;font-weight:800;letter-spacing:0}
+.row{display:flex;align-items:center;gap:34px;margin-top:36px;flex-wrap:wrap;animation:up .9s cubic-bezier(.2,.8,.25,1) both .45s}
+.tag{color:var(--mut);font-size:17px}
+.btn{display:inline-block;padding:15px 32px;border-radius:40px;font-size:16px;font-weight:700;text-decoration:none}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn.line{border:1px solid var(--line);color:var(--ink)}
+.stats{margin-left:auto;display:flex;gap:38px;color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.14em}
+.stats b{color:var(--ink);font-size:22px;display:block;letter-spacing:0}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;margin-top:48px}
+.ticker div{display:flex;width:max-content;animation:tick 26s linear infinite;font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:15px;white-space:nowrap}
+.ticker span{padding:0 26px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.latest{max-width:1360px;margin:0 auto;padding:84px 44px 30px}
+.latest h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,4.6vw,64px);font-weight:700;line-height:1.08}
+.latest h2 em{font-style:italic}
+.rows{margin-top:30px;border-top:1px solid var(--line)}
+.rowitem{display:flex;align-items:baseline;gap:26px;padding:26px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding-left .3s}
+.rowitem:hover{padding-left:22px}
+.rowitem .no{font-size:14px;color:var(--mut);letter-spacing:.18em}
+.rowitem h3{font-family:'Archivo',sans-serif;font-size:clamp(28px,3.9vw,52px);font-weight:800;letter-spacing:-.015em;line-height:1.05;flex:1}
+.rowitem h3 em{font-style:italic}
+.rowitem .views{color:var(--mut);font-size:15px;white-space:nowrap}
+.rowitem .arr{font-size:26px}
+.badge{display:inline-block;background:var(--ink);color:var(--bg);font-size:10.5px;font-weight:800;letter-spacing:.12em;padding:3px 9px;border-radius:20px;vertical-align:middle;margin-left:14px;font-family:'Archivo',sans-serif}
+footer{padding:44px;text-align:center;color:var(--mut);font-size:14px}
+@media(max-width:900px){nav{padding:16px 20px}.links{display:none}.hero{padding:10px 20px 0;min-height:calc(100svh - 82px)}h1{font-size:18.5vw}.stats{margin-left:0}.latest{padding:60px 20px 20px}.rowitem{gap:14px;padding:20px 2px}.rowitem .views{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
+.page h1{font-size:clamp(64px,9.5vw,168px)}
+.about-text{font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.01em;max-width:980px;margin-top:54px}
+.sig{margin-top:34px;color:var(--mut);font-size:14px;letter-spacing:.22em;text-transform:uppercase}
+.statsband{display:flex;gap:44px;flex-wrap:wrap;margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.14em}
+.statsband b{color:var(--ink);font-size:34px;display:block;letter-spacing:0}
+.cta{margin-top:70px}
+.cta h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,4.6vw,64px);font-weight:700}
+.cta h2 em{font-style:italic}
+.cta p{color:var(--mut);margin:16px 0 26px;font-size:17px}
+@media(max-width:900px){.page{padding:36px 20px 20px}.page h1{font-size:16.5vw}.statsband{gap:26px}}
+</style><style>
+.gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s}
+.gate.out{opacity:0;pointer-events:none}
+.gate .age{font-size:clamp(90px,18vw,220px);font-weight:900;line-height:.95;letter-spacing:-.02em}
+.gate .age em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:800}
+.gate p{color:var(--mut);font-size:16px;margin:20px 0 32px;max-width:420px;line-height:1.55}
+.gate .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.gate button{font-family:inherit;cursor:pointer}
+.gate .rem{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:13.5px;color:var(--mut);cursor:pointer}
+.gate .rem input{width:16px;height:16px;accent-color:var(--ink);cursor:pointer}
+</style><style>
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.srch{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.menu{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:24px 28px;opacity:0;pointer-events:none;transition:opacity .35s}
+.menu.open{opacity:1;pointer-events:auto}
+.menu a{font-size:clamp(44px,13vw,72px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.12;color:var(--ink);text-decoration:none}
+.menu a em{font-family:'Playfair Display',Georgia,serif;font-style:italic;text-transform:none;font-weight:800}
+.menu a.on{color:transparent;-webkit-text-stroke:1.8px var(--ink)}
+.menu .x{position:absolute;top:18px;right:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.menu .mtag{color:var(--mut);margin-top:30px;font-size:15px}
+.searchbox{position:fixed;inset:0;z-index:90;background:var(--bg);padding:84px 24px 24px;opacity:0;pointer-events:none;transition:opacity .35s;overflow-y:auto}
+.searchbox.open{opacity:1;pointer-events:auto}
+.searchbox input{width:100%;background:transparent;border:none;border-bottom:2px solid var(--line);color:var(--ink);font-family:inherit;font-size:clamp(30px,7vw,52px);font-weight:800;padding:10px 2px;outline:none}
+.searchbox input::placeholder{color:var(--mut)}
+.searchbox .x{position:absolute;top:18px;right:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.sresults{margin-top:26px}
+.sresults a{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:clamp(20px,5vw,30px);font-weight:800}
+.sresults a span{color:var(--mut);font-size:14px;font-weight:500;white-space:nowrap}
+.sresults .none{color:var(--mut);padding:20px 4px;font-size:16px}
+@media(max-width:900px){.burger{display:block}.follow{display:none}nav{padding:16px 20px}}
+</style><style>
+.vrows{margin-top:44px;border-top:1px solid var(--line)}
+.vrow{display:flex;align-items:baseline;gap:22px;padding:24px 6px;border-bottom:1px solid var(--line);transition:padding-left .3s}
+.vrow:hover{padding-left:18px}
+.vrow .no{font-size:14px;color:var(--mut);letter-spacing:.18em}
+.vrow h3{font-size:clamp(26px,3.6vw,46px);font-weight:800;letter-spacing:-.015em;line-height:1.05;flex:1}
+.vrow h3 a{color:var(--ink);text-decoration:none}
+.vrow h3 em{font-style:italic}
+.vrow .meta{color:var(--mut);font-size:14.5px;white-space:nowrap}
+.bmk{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-size:17px;align-self:center}
+.bmk.on{color:var(--ink);border-color:var(--ink)}
+.note{color:var(--mut);margin-top:18px;font-size:15.5px}
+.empty{color:var(--mut);padding:34px 4px;font-size:17px}
+@media(max-width:900px){.vrow{gap:14px;padding:20px 2px}.vrow .meta{font-size:12.5px}}
+</style></head><body><div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Age verification">
+<div class="age">18<em>+</em></div>
+<p>This site links to adult content on X. You must be 18 or older to enter.</p>
+<div class="btns"><button class="btn fill" id="gate-yes" type="button">I am 18+</button><a class="btn line" href="https://www.google.com">Exit</a></div>
+<label class="rem"><input type="checkbox" id="gate-rem"> Remember me on this device</label>
+</div><nav><div class="logo">Neo.</div><div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="top-posts.html">Top Posts</a><a class="on" href="collections.html">Collections</a></div><div class="navr"><button class="srch" id="srch" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="burger" id="burger" aria-label="Menu">&#9776;</button><button class="tgl" id="tgl" aria-label="Toggle theme">&#9788;</button><a class="follow" href="https://x.com/iamneo80">Follow on X &#8599;</a></div></nav><div class="menu" id="menu"><button class="x" id="menu-x" aria-label="Close menu">&#10005;</button><a class="" href="index.html"><em>home</em></a><a class="" href="about.html"><em>about</em></a><a class="" href="top-posts.html">Top <em>posts</em></a><a class="on" href="collections.html"><em>collections</em></a><div class="mtag">Posting on X. Nothing else!</div><a class="btn fill" style="font-size:16px;margin-top:26px;align-self:flex-start;text-transform:none;letter-spacing:0" href="https://x.com/iamneo80">Follow on X &#8599;</a></div>
+<div class="searchbox" id="searchbox"><button class="x" id="search-x" aria-label="Close search">&#10005;</button>
+<input id="search-input" type="search" placeholder="Search videos" autocomplete="off">
+<div class="sresults" id="sresults"></div></div>
+<style>
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:54px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.block{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 36px 34px;text-decoration:none;color:var(--ink);display:block;transition:background .3s}
+.block:hover{background:var(--card)}
+.block .num{font-size:clamp(72px,8vw,128px);font-weight:900;line-height:.95;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.block h3{font-size:clamp(24px,2.6vw,36px);font-weight:800;margin-top:18px}
+.block h3 em{font-style:italic}
+.block p{color:var(--mut);margin-top:6px;font-size:15px}
+@media(max-width:900px){.blocks{grid-template-columns:1fr}.block{padding:28px 22px}}
+</style>
+<main class="page"><div class="kicker">Collection — 12 videos</div><h1><span class="ln"><span>Mallu</span></span><span class="ln"><span class="serif">collection.</span></span></h1><div class="vrows"><div class="vrow"><span class="no">01</span><h3><a class="item" href="https://x.com/iamneo80/status/2004992673334395073" target="_blank" rel="noopener noreferrer"><span class="nm">Diya <em>Gowda</em></span></a></h3><span class="meta" data-meta="2004992673334395073">—</span><button class="bmk" data-id="2004992673334395073" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">02</span><h3><a class="item" href="https://x.com/iamneo80/status/2014866925436993907" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi Nair <em>01</em></span></a></h3><span class="meta" data-meta="2014866925436993907">—</span><button class="bmk" data-id="2014866925436993907" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">03</span><h3><a class="item" href="https://x.com/iamneo80/status/2015666284491690338" target="_blank" rel="noopener noreferrer"><span class="nm">Tulsi</span></a></h3><span class="meta" data-meta="2015666284491690338">—</span><button class="bmk" data-id="2015666284491690338" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">04</span><h3><a class="item" href="https://x.com/iamneo80/status/2018418159896977500" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi Nair <em>02</em></span></a></h3><span class="meta" data-meta="2018418159896977500">—</span><button class="bmk" data-id="2018418159896977500" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">05</span><h3><a class="item" href="https://x.com/iamneo80/status/2019715227202527493" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi Nair <em>03</em></span></a></h3><span class="meta" data-meta="2019715227202527493">—</span><button class="bmk" data-id="2019715227202527493" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">06</span><h3><a class="item" href="https://x.com/iamneo80/status/2050328769408483716" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi Insta vs <em>Reality</em></span></a></h3><span class="meta" data-meta="2050328769408483716">—</span><button class="bmk" data-id="2050328769408483716" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">07</span><h3><a class="item" href="https://x.com/iamneo80/status/2050328989517119771" target="_blank" rel="noopener noreferrer"><span class="nm">Mallu Insta vs <em>Reality</em></span></a></h3><span class="meta" data-meta="2050328989517119771">—</span><button class="bmk" data-id="2050328989517119771" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">08</span><h3><a class="item" href="https://x.com/iamneo80/status/2054358371671888134" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi Nair <em>04</em></span></a></h3><span class="meta" data-meta="2054358371671888134">—</span><button class="bmk" data-id="2054358371671888134" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">09</span><h3><a class="item" href="https://x.com/iamneo80/status/2060817779410821467" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi &amp; <em>Tina</em></span></a></h3><span class="meta" data-meta="2060817779410821467">—</span><button class="bmk" data-id="2060817779410821467" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">10</span><h3><a class="item" href="https://x.com/iamneo80/status/2065859609039159714" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi Nair <em>05</em></span></a></h3><span class="meta" data-meta="2065859609039159714">—</span><button class="bmk" data-id="2065859609039159714" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">11</span><h3><a class="item" href="https://x.com/iamneo80/status/2078442603650183567" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi <em>FIFA</em></span></a></h3><span class="meta" data-meta="2078442603650183567">—</span><button class="bmk" data-id="2078442603650183567" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">12</span><h3><a class="item" href="https://x.com/iamneo80/status/2121203583626658143" target="_blank" rel="noopener noreferrer"><span class="nm">Resmi Nair <em>06</em></span></a></h3><span class="meta" data-meta="2121203583626658143">—</span><button class="bmk" data-id="2121203583626658143" aria-label="Save video">&#9734;</button></div></div></main><footer><div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+<a href="index.html" style="color:var(--ink);text-decoration:none">Home</a>
+<a href="about.html" style="color:var(--ink);text-decoration:none">About</a>
+<a href="top-posts.html" style="color:var(--ink);text-decoration:none">Top Posts</a>
+<a href="collections.html" style="color:var(--ink);text-decoration:none">Collections</a>
+<a href="https://x.com/iamneo80" style="color:var(--ink);text-decoration:none">X &#8599;</a></div>
+&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
+(function(){var g=document.getElementById('gate');if(!g)return;
+try{var t=+localStorage.getItem('neo-age-remember');if(t&&Date.now()-t<30*24*3600*1000){g.remove();return;}}catch(e){}
+document.body.style.overflow='hidden';
+document.getElementById('gate-yes').addEventListener('click',function(){
+try{if(document.getElementById('gate-rem').checked)localStorage.setItem('neo-age-remember',String(Date.now()));}catch(e){}
+g.classList.add('out');document.body.style.overflow='';setTimeout(function(){g.remove();},550);});})();
+</script><script>
+(function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
+fetch('https://api.fxtwitter.com/iamneo80').then(function(r){return r.json();}).then(function(d){var u=d&&d.user;if(!u)return;
+document.querySelectorAll('[data-followers]').forEach(function(el){el.textContent=fmt(u.followers);});}).catch(function(){});})();
+</script><script>
+(function(){
+var menu=document.getElementById('menu'),burger=document.getElementById('burger');
+if(burger&&menu){burger.addEventListener('click',function(){menu.classList.add('open');document.body.style.overflow='hidden';});
+document.getElementById('menu-x').addEventListener('click',function(){menu.classList.remove('open');document.body.style.overflow='';});}
+var box=document.getElementById('searchbox'),btn=document.getElementById('srch'),input=document.getElementById('search-input'),res=document.getElementById('sresults'),items=null;
+function render(q){if(!items){res.innerHTML='<div class="none">Loading&hellip;</div>';return;}
+q=q.trim().toLowerCase();var hits=q?items.filter(function(i){return i.name.toLowerCase().indexOf(q)>-1;}):items.slice(0,8);
+res.innerHTML=hits.length?hits.map(function(i){return '<a href="'+i.href+'" target="_blank" rel="noopener noreferrer">'+i.name+'<span>&#8599;</span></a>';}).join(''):'<div class="none">No videos found.</div>';}
+if(btn&&box){btn.addEventListener('click',function(){box.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){input.focus();},60);
+if(!items){fetch('all-works.html').then(function(r){return r.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');items=[];
+doc.querySelectorAll('a.item').forEach(function(a){var nm=a.querySelector('.nm');if(nm)items.push({name:nm.textContent.trim(),href:a.href});});render(input.value);}).catch(function(){items=[];render(input.value);});}
+render(input.value);});
+document.getElementById('search-x').addEventListener('click',function(){box.classList.remove('open');document.body.style.overflow='';});
+input.addEventListener('input',function(){render(input.value);});}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){[menu,box].forEach(function(el){if(el)el.classList.remove('open');});document.body.style.overflow='';}});
+})();
+</script><script>
+(function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
+var vEls=document.querySelectorAll('[data-total-views]'),lEls=document.querySelectorAll('[data-total-likes]');
+if(!vEls.length&&!lEls.length)return;
+fetch('all-works.html').then(function(r){return r.text();}).then(function(html){
+var ids=[],re=/status\/(\d+)/g,m;while((m=re.exec(html))){if(ids.indexOf(m[1])<0)ids.push(m[1]);}
+var tv=0,tl=0,done=0,ok=0;
+ids.forEach(function(id){fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(r){return r.json();}).then(function(d){
+var t=d&&d.tweet;if(t){tv+=t.views||0;tl+=t.likes||0;ok++;}}).catch(function(){}).then(function(){done++;
+if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textContent=fmt(tv)+'+';});lEls.forEach(function(el){el.textContent=fmt(tl)+'+';});}});});
+}).catch(function(){});})();
+</script><script>
+(function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
+function saved(){try{return JSON.parse(localStorage.getItem('neo-saved')||'[]');}catch(e){return[];}}
+function paint(){var sv=saved();document.querySelectorAll('.bmk').forEach(function(b){var on=sv.indexOf(b.getAttribute('data-id'))>-1;b.classList.toggle('on',on);b.innerHTML=on?'&#9733;':'&#9734;';});}
+document.querySelectorAll('.bmk').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-id'),sv=saved(),i=sv.indexOf(id);
+if(i>-1)sv.splice(i,1);else sv.push(id);try{localStorage.setItem('neo-saved',JSON.stringify(sv));}catch(e){}paint();});});
+paint();
+document.querySelectorAll('[data-meta]').forEach(function(el){var id=el.getAttribute('data-meta');
+fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(r){return r.json();}).then(function(d){
+if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.likes||0)+' likes';}).catch(function(){});});})();
+</script></body></html>
