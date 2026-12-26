@@ -161,10 +161,10 @@ a{text-decoration:none}
 </main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
-try{var t=+localStorage.getItem('neo-age-remember');if(t&&Date.now()-t<30*24*3600*1000){g.remove();return;}}catch(e){}
+try{var t=+localStorage.getItem('neo-age-remember');if((t&&Date.now()-t<30*24*3600*1000)||sessionStorage.getItem('neo-age-ok')){g.remove();return;}}catch(e){}
 document.body.style.overflow='hidden';
 document.getElementById('gate-yes').addEventListener('click',function(){
-try{localStorage.setItem('neo-age-remember',String(Date.now()));}catch(e){}
+try{sessionStorage.setItem('neo-age-ok','1');if(document.getElementById('gate-rem').checked)localStorage.setItem('neo-age-remember',String(Date.now()));}catch(e){}
 g.classList.add('out');document.body.style.overflow='';setTimeout(function(){g.remove();},550);});})();
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
