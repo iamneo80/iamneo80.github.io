@@ -5,7 +5,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#101012;--ink:#f4f1ea;--mut:#9a9a94;--line:rgba(244,241,234,.16);--card:#1a1b1e}
 html[data-theme="light"]{--bg:#F4F1EA;--ink:#16130e;--mut:#6f6a5c;--line:rgba(22,19,14,.16);--card:#ffffff}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
 nav{display:flex;align-items:center;justify-content:space-between;padding:20px 44px}
 .logo{font-family:'Bricolage Grotesque',sans-serif;font-size:25px;font-weight:800;letter-spacing:-.01em}
 .links{display:flex;gap:34px;font-size:15px}
@@ -43,7 +43,7 @@ h1 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;text-tr
 .rowitem{display:flex;align-items:baseline;gap:26px;padding:26px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding-left .3s}
 .rowitem:hover{padding-left:22px}
 .rowitem .no{font-size:14px;color:var(--mut);letter-spacing:.18em}
-.rowitem h3{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,3.9vw,52px);font-weight:800;letter-spacing:-.015em;line-height:1.05;flex:1}
+.rowitem h3{font-size:clamp(28px,3.9vw,52px);font-weight:800;letter-spacing:-.015em;line-height:1.05;flex:1}
 .rowitem h3 em{font-style:italic}
 .rowitem .views{color:var(--mut);font-size:15px;white-space:nowrap}
 .rowitem .arr{font-size:26px}
@@ -93,15 +93,13 @@ footer{padding:44px;text-align:center;color:var(--mut);font-size:14px}
 <input id="search-input" type="search" placeholder="Search videos" autocomplete="off">
 <div class="sresults" id="sresults"></div></div>
 <header class="hero">
-<div class="kicker">Video edits on X</div>
 <h1><span class="ln"><span>I was</span></span><span class="ln"><span class="out">Created</span></span><span class="ln"><span class="serif">to create.</span></span></h1>
 <div class="row">
-<a class="btn fill" href="top-posts.html">See top posts &#8594;</a>
+<a class="btn fill" href="https://x.com/iamneo80" target="_blank" rel="noopener noreferrer">Follow on X &#8599;</a>
 <a class="btn line" href="https://x.com/iamneo80/status/2135431814860959859" target="_blank" rel="noopener noreferrer">&#9654; Watch latest</a>
 <span class="tag">Posting on X. Nothing else!</span>
 <div class="stats"><span><b data-followers>26.6K</b>Followers</span><span><b data-total-views>8.7M+</b>Views</span><span><b>29</b>Videos</span></div>
 </div>
-<div class="ticker"><div><span>Posting on X</span><span>&#10022;</span><span>Nothing else</span><span>&#10022;</span><span>I was created to create</span><span>&#10022;</span><span>Neo</span><span>&#10022;</span><span>Posting on X</span><span>&#10022;</span><span>Nothing else</span><span>&#10022;</span><span>I was created to create</span><span>&#10022;</span><span>Neo</span><span>&#10022;</span></div></div>
 </header>
 <section class="latest" id="latest">
 <h2>Fresh off<br><em>the timeline</em></h2>
@@ -113,13 +111,7 @@ footer{padding:44px;text-align:center;color:var(--mut);font-size:14px}
 <a class="rowitem" href="https://x.com/iamneo80/status/2099996704443711738" target="_blank" rel="noopener noreferrer"><span class="no">05</span><h3>Penny <em>Barber</em></h3><span class="views"><span data-views="2099996704443711738">—</span></span><span class="arr">&#8594;</span></a>
 </div>
 </section>
-<footer><div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
-<a href="index.html" style="color:var(--ink);text-decoration:none">Home</a>
-<a href="about.html" style="color:var(--ink);text-decoration:none">About</a>
-<a href="top-posts.html" style="color:var(--ink);text-decoration:none">Top Posts</a>
-<a href="collections.html" style="color:var(--ink);text-decoration:none">Collections</a>
-<a href="https://x.com/iamneo80" style="color:var(--ink);text-decoration:none">X &#8599;</a></div>
-&copy; 2026 Neo. All posts live on X.</footer>
+<footer>&copy; 2026 Neo. All posts live on X.</footer>
 <script>
 try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});

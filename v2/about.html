@@ -5,7 +5,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#101012;--ink:#f4f1ea;--mut:#9a9a94;--line:rgba(244,241,234,.16);--card:#1a1b1e}
 html[data-theme="light"]{--bg:#F4F1EA;--ink:#16130e;--mut:#6f6a5c;--line:rgba(22,19,14,.16);--card:#ffffff}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
 nav{display:flex;align-items:center;justify-content:space-between;padding:20px 44px}
 .logo{font-family:'Bricolage Grotesque',sans-serif;font-size:25px;font-weight:800;letter-spacing:-.01em}
 .links{display:flex;gap:34px;font-size:15px}
@@ -43,7 +43,7 @@ h1 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;text-tr
 .rowitem{display:flex;align-items:baseline;gap:26px;padding:26px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding-left .3s}
 .rowitem:hover{padding-left:22px}
 .rowitem .no{font-size:14px;color:var(--mut);letter-spacing:.18em}
-.rowitem h3{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,3.9vw,52px);font-weight:800;letter-spacing:-.015em;line-height:1.05;flex:1}
+.rowitem h3{font-size:clamp(28px,3.9vw,52px);font-weight:800;letter-spacing:-.015em;line-height:1.05;flex:1}
 .rowitem h3 em{font-style:italic}
 .rowitem .views{color:var(--mut);font-size:15px;white-space:nowrap}
 .rowitem .arr{font-size:26px}
@@ -54,7 +54,7 @@ footer{padding:44px;text-align:center;color:var(--mut);font-size:14px}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
-.about-text{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.01em;max-width:980px;margin-top:54px}
+.about-text{font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.01em;max-width:980px;margin-top:54px}
 .sig{margin-top:34px;color:var(--mut);font-size:14px;letter-spacing:.22em;text-transform:uppercase}
 .statsband{display:flex;gap:44px;flex-wrap:wrap;margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.14em}
 .statsband b{color:var(--ink);font-size:34px;display:block;letter-spacing:0}
@@ -103,7 +103,6 @@ footer{padding:44px;text-align:center;color:var(--mut);font-size:14px}
 <input id="search-input" type="search" placeholder="Search videos" autocomplete="off">
 <div class="sresults" id="sresults"></div></div>
 <main class="page">
-<div class="kicker">About</div>
 <h1><span class="ln"><span>The editor</span></span><span class="ln"><span class="out">Behind</span></span><span class="ln"><span class="serif">the edits.</span></span></h1>
 <p class="about-text">I'm NEO, an independent video editor specializing in NSFW visual content and creative video editing.</p>
 <p class="about-text" style="font-size:clamp(18px,2vw,24px);font-weight:500;color:var(--mut);margin-top:26px">My work focuses on visual aesthetics, seamless transitions, precise timing, and attention to detail. I aim to transform raw visuals into refined editing experiences through creativity and a distinct editing approach.</p>
@@ -114,13 +113,7 @@ footer{padding:44px;text-align:center;color:var(--mut);font-size:14px}
 <div class="cta"><h2>Enjoy the work? <em>Follow along.</em></h2>
 <p>New edits drop on X first. Follow to catch them as they land.</p>
 <a class="btn fill" href="https://x.com/iamneo80">Follow on X &#8599;</a> <a class="btn line" href="https://x.com/iamneo80/status/2135431814860959859" target="_blank" rel="noopener noreferrer">&#9654; Watch latest</a></div>
-</main><footer><div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
-<a href="index.html" style="color:var(--ink);text-decoration:none">Home</a>
-<a href="about.html" style="color:var(--ink);text-decoration:none">About</a>
-<a href="top-posts.html" style="color:var(--ink);text-decoration:none">Top Posts</a>
-<a href="collections.html" style="color:var(--ink);text-decoration:none">Collections</a>
-<a href="https://x.com/iamneo80" style="color:var(--ink);text-decoration:none">X &#8599;</a></div>
-&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
 try{var t=+localStorage.getItem('neo-age-remember');if(t&&Date.now()-t<30*24*3600*1000){g.remove();return;}}catch(e){}
