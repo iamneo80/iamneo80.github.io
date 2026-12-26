@@ -1,4 +1,4 @@
-const C='neo-v2-v1';
+const C='neo-v2-v2';
 const PAGES=['./','index.html','about.html','collections.html','top-posts.html','mallu.html','resmi-nair.html','insta-vs-reality.html','all-works.html','others.html','saved.html','manifest.webmanifest','favicon.png','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PAGES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
