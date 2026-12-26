@@ -75,6 +75,16 @@ body.pgout{opacity:0;transition:opacity .22s ease}
 .adots i{width:26px;height:4px;border-radius:99px;background:var(--line)}
 .adots i.on{background:var(--ink)}
 .aclose{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+
+/* click motion */
+*{-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+.btn,.surprise,.sortbar button,.backbtn,.bmk,.burger,.srch,.tgl,.totop,.block{transition:transform .15s ease,opacity .15s ease}
+.btn:active,.surprise:active,.sortbar button:active,.backbtn:active,.bmk:active,.burger:active,.srch:active,.tgl:active,.totop:active{transform:scale(.94)}
+.block:active{transform:scale(.985)}
+.rowitem,.vrow{transition:transform .15s ease,opacity .15s ease}
+.rowitem:active,.vrow:active{transform:scale(.99);opacity:.75}
+.menu a:active{opacity:.55}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
