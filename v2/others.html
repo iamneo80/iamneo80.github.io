@@ -51,6 +51,30 @@ h1 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;text-tr
 footer{padding:44px;text-align:center;color:var(--mut);font-size:14px}
 @media(max-width:900px){nav{padding:16px 20px}.links{display:none}.hero{padding:10px 20px 0;min-height:calc(100svh - 82px)}h1{font-size:18.5vw}.stats{margin-left:0}.latest{padding:60px 20px 20px}.rowitem{gap:14px;padding:20px 2px}.rowitem .views{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* features pack */
+body{animation:pgin .45s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.pgout{opacity:0;transition:opacity .22s ease}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.sortbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.sortbar button{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sortbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.surprise{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 20px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 22px;font-size:14px;font-weight:700;z-index:95;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 16px 40px rgba(0,0,0,.45);text-decoration:none;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.amodal{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:20px}
+.amodal.open{display:flex}
+.abox{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:520px;width:100%;overflow:hidden}
+.abox video,.abox img{width:100%;display:block;max-height:62vh;object-fit:contain;background:#000}
+.abody{padding:20px 22px 24px}
+.abody h3{font-size:24px;font-weight:800}
+.abody p{color:var(--mut);font-size:14px;margin:8px 0 16px}
+.adots{display:flex;gap:6px;justify-content:center;padding:12px 0 0}
+.adots i{width:26px;height:4px;border-radius:99px;background:var(--line)}
+.adots i.on{background:var(--ink)}
+.aclose{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
@@ -176,4 +200,128 @@ paint();
 document.querySelectorAll('[data-meta]').forEach(function(el){var id=el.getAttribute('data-meta');
 fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(r){return r.json();}).then(function(d){
 if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.likes||0)+' likes';}).catch(function(){});});})();
-</script></body></html>
+</script>
+<script>
+/* features pack */
+(function(){
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+ document.addEventListener('click',function(e){
+   var a=e.target.closest('a[href]'); if(!a)return;
+   var h=a.getAttribute('href');
+   if(!h||h.charAt(0)==='#'||a.target==='_blank'||/^https?:/.test(h))return;
+   e.preventDefault(); document.body.classList.add('pgout');
+   setTimeout(function(){location.href=h;},210);
+ });
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+ document.querySelectorAll('.rowitem,.vrow,.block,.stat,.latest h2,.cta h2').forEach(function(el){el.classList.add('rv');io.observe(el);});
+ /* count-up */
+ document.querySelectorAll('.stat b').forEach(function(b){
+   var raw=b.textContent.trim(), m=raw.match(/^([\d.]+)([KM]?)(\+?)$/); if(!m)return;
+   var end=parseFloat(m[1]), suf=m[2]+m[3], dec=(m[1].split('.')[1]||'').length, t0=null;
+   function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1100); b.textContent=(end*(1-Math.pow(1-p,3))).toFixed(dec)+suf; if(p<1)requestAnimationFrame(step); }
+   requestAnimationFrame(step);
+ });
+ /* sort */
+ var list=document.querySelector('.vrows');
+ if(list){
+   var bar=document.createElement('div'); bar.className='sortbar';
+   bar.innerHTML='<button data-s="new" class="on">Newest</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
+   list.parentNode.insertBefore(bar,list);
+   var rows=[].slice.call(list.querySelectorAll('.vrow'));
+   var orig=rows.slice();
+   function num(el,k){var v=el.querySelector('.meta');return parseFloat((el.dataset[k]||'0'));}
+   bar.addEventListener('click',function(e){
+     var btn=e.target.closest('button'); if(!btn)return;
+     bar.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+     btn.classList.add('on');
+     var mode=btn.dataset.s, arr=orig.slice();
+     if(mode==='views')arr.sort(function(a,b){return num(b,'views')-num(a,'views');});
+     if(mode==='likes')arr.sort(function(a,b){return num(b,'likes')-num(a,'likes');});
+     arr.forEach(function(r,i){var n=r.querySelector('.no'); if(n)n.textContent=String(i+1).padStart(2,'0'); list.appendChild(r);});
+   });
+   /* capture live stats for sorting */
+   var obs=new MutationObserver(function(){
+     rows.forEach(function(r){
+       var meta=r.querySelector('.meta'); if(!meta)return;
+       var t=meta.textContent.replace(/,/g,'');
+       var vm=t.match(/([\d.]+)([KM]?) views/), lm=t.match(/([\d.]+)([KM]?) likes/);
+       function cv(m){if(!m)return 0;var v=parseFloat(m[1]);return m[2]==='K'?v*1e3:m[2]==='M'?v*1e6:v;}
+       r.dataset.views=cv(vm); r.dataset.likes=cv(lm);
+     });
+   });
+   obs.observe(list,{subtree:true,characterData:true,childList:true});
+ }
+ /* surprise me + new video toast (home) */
+ var latest=document.querySelector('.latest');
+ if(latest){
+   var rows2=[].slice.call(document.querySelectorAll('.rowitem'));
+   var head=latest.querySelector('h2');
+   if(head&&rows2.length){
+     var sb=document.createElement('button'); sb.className='surprise'; sb.textContent='\u2684 Surprise me';
+     sb.style.margin='0 0 26px';
+     head.parentNode.insertBefore(sb,head.nextSibling);
+     sb.addEventListener('click',function(){
+       fetch('all-works.html').then(function(r){return r.text();}).then(function(html){
+         var d=new DOMParser().parseFromString(html,'text/html');
+         var items=d.querySelectorAll('a.item');
+         if(items.length){var it=items[Math.floor(Math.random()*items.length)];window.open(it.href,'_blank');}
+       }).catch(function(){var r=rows2[Math.floor(Math.random()*rows2.length)];window.open(r.href,'_blank');});
+     });
+   }
+   if(rows2.length){
+     var first=rows2[0], key='neo-seen-latest', seen=null;
+     try{seen=localStorage.getItem(key);}catch(e){}
+     var title=(first.querySelector('h3')||{}).textContent||'New video';
+     if(seen&&seen!==first.href){
+       var toast=document.createElement('a'); toast.className='toast'; toast.href=first.href; toast.target='_blank'; toast.rel='noopener';
+       toast.textContent='New video: '+title.trim()+' \u2197';
+       document.body.appendChild(toast);
+       setTimeout(function(){toast.classList.add('show');},700);
+       setTimeout(function(){toast.classList.remove('show');},6500);
+     }
+     try{localStorage.setItem(key,first.href);}catch(e){}
+   }
+ }
+})();
+</script>
+
+<div class="amodal" id="amodal"><button class="aclose" id="aclose" aria-label="Close">&#10005;</button>
+<div class="abox"><div id="amedia"></div><div class="adots" id="adots"></div>
+<div class="abody"><h3>Anjana</h3><p id="ameta">Loading...</p>
+<a class="btn fill" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer">Watch on X &#8599;</a></div></div></div>
+<script>
+(function(){
+ var link=document.querySelector('a[href*="1933768223838855580"]'); var row=link?link.closest('.vrow'):null;
+ if(!row)return;
+ row.addEventListener('click',function(e){
+   e.preventDefault();
+   var m=document.getElementById('amodal'); m.classList.add('open');
+   var media=document.getElementById('amedia'), dots=document.getElementById('adots'), meta=document.getElementById('ameta');
+   media.innerHTML='<p style="padding:40px;text-align:center;color:var(--mut)">Loading...</p>'; dots.innerHTML='';
+   fetch('https://api.fxtwitter.com/iamneo80/status/1933768223838855580').then(function(r){return r.json();}).then(function(j){
+     var t=j.tweet||{}, vids=(t.media&&t.media.videos)||[], photos=(t.media&&t.media.photos)||[];
+     var slides=[];
+     vids.forEach(function(v){slides.push({type:'video',url:v.url,poster:v.thumbnail_url});});
+     photos.forEach(function(p){slides.push({type:'photo',url:p.url});});
+     if(!slides.length){media.innerHTML='<p style="padding:40px;text-align:center;color:var(--mut)">Could not load. Watch on X.</p>';return;}
+     var i=0;
+     function show(){
+       var sl=slides[i];
+       media.innerHTML = sl.type==='video'
+         ? '<video controls playsinline preload="metadata" poster="'+(sl.poster||'')+'" src="'+sl.url+'"></video>'
+         : '<img src="'+sl.url+'" alt="Anjana">';
+       dots.innerHTML=slides.map(function(_,k){return '<i class="'+(k===i?'on':'')+'"></i>';}).join('');
+     }
+     show();
+     media.onclick=function(){ if(slides.length>1){i=(i+1)%slides.length;show();} };
+     function fmt(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':''+n;}
+     meta.textContent=fmt(t.views||0)+' views \u00B7 '+fmt(t.likes||0)+' likes'+(slides.length>1?' \u00B7 tap media for next':'');
+   }).catch(function(){media.innerHTML='<p style="padding:40px;text-align:center;color:var(--mut)">Could not load. Watch on X.</p>';meta.textContent='';});
+ });
+ function close(){var m=document.getElementById('amodal');m.classList.remove('open');document.getElementById('amedia').innerHTML='';}
+ document.getElementById('aclose').addEventListener('click',close);
+ document.getElementById('amodal').addEventListener('click',function(e){if(e.target===this)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body></html>
