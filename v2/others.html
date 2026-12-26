@@ -150,7 +150,7 @@ body.pgout{opacity:0;transition:opacity .22s ease}
 .block p{color:var(--mut);margin-top:6px;font-size:15px}
 @media(max-width:900px){.blocks{grid-template-columns:1fr}.block{padding:28px 22px}}
 </style>
-<main class="page"><h1><span class="ln"><span class="serif">others.</span></span></h1><p class="note">Not my works — my oldest posts on X.</p><div class="vrows"><div class="vrow"><span class="no">01</span><h3><a class="item" href="https://x.com/iamneo80/status/1932655572689825932" target="_blank" rel="noopener noreferrer"><span class="nm">Soumya</span></a></h3><span class="meta" data-meta="1932655572689825932">—</span><button class="bmk" data-id="1932655572689825932" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">02</span><h3><a class="item" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer"><span class="nm">Anjana</span></a></h3><span class="meta" data-meta="1933768223838855580">—</span><button class="bmk" data-id="1933768223838855580" aria-label="Save video">&#9734;</button></div></div></main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+<main class="page"><h1><span class="ln">OTHERS</span><span class="ln"><span class="serif">posts.</span></span></h1><p class="note">Not my works — my oldest posts on X.</p><div class="vrows"><div class="vrow"><span class="no">01</span><h3><a class="item" href="https://x.com/iamneo80/status/1932655572689825932" target="_blank" rel="noopener noreferrer"><span class="nm">Soumya</span></a></h3><span class="meta" data-meta="1932655572689825932">—</span><button class="bmk" data-id="1932655572689825932" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">02</span><h3><a class="item" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer"><span class="nm">Anjana</span></a></h3><span class="meta" data-meta="1933768223838855580">—</span><button class="bmk" data-id="1933768223838855580" aria-label="Save video">&#9734;</button></div></div></main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
 try{var t=+localStorage.getItem('neo-age-remember');if(t&&Date.now()-t<30*24*3600*1000){g.remove();return;}}catch(e){}
@@ -225,7 +225,7 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
  var list=document.querySelector('.vrows');
  if(list){
    var bar=document.createElement('div'); bar.className='sortbar';
-   bar.innerHTML='<button data-s="new" class="on">Newest</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
+   if(rows.length<3)return; bar.innerHTML='<button data-s="new" class="on">Default</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
    list.parentNode.insertBefore(bar,list);
    var rows=[].slice.call(list.querySelectorAll('.vrow'));
    var orig=rows.slice();

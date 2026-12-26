@@ -138,7 +138,7 @@ body.pgout{opacity:0;transition:opacity .22s ease}
 </style>
 <main class="page">
 <h1><span class="ln"><span>Pick your</span></span><span class="ln"><span class="serif">poison.</span></span></h1>
-<div class="blocks"><a class="block" href="mallu.html"><div class="num">12</div><h3>Mallu <em>Collection</em></h3><p>videos &#8594;</p></a><a class="block" href="resmi-nair.html"><div class="num">09</div><h3>Resmi <em>Nair</em></h3><p>videos &#8594;</p></a><a class="block" href="insta-vs-reality.html"><div class="num">05</div><h3>Insta vs <em>Reality</em></h3><p>videos &#8594;</p></a><a class="block" href="all-works.html"><div class="num">29</div><h3>All my <em>works</em></h3><p>videos &#8594;</p></a><a class="block" href="others.html"><div class="num">02</div><h3>Others <em>not my works</em></h3><p>posts &#8594;</p></a><a class="block" href="saved.html"><div class="num">&#9733;</div><h3>Saved <em>videos</em></h3><p>Your bookmarks &#8594;</p></a></div>
+<div class="blocks"><a class="block" href="mallu.html"><div class="num">12</div><h3>Mallu <em>Collection</em></h3><p>videos &#8594;</p></a><a class="block" href="resmi-nair.html"><div class="num">09</div><h3>Resmi <em>Nair</em></h3><p>videos &#8594;</p></a><a class="block" href="insta-vs-reality.html"><div class="num">05</div><h3>Insta vs <em>Reality</em></h3><p>videos &#8594;</p></a><a class="block" href="all-works.html"><div class="num">29</div><h3>All my <em>works</em></h3><p>videos &#8594;</p></a><a class="block" href="others.html"><div class="num">02</div><h3>Others <em>not my works</em></h3><p>not my works &#8594;</p></a><a class="block" href="saved.html"><div class="num">&#9733;</div><h3>Saved <em>videos</em></h3><p>Your bookmarks &#8594;</p></a></div>
 </main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
@@ -204,7 +204,7 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
  var list=document.querySelector('.vrows');
  if(list){
    var bar=document.createElement('div'); bar.className='sortbar';
-   bar.innerHTML='<button data-s="new" class="on">Newest</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
+   if(rows.length<3)return; bar.innerHTML='<button data-s="new" class="on">Default</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
    list.parentNode.insertBefore(bar,list);
    var rows=[].slice.call(list.querySelectorAll('.vrow'));
    var orig=rows.slice();

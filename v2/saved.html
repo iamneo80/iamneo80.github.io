@@ -231,7 +231,7 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
  var list=document.querySelector('.vrows');
  if(list){
    var bar=document.createElement('div'); bar.className='sortbar';
-   bar.innerHTML='<button data-s="new" class="on">Newest</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
+   if(rows.length<3)return; bar.innerHTML='<button data-s="new" class="on">Default</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
    list.parentNode.insertBefore(bar,list);
    var rows=[].slice.call(list.querySelectorAll('.vrow'));
    var orig=rows.slice();
