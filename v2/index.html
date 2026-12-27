@@ -316,7 +316,7 @@ if(d&&d.tweet&&d.tweet.views!=null)el.textContent=fmt(d.tweet.views)+' views';})
    sheet.classList.add('open');
    var safe={'2125297785608327429':'top10.jpg','2121203583626658143':'f-resmi06.jpg','2111244845604057303':'f-part05.jpg'};
    if(id&&safe[id]){poster.style.backgroundImage='url('+safe[id]+')';poster.style.backgroundSize='cover';poster.style.filter='';poster.textContent='';}
-   else if(id)fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(x){return x.json();}).then(function(j){
+   else if(id)(function tryFetch(n){return fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(x){return x.json();}).then(function(j){if((!j||!j.tweet)&&n<2)return new Promise(function(r){setTimeout(r,1200);}).then(function(){return tryFetch(n+1);});return j;});})(0).then(function(j){
      var t=j&&j.tweet, v=t&&t.media&&t.media.videos&&t.media.videos[0], p=t&&t.media&&t.media.photos&&t.media.photos[0];
      var img=(v&&v.thumbnail_url)||(p&&p.url);
      var w=(v&&v.width)||(p&&p.width), h=(v&&v.height)||(p&&p.height);
