@@ -117,6 +117,8 @@ html[data-theme="light"] .lclose{border-color:rgba(22,19,14,.3);color:#16130e}
 
 /* close button fix */
 .lclose{top:14px!important;right:14px!important;background:var(--ink)!important;color:var(--bg)!important;border:none!important}
+
+.lbox{position:relative!important}
 </style><style>
 .gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s}
 .gate.out{opacity:0;pointer-events:none}
@@ -312,7 +314,7 @@ if(d&&d.tweet&&d.tweet.views!=null)el.textContent=fmt(d.tweet.views)+' views';})
 </script>
 <div class="lsheet" id="lsheet"><button class="lclose" id="lclose" aria-label="Close">&#10005;</button>
 <div class="lbox"><div class="lposter" id="lposter">Loading...</div><h3 id="ltitle"></h3>
-<div class="lrow"><a class="btn fill" id="lwatch" href="#" target="_blank" rel="noopener noreferrer">Watch on X</a><button class="btn line" id="lshare" type="button">Share</button></div></div></div>
+<div class="lrow"><a class="btn fill" id="lwatch" href="#" target="_blank" rel="noopener noreferrer">View</a><button class="btn line" id="lshare" type="button">Share</button></div></div></div>
 <script>(function(){
  var sheet=document.getElementById('lsheet'),poster=document.getElementById('lposter'),title=document.getElementById('ltitle'),watch=document.getElementById('lwatch');
  document.querySelectorAll('.latest .rowitem').forEach(function(r){
