@@ -325,7 +325,7 @@ if(d&&d.tweet&&d.tweet.views!=null)el.textContent=fmt(d.tweet.views)+' views';})
    watch.href=r.href;
    poster.style.backgroundImage=''; poster.style.aspectRatio='4/5'; poster.textContent='Loading...';
    sheet.classList.add('open');
-   var safe={'2099996704443711738':'penny-barber.jpg','2135431814860959859':'fav-milfs.jpg','2125297785608327429':'top10.jpg','2121203583626658143':'f-resmi06.jpg','2111244845604057303':'f-part05.jpg'};
+   var safe={'2099996704443711738':'penny-barber.jpg?v=16','2135431814860959859':'fav-milfs.jpg?v=16','2125297785608327429':'top10.jpg?v=16','2121203583626658143':'f-resmi06.jpg','2111244845604057303':'f-part05.jpg'};
    if(id&&safe[id]){poster.style.backgroundImage='url('+safe[id]+')';poster.style.backgroundSize='contain';poster.style.backgroundRepeat='no-repeat';poster.style.backgroundPosition='center';poster.style.filter='';poster.textContent='';
      var im=new Image();im.onload=function(){poster.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight;};im.src=safe[id];}
    else if(id)(function tryFetch(n){return fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(x){return x.json();}).then(function(j){if((!j||!j.tweet)&&n<2)return new Promise(function(r){setTimeout(r,1200);}).then(function(){return tryFetch(n+1);});return j;});})(0).then(function(j){
