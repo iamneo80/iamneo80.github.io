@@ -99,6 +99,18 @@ a{text-decoration:none}
 
 
 .sortbar{display:none!important}
+
+/* glass sheet player */
+.watchpill{display:inline-block;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;cursor:pointer}
+.amodal{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(14px)}
+.abox{background:rgba(26,27,30,.78)!important;backdrop-filter:blur(20px);border:1px solid rgba(244,241,234,.18);border-radius:26px!important;padding:16px;max-width:430px;width:92vw}
+#amedia{position:relative;border-radius:18px;overflow:hidden;background:#000;touch-action:pan-y}
+#amedia video,#amedia img{width:100%;max-height:56vh;object-fit:cover;display:block}
+.aplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer}
+.aplay span{width:74px;height:74px;border-radius:50%;background:rgba(244,241,234,.92);color:#101012;display:flex;align-items:center;justify-content:center;font-size:26px}
+.adots{display:flex;gap:6px;justify-content:center;padding:14px 0 4px}
+.adots i{width:22px;height:4px;border-radius:99px;background:rgba(244,241,234,.3);cursor:pointer;transition:background .3s}
+.adots i.on{background:#f4f1ea}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
@@ -174,7 +186,7 @@ a{text-decoration:none}
 .block p{color:var(--mut);margin-top:6px;font-size:15px}
 @media(max-width:900px){.blocks{grid-template-columns:1fr}.block{padding:28px 22px}}
 </style>
-<main class="page"><a class="backbtn" href="collections.html">&#8592; Collections</a><h1><span class="ln">OTHERS</span><span class="ln"><span class="serif">posts.</span></span></h1><p class="note">Not my works — my oldest posts on X.</p><div class="vrows"><div class="vrow"><span class="no">01</span><h3><a class="item" href="https://x.com/iamneo80/status/1932655572689825932" target="_blank" rel="noopener noreferrer"><span class="nm">Soumya</span></a></h3><button class="bmk" data-id="1932655572689825932" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">02</span><h3><a class="item" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer"><span class="nm">Anjana</span></a></h3><button class="bmk" data-id="1933768223838855580" aria-label="Save video">&#9734;</button></div></div></main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+<main class="page"><a class="backbtn" href="collections.html">&#8592; Collections</a><h1><span class="ln">OTHERS</span><span class="ln"><span class="serif">posts.</span></span></h1><p class="note">Not my works — my oldest posts on X.</p><div class="vrows"><div class="vrow"><span class="no">01</span><h3><a class="item" href="https://x.com/iamneo80/status/1932655572689825932" target="_blank" rel="noopener noreferrer"><span class="nm">Soumya</span></a></h3><button class="bmk" data-id="1932655572689825932" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">02</span><h3><a class="item" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer"><span class="nm">Anjana</span></a> <span class="watchpill">&#9654; Watch</span></h3><button class="bmk" data-id="1933768223838855580" aria-label="Save video">&#9734;</button></div></div></main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
 try{var t=+localStorage.getItem('neo-age-remember');if((t&&Date.now()-t<30*24*3600*1000)||sessionStorage.getItem('neo-age-ok')){g.remove();return;}}catch(e){}
@@ -317,36 +329,40 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
 (function(){
  var link=document.querySelector('a[href*="1933768223838855580"]'); var row=link?link.closest('.vrow'):null;
  if(!row)return;
- row.addEventListener('click',function(e){
-   e.preventDefault();
-   var m=document.getElementById('amodal'); m.classList.add('open');
-   var media=document.getElementById('amedia'), dots=document.getElementById('adots'), meta=document.getElementById('ameta');
-   media.innerHTML='<p style="padding:40px;text-align:center;color:var(--mut)">Loading...</p>'; dots.innerHTML='';
-   fetch('https://api.fxtwitter.com/iamneo80/status/1933768223838855580').then(function(r){return r.json();}).catch(function(){return null;}).then(function(j){
-     if(!j||!j.tweet){media.innerHTML='<video controls playsinline preload="metadata" src="https://video.twimg.com/amplify_video/1933768134944800768/vid/avc1/720x1280/X8u8F7WV9FU1kBat.mp4?tag=14"></video>';meta.textContent='';return;}
-     var t=j.tweet||{}, vids=(t.media&&t.media.videos)||[], photos=(t.media&&t.media.photos)||[];
-     var slides=[];
-     vids.forEach(function(v){slides.push({type:'video',url:v.url,poster:v.thumbnail_url});});
-     photos.forEach(function(p){slides.push({type:'photo',url:p.url});});
-     if(!slides.length){media.innerHTML='<p style="padding:40px;text-align:center;color:var(--mut)">Could not load. Watch on X.</p>';return;}
-     var i=0;
-     function show(){
-       var sl=slides[i];
-       media.innerHTML = sl.type==='video'
-         ? '<video controls playsinline preload="metadata" poster="'+(sl.poster||'')+'" src="'+sl.url+'"></video>'
-         : '<img src="'+sl.url+'" alt="Anjana">';
-       dots.innerHTML=slides.map(function(_,k){return '<i class="'+(k===i?'on':'')+'"></i>';}).join('');
-     }
-     show();
-     media.onclick=function(){ if(slides.length>1){i=(i+1)%slides.length;show();} };
-     function fmt(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':''+n;}
-     meta.textContent=fmt(t.views||0)+' views \u00B7 '+fmt(t.likes||0)+' likes'+(slides.length>1?' \u00B7 tap media for next':'');
-   }).catch(function(){media.innerHTML='<p style="padding:40px;text-align:center;color:var(--mut)">Could not load. Watch on X.</p>';meta.textContent='';});
+ var slides=[
+  {type:'video',url:'https://video.twimg.com/amplify_video/1933768134944800768/vid/avc1/720x1280/X8u8F7WV9FU1kBat.mp4?tag=14',poster:'https://pbs.twimg.com/amplify_video_thumb/1933768134944800768/img/3qqzLWJejaX-sZwF.jpg'},
+  {type:'photo',url:'https://pbs.twimg.com/media/GtYf34pbkAAEH4V.jpg?name=large'}
+ ];
+ var i=0;
+ var media=document.getElementById('amedia'), dots=document.getElementById('adots'), meta=document.getElementById('ameta');
+ function show(){
+   var sl=slides[i];
+   media.innerHTML = sl.type==='video'
+     ? '<video playsinline preload="metadata" poster="'+sl.poster+'" src="'+sl.url+'"></video><button class="aplay" aria-label="Play"><span>&#9654;</span></button>'
+     : '<img src="'+sl.url+'" alt="Anjana">';
+   dots.innerHTML=slides.map(function(_,k){return '<i data-k="'+k+'" class="'+(k===i?'on':'')+'"></i>';}).join('');
+   var pb=media.querySelector('.aplay');
+   if(pb)pb.addEventListener('click',function(){var v=media.querySelector('video');v.controls=true;v.play();pb.remove();});
+   dots.querySelectorAll('i').forEach(function(d){d.addEventListener('click',function(){i=+d.dataset.k;show();});});
+ }
+ var startX=null;
+ media.addEventListener('pointerdown',function(e){startX=e.clientX;});
+ media.addEventListener('pointerup',function(e){
+   if(startX===null)return; var dx=e.clientX-startX; startX=null;
+   if(Math.abs(dx)>45){ i=(i+(dx<0?1:-1)+slides.length)%slides.length; show(); }
  });
- function close(){var m=document.getElementById('amodal');m.classList.remove('open');document.getElementById('amedia').innerHTML='';}
- document.getElementById('aclose').addEventListener('click',close);
- document.getElementById('amodal').addEventListener('click',function(e){if(e.target===this)close();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ row.addEventListener('click',function(e){
+   if(e.target.closest('.bmk'))return;
+   e.preventDefault();
+   document.getElementById('amodal').classList.add('open');
+   i=0; show();
+   meta.textContent='Swipe or tap the dots for the photo';
+   fetch('https://api.fxtwitter.com/iamneo80/status/1933768223838855580').then(function(r){return r.json();}).then(function(j){
+     var t=j&&j.tweet; if(!t)return;
+     var f=function(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':''+n;};
+     meta.textContent=f(t.views||0)+' views \u00B7 '+f(t.likes||0)+' likes \u00B7 swipe for photo';
+   }).catch(function(){});
+ });
 })();
 </script>
 <button class="totop" id="totop" aria-label="Back to top">&#8593;</button>

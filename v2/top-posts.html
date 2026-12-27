@@ -155,7 +155,7 @@ html[data-theme="light"]{--muted:#6f6a5c}
 .fancard{position:absolute;left:50%;top:50%;width:308px;height:440px;margin:-220px 0 0 -154px;border-radius:18px;overflow:hidden;cursor:pointer;background:#101012;box-shadow:0 34px 70px rgba(0,0,0,.65);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .65s,filter .65s;will-change:transform}
 .fancard>img{width:100%;height:100%;object-fit:cover;display:block}
 .fancard .tp-badge.newb{position:absolute;top:12px;left:12px;background:#f4f1ea;color:#0a0a0a;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;z-index:3}
-.fancard .tp-badge.million{display:none}
+.fancard .tp-badge.million{position:absolute;top:12px;right:12px;background:#f4f1ea;color:#0a0a0a;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;z-index:3}
 .faninfo{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(13,13,15,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 15px;display:none;align-items:center;gap:10px;z-index:3}
 .fancard.is-center .faninfo{display:flex}
 .faninfo .tt{flex:1;min-width:0}
@@ -671,4 +671,10 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
 })();
 </script>
 <script>(function(){document.querySelectorAll('.fancard').forEach(function(c){var id=c.dataset.id;if(!id)return;fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(r){return r.json();}).then(function(d){var t=d&&d.tweet;if(!t)return;var f=function(n){return n>=1e6?(n/1e6).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'M':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':''+n;};var v=c.querySelector('.fi-views'),l=c.querySelector('.fi-likes');if(v&&t.views)v.textContent=f(t.views);if(l&&t.likes!=null)l.textContent=f(t.likes);}).catch(function(){});});})();</script>
+<script>(function(){document.querySelectorAll('.fancard').forEach(function(c){
+ var v=c.querySelector('.fi-views'); if(!v)return;
+ function tag(){ var ex=c.querySelector('.tp-badge.million'); if(ex){ex.textContent=Math.floor(parseFloat(v.textContent))+'M';return;} var t=document.createElement('span'); t.className='tp-badge million'; t.textContent=Math.floor(parseFloat(v.textContent))+'M'; c.appendChild(t); }
+ if(/^[\d.]+M$/.test(v.textContent.trim()) && parseFloat(v.textContent)>=1) tag();
+ new MutationObserver(function(){ if(/^[\d.]+M$/.test(v.textContent.trim()) && parseFloat(v.textContent)>=1) tag(); }).observe(v,{childList:true,characterData:true,subtree:true});
+});})();</script>
 </body></html>

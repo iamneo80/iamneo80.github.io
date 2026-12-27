@@ -98,6 +98,16 @@ a{text-decoration:none}
 
 
 .sortbar{display:none!important}
+
+/* latest preview sheet */
+.lsheet{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.55);backdrop-filter:blur(14px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.lsheet.open{opacity:1;pointer-events:auto}
+.lbox{background:rgba(26,27,30,.85);backdrop-filter:blur(20px);border:1px solid rgba(244,241,234,.18);border-radius:26px;padding:16px;width:92vw;max-width:430px;margin-bottom:22px;transform:translateY(24px);transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+.lsheet.open .lbox{transform:none}
+.lposter{height:380px;border-radius:18px;background:#1a1b1e center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.lbox h3{font-size:26px;font-weight:800;margin:16px 4px 14px}
+.lrow{display:flex;gap:12px}.lrow .btn{flex:1;text-align:center}
+.lclose{position:absolute;top:18px;right:20px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(244,241,234,.3);background:transparent;color:#f4f1ea;font-size:18px;cursor:pointer}
 </style><style>
 .gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s}
 .gate.out{opacity:0;pointer-events:none}
@@ -291,4 +301,34 @@ if(d&&d.tweet&&d.tweet.views!=null)el.textContent=fmt(d.tweet.views)+' views';})
  }
 })();
 </script>
+<div class="lsheet" id="lsheet"><button class="lclose" id="lclose" aria-label="Close">&#10005;</button>
+<div class="lbox"><div class="lposter" id="lposter">Loading...</div><h3 id="ltitle"></h3>
+<div class="lrow"><a class="btn fill" id="lwatch" href="#" target="_blank" rel="noopener noreferrer">Watch on X</a><button class="btn line" id="lshare" type="button">Share</button></div></div></div>
+<script>(function(){
+ var sheet=document.getElementById('lsheet'),poster=document.getElementById('lposter'),title=document.getElementById('ltitle'),watch=document.getElementById('lwatch');
+ document.querySelectorAll('.latest .rowitem').forEach(function(r){
+  r.addEventListener('click',function(e){
+   e.preventDefault();
+   var id=(r.href.match(/status\/(\d+)/)||[])[1];
+   title.textContent=r.querySelector('h3').textContent.replace('NEW','').trim();
+   watch.href=r.href;
+   poster.style.backgroundImage=''; poster.textContent='Loading...';
+   sheet.classList.add('open');
+   if(id)fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(x){return x.json();}).then(function(j){
+     var t=j&&j.tweet, v=t&&t.media&&t.media.videos&&t.media.videos[0], p=t&&t.media&&t.media.photos&&t.media.photos[0];
+     var img=(v&&v.thumbnail_url)||(p&&p.url);
+     if(img){poster.style.backgroundImage='url('+img+')';poster.textContent='';}
+     else poster.textContent='Poster unavailable';
+   }).catch(function(){poster.textContent='Poster unavailable';});
+  });
+ });
+ function close(){sheet.classList.remove('open');}
+ document.getElementById('lclose').addEventListener('click',close);
+ sheet.addEventListener('click',function(e){if(e.target===sheet)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ document.getElementById('lshare').addEventListener('click',function(){
+   if(navigator.share)navigator.share({title:title.textContent,url:watch.href}).catch(function(){});
+   else if(navigator.clipboard)navigator.clipboard.writeText(watch.href);
+ });
+})();</script>
 </body></html>
