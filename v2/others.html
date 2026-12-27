@@ -111,6 +111,11 @@ a{text-decoration:none}
 .adots{display:flex;gap:6px;justify-content:center;padding:14px 0 4px}
 .adots i{width:22px;height:4px;border-radius:99px;background:rgba(244,241,234,.3);cursor:pointer;transition:background .3s}
 .adots i.on{background:#f4f1ea}
+
+/* popup light mode */
+html[data-theme="light"] .abox{background:rgba(244,241,234,.92)!important;border-color:rgba(22,19,14,.15);color:#16130e}
+html[data-theme="light"] .adots i{background:rgba(22,19,14,.25)}
+html[data-theme="light"] .adots i.on{background:#16130e}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
