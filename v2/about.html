@@ -165,7 +165,7 @@ a{text-decoration:none}
 <div class="cta"><h2>Enjoy the work? <em>Follow along.</em></h2>
 <p>New edits drop on X first. Follow to catch them as they land.</p>
 <a class="btn fill" href="https://x.com/iamneo80">Follow on X</a> <a class="btn line" href="https://x.com/iamneo80/status/2135431814860959859" target="_blank" rel="noopener noreferrer">&#9654; Watch latest</a></div>
-</main><footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</main><footer>&copy; <span class="yr">2026</span> Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
 try{var t=+localStorage.getItem('neo-age-remember');if((t&&Date.now()-t<30*24*3600*1000)||sessionStorage.getItem('neo-age-ok')){g.remove();return;}}catch(e){}
@@ -289,4 +289,4 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
  }
 })();
 </script>
-</body></html>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script></body></html>

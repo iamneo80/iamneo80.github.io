@@ -336,7 +336,7 @@ html,body{overflow-x:clip}
       <button class="sheet-share" id="sheetShare" type="button">Share this post</button>
     </div>
     <div class="fullview" id="fullView"><img id="fvImg" alt=""/><button class="fv-x" id="fvX" type="button" aria-label="Close">&times;</button><p class="fv-cap" id="fvCap"></p></div>
-<footer>&copy; 2026 Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+<footer>&copy; <span class="yr">2026</span> Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
 try{var t=+localStorage.getItem('neo-age-remember');if((t&&Date.now()-t<30*24*3600*1000)||sessionStorage.getItem('neo-age-ok')){g.remove();return;}}catch(e){}
@@ -685,4 +685,4 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
  if(/^[\d.]+M$/.test(v.textContent.trim()) && parseFloat(v.textContent)>=1) tag();
  new MutationObserver(function(){ if(/^[\d.]+M$/.test(v.textContent.trim()) && parseFloat(v.textContent)>=1) tag(); }).observe(v,{childList:true,characterData:true,subtree:true});
 });})();</script>
-</body></html>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script></body></html>
