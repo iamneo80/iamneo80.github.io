@@ -98,7 +98,7 @@ a{text-decoration:none}
 .gate.out{opacity:0;transform:scale(1.04);transition:opacity .45s ease,transform .45s ease}
 
 
-.sortbar{display:none!important}
+.sortbar{display:flex!important}
 
 /* glass sheet player */
 .watchpill{display:inline-block;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:999px;vertical-align:middle;margin-left:10px;cursor:pointer}
@@ -167,6 +167,10 @@ html[data-theme="light"] .adots i.on{background:#16130e}
 #amedia video{height:46vh!important;object-fit:contain!important;background:#000;border-radius:18px}
 #amedia img{height:78vh!important;object-fit:contain!important;background:#000;border-radius:18px}
 .abody{display:none!important}
+
+/* minimal icons */
+.watchpill{background:transparent!important;color:var(--ink)!important;font-size:18px!important;padding:6px!important;margin:0 2px!important}
+.bmk{border:none!important;background:transparent!important}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
@@ -242,7 +246,7 @@ html[data-theme="light"] .adots i.on{background:#16130e}
 .block p{color:var(--mut);margin-top:6px;font-size:15px}
 @media(max-width:900px){.blocks{grid-template-columns:1fr}.block{padding:28px 22px}}
 </style>
-<main class="page"><a class="backbtn" href="collections.html">&#8592; Collections</a><h1><span class="ln">OTHERS</span><span class="ln"><span class="serif">posts.</span></span></h1><p class="note">Not my works — my oldest posts on X.</p><div class="vrows"><div class="vrow"><span class="no">01</span><h3><a class="item" href="https://x.com/iamneo80/status/1932655572689825932" target="_blank" rel="noopener noreferrer"><span class="nm">Soumya</span></a></h3><button class="bmk" data-id="1932655572689825932" aria-label="Save video">&#9734;</button></div><div class="vrow"><span class="no">02</span><h3><a class="item" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer"><span class="nm">Anjana</span></a> <span class="watchpill">&#9654; Watch</span></h3><button class="bmk" data-id="1933768223838855580" aria-label="Save video">&#9734;</button></div></div></main><footer>&copy; <span class="yr">2026</span> Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+<main class="page"><a class="backbtn" href="collections.html">Back</a><h1><span class="ln">OTHERS</span><span class="ln"><span class="serif">posts.</span></span></h1><p class="note">Not my works — my oldest posts on X.</p><div class="vrows"><div class="vrow"><span class="no">01</span><h3><a class="item" href="https://x.com/iamneo80/status/1932655572689825932" target="_blank" rel="noopener noreferrer"><span class="nm">Soumya</span></a></h3><button class="bmk" data-id="1932655572689825932" aria-label="Save video">&#128278;</button></div><div class="vrow"><span class="no">02</span><h3><a class="item" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer"><span class="nm">Anjana</span></a> </h3><span class="watchpill">&#9654;</span><button class="bmk" data-id="1933768223838855580" aria-label="Save video">&#128278;</button></div></div></main><footer>&copy; <span class="yr">2026</span> Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
 try{var t=+localStorage.getItem('neo-age-remember');if((t&&Date.now()-t<30*24*3600*1000)||sessionStorage.getItem('neo-age-ok')){g.remove();return;}}catch(e){}
@@ -285,7 +289,7 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
 function saved(){try{return JSON.parse(localStorage.getItem('neo-saved')||'[]');}catch(e){return[];}}
-function paint(){var sv=saved();document.querySelectorAll('.bmk').forEach(function(b){var on=sv.indexOf(b.getAttribute('data-id'))>-1;b.classList.toggle('on',on);b.innerHTML=on?'&#9733;':'&#9734;';});}
+function paint(){var sv=saved();document.querySelectorAll('.bmk').forEach(function(b){var on=sv.indexOf(b.getAttribute('data-id'))>-1;b.classList.toggle('on',on);b.innerHTML=on?'&#9733;':'&#128278;';});}
 document.querySelectorAll('.bmk').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-id'),sv=saved(),i=sv.indexOf(id);
 if(i>-1)sv.splice(i,1);else sv.push(id);try{localStorage.setItem('neo-saved',JSON.stringify(sv));}catch(e){}paint();});});
 paint();
@@ -394,6 +398,20 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
   });
   obs.observe(document.body,{subtree:true,characterData:true,childList:true});
  }catch(e){}
+})();
+</script>
+<div class="amodal" id="amodal"><div class="abox" style="position:relative"><button class="aclose" id="aclose" aria-label="Close">&times;</button><div id="amedia"></div><div class="adots" id="adots"><i class="on"></i><i></i></div><p style="font-weight:700;margin:14px 4px 4px">Anjana</p></div></div>
+<script>
+(function(){
+ var row=document.querySelector('.watchpill'); if(!row)return;
+ var modal=document.getElementById('amodal'),media=document.getElementById('amedia'),dots=document.querySelectorAll('#adots i'),idx=0;
+ var slides=['<video controls playsinline preload="none" referrerpolicy="no-referrer" poster="https://pbs.twimg.com/amplify_video_thumb/1933768134944800768/img/3qqzLWJejaX-sZwF.jpg" data-src="https://video.twimg.com/amplify_video/1933768134944800768/vid/avc1/720x1280/X8u8F7WV9FU1kBat.mp4?tag=14"></video>','<img src="https://pbs.twimg.com/media/GtYf34pbkAAEH4V.jpg?name=medium" alt="Anjana photo">'];
+ function show(i){idx=i;media.innerHTML=slides[i];dots.forEach(function(d,j){d.className=j===i?'on':'';});
+  var v=media.querySelector('video'); if(v){fetch(v.dataset.src,{referrerPolicy:'no-referrer'}).then(function(r){return r.blob();}).then(function(b){v.src=URL.createObjectURL(b);}).catch(function(){v.src=v.dataset.src;});}}
+ row.parentElement.addEventListener('click',function(e){e.preventDefault();modal.classList.add('open');show(0);});
+ dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
+ document.getElementById('aclose').addEventListener('click',function(){modal.classList.remove('open');media.innerHTML='';});
+ modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('open');media.innerHTML='';}});
 })();
 </script>
 </body></html>
