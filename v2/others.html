@@ -150,6 +150,11 @@ html[data-theme="light"] .adots i.on{background:#16130e}
 .abox{border:none!important}
 .abody,.adots{display:none!important}
 .aarrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:#f4f1ea;font-size:34px;cursor:pointer;z-index:6;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+
+/* player issues fix */
+.abox,#amedia{border:none!important;outline:none!important;box-shadow:none!important}
+.aplay{z-index:7!important}
+#amedia img{width:100%!important;height:70vh!important;object-fit:contain!important;background:#000}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
@@ -394,7 +399,7 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
  media.addEventListener('pointerdown',function(e){startX=e.clientX;});
  media.addEventListener('pointerup',function(e){
    if(startX===null)return; var dx=e.clientX-startX; startX=null;
-   if(Math.abs(dx)>45){ i=(i+(dx<0?1:-1)+slides.length)%slides.length; show(); }
+   if(false&&Math.abs(dx)>45){ i=(i+(dx<0?1:-1)+slides.length)%slides.length; show(); }
  });
  row.addEventListener('click',function(e){
    if(e.target.closest('.bmk'))return;
