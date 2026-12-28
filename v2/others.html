@@ -383,8 +383,8 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
  function show(){
    var sl=slides[i];
    media.innerHTML = sl.type==='video'
-     ? '<video playsinline preload="metadata" poster="'+sl.poster+'" src="'+sl.url+'"></video><button class="aplay" aria-label="Play"><span>&#9654;</span></button><div class="nbar"><div class="nprog"><div class="nfill"></div></div><div class="nrow"><span><button class="nbtn" id="npp">&#9654;</button> <span id="ntime">0:00</span></span><button class="nbtn" id="nfs">&#9974;</button></div></div>'
-     : '<img src="'+sl.url+'" alt="Anjana">';
+     ? '<video playsinline referrerpolicy="no-referrer" preload="metadata" poster="'+sl.poster+'" src="'+sl.url+'"></video><button class="aplay" aria-label="Play"><span>&#9654;</span></button><div class="nbar"><div class="nprog"><div class="nfill"></div></div><div class="nrow"><span><button class="nbtn" id="npp">&#9654;</button> <span id="ntime">0:00</span></span><button class="nbtn" id="nfs">&#9974;</button></div></div>'
+     : '<img referrerpolicy="no-referrer" src="'+sl.url+'" alt="Anjana">';
    dots.innerHTML=slides.map(function(_,k){return '<i data-k="'+k+'" class="'+(k===i?'on':'')+'"></i>';}).join('');
    var pb=media.querySelector('.aplay');
    var v=media.querySelector('video');
