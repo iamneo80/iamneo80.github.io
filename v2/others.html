@@ -130,6 +130,21 @@ html[data-theme="light"] .adots i.on{background:#16130e}
 #amedia video,#amedia img{max-height:58vh!important;width:100%!important;object-fit:contain!important;border-radius:18px}
 .abox{max-height:92vh;overflow-y:auto}
 .aclose{z-index:5}
+
+/* anjana player v2 */
+#amedia{position:relative}
+.aplay span{width:74px;height:74px;border-radius:50%;background:rgba(244,241,234,.92);color:#101012;display:flex;align-items:center;justify-content:center;font-size:26px}
+
+/* streaming player */
+#amedia{position:relative;background:#000;border-radius:18px;overflow:hidden}
+.aplay span{width:74px;height:74px;border-radius:50%;background:rgba(244,241,234,.92);color:#101012;display:flex;align-items:center;justify-content:center;font-size:26px}
+
+/* netflix player */
+.nbar{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
+.nprog{height:4px;background:#444;border-radius:2px;cursor:pointer}
+.nfill{height:4px;background:#f4f1ea;border-radius:2px;width:0}
+.nrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px}
+.nbtn{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
@@ -357,11 +372,17 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
  function show(){
    var sl=slides[i];
    media.innerHTML = sl.type==='video'
-     ? '<video playsinline preload="metadata" poster="'+sl.poster+'" src="'+sl.url+'"></video><button class="aplay" aria-label="Play"><span>&#9654;</span></button>'
+     ? '<video playsinline preload="metadata" poster="'+sl.poster+'" src="'+sl.url+'"></video><button class="aplay" aria-label="Play"><span>&#9654;</span></button><div class="nbar"><div class="nprog"><div class="nfill"></div></div><div class="nrow"><span><button class="nbtn" id="npp">&#9654;</button> <span id="ntime">0:00</span></span><button class="nbtn" id="nfs">&#9974;</button></div></div>'
      : '<img src="'+sl.url+'" alt="Anjana">';
    dots.innerHTML=slides.map(function(_,k){return '<i data-k="'+k+'" class="'+(k===i?'on':'')+'"></i>';}).join('');
    var pb=media.querySelector('.aplay');
-   if(pb)pb.addEventListener('click',function(){var v=media.querySelector('video');v.controls=true;v.play();pb.remove();});
+   var v=media.querySelector('video');
+   if(pb)pb.addEventListener('click',function(){v.setAttribute('playsinline','');var p=v.play();if(p)p.catch(function(){});pb.remove();});
+   if(v){var pp=document.getElementById('npp'),tm=document.getElementById('ntime'),fl=media.querySelector('.nfill'),pr=media.querySelector('.nprog');
+   pp.addEventListener('click',function(){if(v.paused){v.play();pp.innerHTML='&#10073;&#10073;';}else{v.pause();pp.innerHTML='&#9654;';}});
+   v.addEventListener('timeupdate',function(){if(v.duration){fl.style.width=(v.currentTime/v.duration*100)+'%';var m=Math.floor(v.currentTime/60),ss=Math.floor(v.currentTime%60);tm.textContent=m+':'+(ss<10?'0':'')+ss;}});
+   pr.addEventListener('click',function(e){var r=pr.getBoundingClientRect();if(v.duration)v.currentTime=(e.clientX-r.left)/r.width*v.duration;});
+   document.getElementById('nfs').addEventListener('click',function(){if(media.requestFullscreen)media.requestFullscreen();});}
    dots.querySelectorAll('i').forEach(function(d){d.addEventListener('click',function(){i=+d.dataset.k;show();});});
  }
  var startX=null;
