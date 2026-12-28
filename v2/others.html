@@ -407,4 +407,19 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
 </script>
 <button class="totop" id="totop" aria-label="Back to top">&#8593;</button>
 <script>(function(){var b=document.getElementById('totop');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>700);},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});})();</script>
-<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script></body></html>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+<script>
+(function(){
+ try{
+  var f=localStorage.getItem('neo-followers'),v=localStorage.getItem('neo-views');
+  if(f)document.querySelectorAll('[data-followers]').forEach(function(e){e.textContent=f;});
+  if(v)document.querySelectorAll('[data-total-views]').forEach(function(e){e.textContent=v;});
+  var obs=new MutationObserver(function(){
+   document.querySelectorAll('[data-followers]').forEach(function(e){if(e.textContent&&e.textContent!=='26.6K')localStorage.setItem('neo-followers',e.textContent);});
+   document.querySelectorAll('[data-total-views]').forEach(function(e){if(e.textContent&&e.textContent!=='8.7M+')localStorage.setItem('neo-views',e.textContent);});
+  });
+  obs.observe(document.body,{subtree:true,characterData:true,childList:true});
+ }catch(e){}
+})();
+</script>
+</body></html>

@@ -290,4 +290,19 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
  }
 })();
 </script>
-<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script></body></html>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+<script>
+(function(){
+ try{
+  var f=localStorage.getItem('neo-followers'),v=localStorage.getItem('neo-views');
+  if(f)document.querySelectorAll('[data-followers]').forEach(function(e){e.textContent=f;});
+  if(v)document.querySelectorAll('[data-total-views]').forEach(function(e){e.textContent=v;});
+  var obs=new MutationObserver(function(){
+   document.querySelectorAll('[data-followers]').forEach(function(e){if(e.textContent&&e.textContent!=='26.6K')localStorage.setItem('neo-followers',e.textContent);});
+   document.querySelectorAll('[data-total-views]').forEach(function(e){if(e.textContent&&e.textContent!=='8.7M+')localStorage.setItem('neo-views',e.textContent);});
+  });
+  obs.observe(document.body,{subtree:true,characterData:true,childList:true});
+ }catch(e){}
+})();
+</script>
+</body></html>
