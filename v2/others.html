@@ -155,6 +155,7 @@ html[data-theme="light"] .adots i.on{background:#16130e}
 .abox,#amedia{border:none!important;outline:none!important;box-shadow:none!important}
 .aplay{z-index:7!important}
 #amedia img{width:100%!important;height:70vh!important;object-fit:contain!important;background:#000}
+.aclose{z-index:20!important;pointer-events:auto!important}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
@@ -366,7 +367,7 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
 </script>
 
 <div class="amodal" id="amodal">
-<div class="abox"><button class="aclose" id="aclose" aria-label="Close">&#10005;</button><div id="amedia"></div><div class="adots" id="adots"></div>
+<div class="abox"><button class="aclose" id="aclose" aria-label="Close">&#10005;</button><div id="amedia"></div><button class="aarrow" id="aarrow" aria-label="Next">&#8250;</button><div class="adots" id="adots"></div>
 <div class="abody"><h3>Anjana</h3><p id="ameta">Loading...</p>
 <a class="btn fill" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer">View</a></div></div></div>
 <script>
@@ -401,6 +402,8 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
    if(startX===null)return; var dx=e.clientX-startX; startX=null;
    if(false&&Math.abs(dx)>45){ i=(i+(dx<0?1:-1)+slides.length)%slides.length; show(); }
  });
+ document.getElementById('aarrow').addEventListener('click',function(){i=(i+1)%slides.length;show();});
+ document.getElementById('aclose').addEventListener('click',function(){document.getElementById('amodal').classList.remove('open');});
  row.addEventListener('click',function(e){
    if(e.target.closest('.bmk'))return;
    e.preventDefault();
