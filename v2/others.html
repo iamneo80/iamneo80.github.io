@@ -377,58 +377,8 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
 })();
 </script>
 
-<div class="amodal" id="amodal">
-<div class="abox"><button class="aclose" id="aclose" aria-label="Close">&#10005;</button><div id="amedia"></div><button class="aarrow" id="aarrow" aria-label="Next">&#8250;</button><div class="adots" id="adots"></div>
-<div class="abody"><h3>Anjana</h3><p id="ameta">Loading...</p>
-<a class="btn fill" href="https://x.com/iamneo80/status/1933768223838855580" target="_blank" rel="noopener noreferrer">View</a></div></div></div>
-<script>
-(function(){
- var link=document.querySelector('a[href*="1933768223838855580"]'); var row=link?link.closest('.vrow'):null;
- if(!row)return;
- var slides=[
-  {type:'video',url:'https://video.twimg.com/amplify_video/1933768134944800768/vid/avc1/720x1280/X8u8F7WV9FU1kBat.mp4?tag=14',poster:'https://pbs.twimg.com/amplify_video_thumb/1933768134944800768/img/3qqzLWJejaX-sZwF.jpg'},
-  {type:'photo',url:'https://pbs.twimg.com/media/GtYf34pbkAAEH4V.jpg?name=large'}
- ];
- var i=0;
- var media=document.getElementById('amedia'), dots=document.getElementById('adots'), meta=document.getElementById('ameta');
- function show(){
-   var sl=slides[i];
-   media.innerHTML = sl.type==='video'
-     ? '<video playsinline referrerpolicy="no-referrer" preload="metadata" poster="'+sl.poster+'" src="'+sl.url+'"></video><button class="aplay" aria-label="Play"><span>&#9654;</span></button><div class="nbar"><div class="nprog"><div class="nfill"></div></div><div class="nrow"><span><button class="nbtn" id="npp">&#9654;</button> <span id="ntime">0:00</span></span><button class="nbtn" id="nfs">&#9974;</button></div></div>'
-     : '<img referrerpolicy="no-referrer" src="'+sl.url+'" alt="Anjana">';
-   dots.innerHTML=slides.map(function(_,k){return '<i data-k="'+k+'" class="'+(k===i?'on':'')+'"></i>';}).join('');
-   var pb=media.querySelector('.aplay');
-   var v=media.querySelector('video');
-   if(pb)pb.addEventListener('click',function(){pb.remove();fetch(v.src,{referrerPolicy:'no-referrer'}).then(function(r){return r.blob();}).then(function(b){v.src=URL.createObjectURL(b);v.play();}).catch(function(){v.play();});});
-   if(v){var pp=document.getElementById('npp'),tm=document.getElementById('ntime'),fl=media.querySelector('.nfill'),pr=media.querySelector('.nprog');
-   pp.addEventListener('click',function(){if(v.paused){v.play();pp.innerHTML='&#10073;&#10073;';}else{v.pause();pp.innerHTML='&#9654;';}});
-   v.addEventListener('play',function(){pp.innerHTML='&#10073;&#10073;';});v.addEventListener('pause',function(){pp.innerHTML='&#9654;';});v.addEventListener('timeupdate',function(){if(v.duration){fl.style.width=(v.currentTime/v.duration*100)+'%';var m=Math.floor(v.currentTime/60),ss=Math.floor(v.currentTime%60);tm.textContent=m+':'+(ss<10?'0':'')+ss;}});
-   pr.addEventListener('click',function(e){var r=pr.getBoundingClientRect();if(v.duration)v.currentTime=(e.clientX-r.left)/r.width*v.duration;});
-   document.getElementById('nfs').addEventListener('click',function(){if(media.requestFullscreen)media.requestFullscreen();});}
-   dots.querySelectorAll('i').forEach(function(d){d.addEventListener('click',function(){i=+d.dataset.k;show();});});
- }
- var startX=null;
- media.addEventListener('pointerdown',function(e){startX=e.clientX;});
- media.addEventListener('pointerup',function(e){
-   if(startX===null)return; var dx=e.clientX-startX; startX=null;
-   if(false&&Math.abs(dx)>45){ i=(i+(dx<0?1:-1)+slides.length)%slides.length; show(); }
- });
- document.getElementById('aarrow').addEventListener('click',function(){i=(i+1)%slides.length;show();});
- document.getElementById('aclose').addEventListener('click',function(){document.getElementById('amodal').classList.remove('open');});
- row.addEventListener('click',function(e){
-   if(e.target.closest('.bmk'))return;
-   e.preventDefault();
-   document.getElementById('amodal').classList.add('open');
-   i=0; show();
-   meta.textContent='Swipe or tap the dots for the photo';
-   fetch('https://api.fxtwitter.com/iamneo80/status/1933768223838855580').then(function(r){return r.json();}).then(function(j){
-     var t=j&&j.tweet; if(!t)return;
-     var f=function(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':''+n;};
-     meta.textContent=f(t.views||0)+' views \u00B7 '+f(t.likes||0)+' likes \u00B7 swipe for photo';
-   }).catch(function(){});
- });
-})();
-</script>
+
+
 <button class="totop" id="totop" aria-label="Back to top">&#8593;</button>
 <script>(function(){var b=document.getElementById('totop');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>700);},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});})();</script>
 <script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
