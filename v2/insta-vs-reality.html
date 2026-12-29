@@ -307,7 +307,7 @@ try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-met
 function saved(){try{return JSON.parse(localStorage.getItem('neo-saved')||'[]');}catch(e){return[];}}
 function paint(){var sv=saved();document.querySelectorAll('.bmk').forEach(function(b){var on=sv.indexOf(b.getAttribute('data-id'))>-1;b.classList.toggle('on',on);b.innerHTML=on?'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';});}
 document.querySelectorAll('.bmk').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-id'),sv=saved(),i=sv.indexOf(id);
-if(i>-1)sv.splice(i,1);else sv.push(id);try{localStorage.setItem('neo-saved',JSON.stringify(sv));}catch(e){}paint();});});
+if(i>-1)sv.splice(i,1);else sv.push(id);try{localStorage.setItem('neo-saved',JSON.stringify(sv));}catch(e){}paint();document.dispatchEvent(new Event('neo-saved-change'));});});
 paint();
 document.querySelectorAll('[data-meta]').forEach(function(el){var id=el.getAttribute('data-meta');
 fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(r){return r.json();}).then(function(d){
@@ -340,19 +340,37 @@ try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-met
  var list=document.querySelector('.vrows');
  if(list){
    var bar=document.createElement('div'); bar.className='sortbar';
-   bar.innerHTML='<button data-s="new" class="on">Default</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
+   bar.innerHTML='<button type="button" class="saved-filter" data-saved-filter aria-pressed="false" aria-label="Show saved videos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Saved</span></button><button data-s="new" class="on">Default</button><button data-s="views">Most views</button><button data-s="likes">Most likes</button>';
    list.parentNode.insertBefore(bar,list);
-   var rows=[].slice.call(list.querySelectorAll('.vrow')); if(rows.length<3){bar.remove();}
+   var rows=[].slice.call(list.querySelectorAll('.vrow')); /* keep saved filter on every collection, including Others */
    var orig=rows.slice();
    function num(el,k){var v=el.querySelector('.meta');return parseFloat((el.dataset[k]||'0'));}
+   var savedOnly=false;
+   var empty=document.createElement('div'); empty.className='saved-empty'; empty.textContent='No saved videos yet.'; empty.hidden=true; list.parentNode.insertBefore(empty,list.nextSibling);
+   function savedIds(){try{return JSON.parse(localStorage.getItem('neo-saved')||'[]');}catch(e){return[];}}
+   function applySavedFilter(){
+     var sv=savedIds(), visible=0;
+     rows.forEach(function(r){
+       var b=r.querySelector('.bmk'), id=b?b.getAttribute('data-id'):'';
+       var show=!savedOnly||sv.indexOf(id)>-1;
+       r.style.display=show?'':'none';
+       if(show){visible++; var n=r.querySelector('.no'); if(n)n.textContent=String(visible).padStart(2,'0');}
+     });
+     empty.hidden=!(savedOnly&&visible===0);
+     var fb=bar.querySelector('[data-saved-filter]');
+     if(fb){fb.classList.toggle('on',savedOnly); fb.setAttribute('aria-pressed',savedOnly?'true':'false'); var svg=fb.querySelector('svg'); if(svg)svg.setAttribute('fill',savedOnly?'currentColor':'none');}
+   }
+   document.addEventListener('neo-saved-change',applySavedFilter);
    bar.addEventListener('click',function(e){
      var btn=e.target.closest('button'); if(!btn)return;
-     bar.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+     if(btn.hasAttribute('data-saved-filter')){savedOnly=!savedOnly; applySavedFilter(); return;}
+     bar.querySelectorAll('button[data-s]').forEach(function(x){x.classList.remove('on');});
      btn.classList.add('on');
      var mode=btn.dataset.s, arr=orig.slice();
      if(mode==='views')arr.sort(function(a,b){return num(b,'views')-num(a,'views');});
      if(mode==='likes')arr.sort(function(a,b){return num(b,'likes')-num(a,'likes');});
      arr.forEach(function(r,i){var n=r.querySelector('.no'); if(n)n.textContent=String(i+1).padStart(2,'0'); list.appendChild(r);});
+     rows=arr.slice(); applySavedFilter();
    });
    /* capture live stats for sorting */
    var obs=new MutationObserver(function(){
@@ -448,4 +466,4 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
-</body></html>
+<style id="saved-filter-css">.sortbar .saved-filter{display:inline-flex!important;align-items:center!important;gap:7px!important}.sortbar .saved-filter svg{flex:none}.saved-empty{color:var(--mut);padding:28px 4px;font-size:16px}</style></body></html>
