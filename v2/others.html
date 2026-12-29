@@ -596,7 +596,7 @@ document.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&docum
  var slides=['<video controls playsinline preload="none" referrerpolicy="no-referrer" poster="https://pbs.twimg.com/amplify_video_thumb/1933768134944800768/img/3qqzLWJejaX-sZwF.jpg" data-src="https://video.twimg.com/amplify_video/1933768134944800768/vid/avc1/720x1280/X8u8F7WV9FU1kBat.mp4?tag=14"></video>','<img src="https://pbs.twimg.com/media/GtYf34pbkAAEH4V.jpg?name=medium" alt="Anjana photo">'];
  function show(i){idx=i;media.innerHTML=slides[i];dots.forEach(function(d,j){d.className=j===i?'on':'';});
   var v=media.querySelector('video'); if(v){fetch(v.dataset.src,{referrerPolicy:'no-referrer'}).then(function(r){return r.blob();}).then(function(b){v.src=URL.createObjectURL(b);}).catch(function(){v.src=v.dataset.src;});}}
- row.parentElement.addEventListener('click',function(e){e.preventDefault();modal.classList.add('open');show(0);});
+ row.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();modal.classList.add('open');show(0);});
  dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
  document.getElementById('aclose').addEventListener('click',function(){modal.classList.remove('open');media.innerHTML='';});
  modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('open');media.innerHTML='';}});
