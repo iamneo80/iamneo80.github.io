@@ -414,4 +414,21 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
  modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('open');media.innerHTML='';}});
 })();
 </script>
+
+<script>
+(function(){
+ document.querySelectorAll('.vrow .item').forEach(function(a){
+  var m=a.href.match(/status\/(\d+)/); if(!m)return;
+  var small=document.createElement('div'); small.className='countsmall';
+  small.style.cssText='font-size:12px;opacity:.55;margin-top:4px';
+  a.closest('h3').appendChild(small);
+  fetch('https://api.fxtwitter.com/iamneo80/status/'+m[1]).then(function(r){return r.json();}).then(function(d){
+   var t=d&&d.tweet; if(!t)return;
+   var f=function(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':''+n;};
+   small.textContent=f(t.views||0)+' views · '+f(t.likes||0)+' likes';
+   a.closest('.vrow').dataset.views=t.views||0; a.closest('.vrow').dataset.likes=t.likes||0;
+  }).catch(function(){});
+ });
+})();
+</script>
 </body></html>
