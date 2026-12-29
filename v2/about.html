@@ -185,17 +185,20 @@ h1 .serif{font-size:1.25em;line-height:1.1}h1 .ln:last-child{overflow:visible}
 <p>New edits drop on X first. Follow to catch them as they land.</p>
 <a class="btn fill" href="https://x.com/iamneo80">Follow on X</a> <a class="btn line" href="https://x.com/iamneo80/status/2135431814860959859" target="_blank" rel="noopener noreferrer">&#9654; Watch latest</a></div>
 </main><footer>&copy; <span class="yr">2026</span> Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
-document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});</script><script>
+document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
+</script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
 try{var t=+localStorage.getItem('neo-age-remember');if((t&&Date.now()-t<30*24*3600*1000)||sessionStorage.getItem('neo-age-ok')){g.remove();return;}}catch(e){}
 document.body.style.overflow='hidden';
 document.getElementById('gate-yes').addEventListener('click',function(){
 try{sessionStorage.setItem('neo-age-ok','1');if(document.getElementById('gate-rem').checked)localStorage.setItem('neo-age-remember',String(Date.now()));}catch(e){}
 g.classList.add('out');document.body.style.overflow='';setTimeout(function(){g.remove();},550);});})();
+try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
 fetch('https://api.fxtwitter.com/iamneo80').then(function(r){return r.json();}).then(function(d){var u=d&&d.user;if(!u)return;
 document.querySelectorAll('[data-followers]').forEach(function(el){el.textContent=fmt(u.followers);});}).catch(function(){});})();
+try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 </script><script>
 (function(){
 var menu=document.getElementById('menu'),burger=document.getElementById('burger');
@@ -213,6 +216,7 @@ document.getElementById('search-x').addEventListener('click',function(){box.clas
 input.addEventListener('input',function(){render(input.value);});}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){[menu,box].forEach(function(el){if(el)el.classList.remove('open');});document.body.style.overflow='';}});
 })();
+try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
 var vEls=document.querySelectorAll('[data-total-views]'),lEls=document.querySelectorAll('[data-total-likes]');
@@ -224,6 +228,7 @@ ids.forEach(function(id){fetch('https://api.fxtwitter.com/iamneo80/status/'+id).
 var t=d&&d.tweet;if(t){tv+=t.views||0;tl+=t.likes||0;ok++;}}).catch(function(){}).then(function(){done++;
 if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textContent=fmt(tv)+'+';});lEls.forEach(function(el){el.textContent=fmt(tl)+'+';});}});});
 }).catch(function(){});})();
+try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 </script>
 <script>
 /* features pack */
@@ -307,8 +312,10 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
    }
  }
 })();
+try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 </script>
-<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
+</script>
 <script>
 (function(){
  try{
@@ -322,5 +329,6 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
   obs.observe(document.body,{subtree:true,characterData:true,childList:true});
  }catch(e){}
 })();
+try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 </script>
 </body></html>
