@@ -337,7 +337,7 @@ if(d&&d.tweet)el.textContent=fmt(d.tweet.views||0)+' views · '+fmt(d.tweet.like
   var small=document.createElement('div'); small.className='countsmall';
   small.style.cssText='font-size:12px;opacity:.55;margin-top:4px';
   a.closest('h3').appendChild(small);
-  fetch('https://api.fxtwitter.com/iamneo80/status/'+m[1]).then(function(r){return r.json();}).then(function(d){
+  fetch('https://api.fxtwitter.com/iamneo80/status/'+m[1]).then(function(r){return r.json();}).then(function(d){if(d&&d.tweet)return d;return fetch('https://api.vxtwitter.com/iamneo80/status/'+m[1]).then(function(r){return r.json();}).then(function(v){return{tweet:{views:v.views||0,likes:v.likes||0}};});}).then(function(d){
    var t=d&&d.tweet; if(!t)return;
    var f=function(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':''+n;};
    small.textContent=f(t.views||0)+' views · '+f(t.likes||0)+' likes';
