@@ -647,7 +647,7 @@ document.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&docum
     x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));
     if(scale===1){x=0;y=0;}
   }
-  function draw(){clamp();img.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';}
+  function draw(){clamp();img.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';box.classList.toggle('zoomed',scale>1.03);}
   function reset(){scale=1;x=0;y=0;pointers.clear();draw();}
   function open(src){
     img.src=src;box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';reset();
@@ -705,4 +705,4 @@ document.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&docum
   box.addEventListener('wheel',function(e){e.preventDefault();scale*=e.deltaY<0?1.12:0.89;draw();},{passive:false});
 })();
 </script>
-<style id="close-blur-final">.aclose{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;-webkit-backdrop-filter:blur(12px) saturate(140%)!important;backdrop-filter:blur(12px) saturate(140%)!important}</style></body></html>
+<style id="close-blur-final">.aclose{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;-webkit-backdrop-filter:blur(12px) saturate(140%)!important;backdrop-filter:blur(12px) saturate(140%)!important}</style><style id="azoom-buttons-hide">#azoom button{transition:opacity .2s ease}#azoom.zoomed button{opacity:0!important;pointer-events:none!important}</style></body></html>
