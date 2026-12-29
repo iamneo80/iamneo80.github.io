@@ -311,7 +311,7 @@ var doc=new DOMParser().parseFromString(html,'text/html'),names={};
 doc.querySelectorAll('a.item').forEach(function(a){var m=/status\/(\d+)/.exec(a.href),nm=a.querySelector('.nm');if(m&&nm)names[m[1]]=nm.textContent.trim();});
 var sv=saved().filter(function(id){return names[id];});
 if(!sv.length){box.innerHTML='<div class="empty">No saved videos yet. Tap the star on any video to save it here.</div>';return;}
-box.innerHTML=sv.map(function(id,i){return '<div class="vrow"><span class="no">'+String(i+1).padStart(2,'0')+'</span><h3><a href="https://x.com/iamneo80/status/'+id+'" target="_blank" rel="noopener noreferrer">'+names[id]+'</a></h3><span class="meta" data-meta="'+id+'">—</span><button class="bmk on" data-id="'+id+'" aria-label="Remove saved">&#9733;</button></div>';}).join('');
+box.innerHTML=sv.map(function(id,i){return '<div class="vrow"><span class="no">'+String(i+1).padStart(2,'0')+'</span><h3><a href="https://x.com/iamneo80/status/'+id+'" target="_blank" rel="noopener noreferrer">'+names[id]+'</a></h3><span class="meta" data-meta="'+id+'">—</span><button class="bmk on" data-id="'+id+'" aria-label="Remove saved"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div>';}).join('');
 box.querySelectorAll('.bmk').forEach(function(b){b.addEventListener('click',function(){var sv2=saved().filter(function(x){return x!==b.getAttribute('data-id');});
 try{localStorage.setItem('neo-saved',JSON.stringify(sv2));}catch(e){}location.reload();});});
 box.querySelectorAll('[data-meta]').forEach(function(el){var id=el.getAttribute('data-meta');
