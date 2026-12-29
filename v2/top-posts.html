@@ -375,6 +375,7 @@ html,body{overflow-x:clip}
 <footer>&copy; <span class="yr">2026</span> Neo. All posts live on X.</footer><script>try{var t=localStorage.getItem('neo-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 document.getElementById('tgl').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='light'?'':'light';if(n){h.dataset.theme=n;}else{delete h.dataset.theme;}try{localStorage.setItem('neo-theme',n||'dark');}catch(e){}});try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script><script>
 (function(){var g=document.getElementById('gate');if(!g)return;
 try{var t=+localStorage.getItem('neo-age-remember');if((t&&Date.now()-t<30*24*3600*1000)||sessionStorage.getItem('neo-age-ok')){g.remove();return;}}catch(e){}
@@ -384,12 +385,14 @@ try{sessionStorage.setItem('neo-age-ok','1');if(document.getElementById('gate-re
 g.classList.add('out');document.body.style.overflow='';setTimeout(function(){g.remove();},550);});})();
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
 fetch('https://api.fxtwitter.com/iamneo80').then(function(r){return r.json();}).then(function(d){var u=d&&d.user;if(!u)return;
 document.querySelectorAll('[data-followers]').forEach(function(el){el.textContent=fmt(u.followers);});}).catch(function(){});})();
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script><script>
 (function(){
 var menu=document.getElementById('menu'),burger=document.getElementById('burger');
@@ -409,6 +412,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){[menu,box].
 })();
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
 var vEls=document.querySelectorAll('[data-total-views]'),lEls=document.querySelectorAll('[data-total-likes]');
@@ -422,6 +426,7 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
 }).catch(function(){});})();
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script><script>
       // Live Top Posts stats: each poster's views/likes refresh automatically
       // from the public FxTwitter API. If a fetch fails, the stored numbers stay.
@@ -464,6 +469,7 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
       })();
     try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>
       // Top Posts 3D card fan (approved design): arc layout, auto-rotate,
@@ -566,6 +572,7 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
       })();
     try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>
       // Top Posts preview sheet: tapping the centred fan card opens the sheet
@@ -595,6 +602,7 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
       })();
     try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>
       // Sheet Share button + poster full view (features 3 & 4)
@@ -630,6 +638,7 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
       })();
     try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>
       // Share button: native share sheet, falling back to copying the link
@@ -650,6 +659,7 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
       })();
     try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>
 /* features pack */
@@ -735,9 +745,11 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
 })();
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>(function(){document.querySelectorAll('.fancard').forEach(function(c){var id=c.dataset.id;if(!id)return;fetch('https://api.fxtwitter.com/iamneo80/status/'+id).then(function(r){return r.json();}).then(function(d){var t=d&&d.tweet;if(!t)return;var f=function(n){return n>=1e6?(n/1e6).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'M':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':''+n;};var v=c.querySelector('.fi-views'),l=c.querySelector('.fi-likes');if(v&&t.views)v.textContent=f(t.views);if(l&&t.likes!=null)l.textContent=f(t.likes);}).catch(function(){});});})();try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>(function(){document.querySelectorAll('.fancard').forEach(function(c){
  var v=c.querySelector('.fi-views'); if(!v)return;
@@ -746,9 +758,11 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
  new MutationObserver(function(){ if(/^[\d.]+M$/.test(v.textContent.trim()) && parseFloat(v.textContent)>=1) tag(); }).observe(v,{childList:true,characterData:true,subtree:true});
 });})();try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>
 (function(){
@@ -765,7 +779,9 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
 })();
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script>
 <script>document.querySelectorAll('.fi-likes').forEach(function(l){if(false)l.parentElement.innerHTML=l.parentElement.innerHTML.replace(/ · <span class="fi-likes">—<\/span> likes/,'');});try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
+try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 </script></body></html>
