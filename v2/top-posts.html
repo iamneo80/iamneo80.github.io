@@ -118,6 +118,14 @@ a{text-decoration:none}
 .page{padding-top:28px!important}
 h1{margin-top:0!important}
 .bmk{border:none!important;background:transparent!important}
+
+/* pill toggle */
+.tgl{width:52px!important;height:28px!important;border-radius:999px!important;background:var(--card)!important;border:1px solid var(--line)!important;position:relative;font-size:0!important}
+.tgl::before{content:'☀';position:absolute;left:4px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;display:grid;place-items:center}
+.tgl::after{content:'☾';position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:11px;opacity:.5}
+html[data-theme="light"] .tgl::before{content:'☾';left:auto;right:4px}
+html[data-theme="light"] .tgl::after{content:'☀';left:7px;right:auto}
+.srch,.burger{height:28px!important;display:grid;place-items:center}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}

@@ -75,7 +75,7 @@ body.pgout{opacity:0;transition:opacity .22s ease}
 .adots i{width:26px;height:4px;border-radius:99px;background:var(--line)}
 .adots i.on{background:var(--ink)}
 .aclose{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
-.backbtn{display:inline-block;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:34px}.totop{position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}.totop.show{opacity:1;pointer-events:auto}
+.backbtn{display:inline-block;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:34px}.totop{background:rgba(255,255,255,.12)!important;backdrop-filter:blur(12px)!important;position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}.totop.show{opacity:1;pointer-events:auto}
 
 /* click motion */
 *{-webkit-tap-highlight-color:transparent}
@@ -108,6 +108,14 @@ a{text-decoration:none}
 .page{padding-top:28px!important}
 h1{margin-top:0!important}
 .bmk{border:none!important;background:transparent!important}
+
+/* pill toggle */
+.tgl{width:52px!important;height:28px!important;border-radius:999px!important;background:var(--card)!important;border:1px solid var(--line)!important;position:relative;font-size:0!important}
+.tgl::before{content:'☀';position:absolute;left:4px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;display:grid;place-items:center}
+.tgl::after{content:'☾';position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:11px;opacity:.5}
+html[data-theme="light"] .tgl::before{content:'☾';left:auto;right:4px}
+html[data-theme="light"] .tgl::after{content:'☀';left:7px;right:auto}
+.srch,.burger{height:28px!important;display:grid;place-items:center}
 </style><style>
 .page{max-width:1360px;margin:0 auto;padding:56px 44px 30px}
 .page h1{font-size:clamp(64px,9.5vw,168px)}
