@@ -354,7 +354,7 @@ try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-met
        var b=r.querySelector('.bmk'), id=b?b.getAttribute('data-id'):'';
        var show=!savedOnly||sv.indexOf(id)>-1;
        r.style.display=show?'':'none';
-       if(show){visible++; var n=r.querySelector('.no'); if(n)n.textContent=String(visible).padStart(2,'0');}
+       if(show){visible++; var n=r.querySelector('.no'),nv=String(visible).padStart(2,'0'); if(n&&n.textContent!==nv)n.textContent=nv;}
      });
      empty.hidden=!(savedOnly&&visible===0);
      var fb=bar.querySelector('[data-saved-filter]');
@@ -405,14 +405,15 @@ try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-met
    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSortPop();});
    /* capture live stats for sorting */
    var obs=new MutationObserver(function(){
+     var statsChanged=false;
      rows.forEach(function(r){
        var meta=r.querySelector('.meta'); if(!meta)return;
        var t=meta.textContent.replace(/,/g,'');
        var vm=t.match(/([\d.]+)([KM]?) views/), lm=t.match(/([\d.]+)([KM]?) likes/);
        function cv(m){if(!m)return 0;var v=parseFloat(m[1]);return m[2]==='K'?v*1e3:m[2]==='M'?v*1e6:v;}
-       r.dataset.views=cv(vm); r.dataset.likes=cv(lm);
+       var nv2=String(cv(vm)),nl2=String(cv(lm)); if(r.dataset.views!==nv2||r.dataset.likes!==nl2){r.dataset.views=nv2;r.dataset.likes=nl2;statsChanged=true;}
      });
-     if(currentMode==='views')applySort('views');
+     if(statsChanged&&currentMode==='views')applySort('views');
    });
    obs.observe(list,{subtree:true,characterData:true,childList:true});
  }
