@@ -387,4 +387,4 @@ try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');d
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
 fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script>
-</body></html>
+<style id="mtag-no-highlight">.menu .mtag{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:none!important;border-radius:0!important;padding:0!important}</style></body></html>
