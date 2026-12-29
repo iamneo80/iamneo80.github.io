@@ -221,6 +221,7 @@ document.getElementById('tgl').addEventListener('click',function(){var h=documen
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script>
 <script>
 (function(){var g=document.getElementById('gate');if(!g)return;
@@ -232,6 +233,7 @@ g.classList.add('out');document.body.style.overflow='';setTimeout(function(){g.r
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
 fetch('https://api.fxtwitter.com/iamneo80').then(function(r){return r.json();}).then(function(d){var u=d&&d.user;if(!u)return;
@@ -239,6 +241,7 @@ document.querySelectorAll('[data-followers]').forEach(function(el){el.textConten
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script><script>
 (function(){
 var menu=document.getElementById('menu'),burger=document.getElementById('burger');
@@ -259,6 +262,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){[menu,box].
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
 var vEls=document.querySelectorAll('[data-total-views]'),lEls=document.querySelectorAll('[data-total-likes]');
@@ -273,6 +277,7 @@ if(done===ids.length&&ok>=ids.length*0.7){vEls.forEach(function(el){el.textConte
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script><script>
 (function(){function fmt(n){if(n>=1000000){var v=Math.round(n/10000)/100;return (v%1===0?v.toFixed(0):String(v))+'M';}if(n>=1000){var k=Math.round(n/100)/10;return (k%1===0?k.toFixed(0):String(k))+'K';}return String(n);}
 document.querySelectorAll('[data-views]').forEach(function(el){var id=el.getAttribute('data-views');
@@ -281,6 +286,7 @@ if(d&&d.tweet&&d.tweet.views!=null)el.textContent=fmt(d.tweet.views)+' views';})
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script>
 <script>
 /* features pack */
@@ -367,6 +373,7 @@ try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-met
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script>
 <div class="lsheet" id="lsheet"><button class="lclose" id="lclose" aria-label="Close">&#10005;</button>
 <div class="lbox"><div class="lposter" id="lposter">Loading...</div><h3 id="ltitle"></h3>
@@ -405,10 +412,12 @@ try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-met
 })();try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script>
 <script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script>
 <script>
 (function(){
@@ -426,5 +435,6 @@ try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-met
 try{var k='neo-last-stats';var saved=JSON.parse(localStorage.getItem(k)||'{}');document.querySelectorAll('[data-meta],[data-count]').forEach(function(el){var id=el.getAttribute('data-meta')||el.getAttribute('data-count');if(saved[id]&&!el.textContent.trim())el.textContent=saved[id];});}catch(e){}
 /*sort-fix*/document.querySelectorAll('.vrow').forEach(function(r){var m=r.querySelector('.meta');if(m){var t=m.textContent;var v=t.match(/([0-9.]+[KM]?)/);}});
 try{var obs=new MutationObserver(function(){document.querySelectorAll('[data-meta]').forEach(function(el){var t=el.textContent.trim();if(t&&t!=='—'){var s=JSON.parse(localStorage.getItem('neo-last-stats')||'{}');s[el.getAttribute('data-meta')]=t;localStorage.setItem('neo-last-stats',JSON.stringify(s));}});});obs.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+fetch('https://api.vxtwitter.com/iamneo80').then(r=>r.json()).then(d=>{if(d.followers_count)document.querySelectorAll('[data-followers]').forEach(e=>e.textContent=d.followers_count)}).catch(()=>{});
 </script>
 </body></html>
