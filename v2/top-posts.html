@@ -866,20 +866,21 @@ function fetchJSON(url){var opts={};
     var ctrl=new AbortController();opts.signal=ctrl.signal;
     setTimeout(function(){ctrl.abort();},7000);}
   return fetch(url,opts).then(function(r){return r.json();});}
-function fetchProfile(){
+function fetchProfile(tries){
   if(!document.querySelector('[data-followers],[data-following]'))return;
+  tries=tries||0;
+  function ok(f,fo){if(num(f)===null)return false;S.followers=num(f);
+    if(num(fo)!==null)S.following=num(fo);save();applyProfile();return true;}
   fetchJSON('https://api.fxtwitter.com/iamneo80').then(function(d){
-    var u=d&&d.user;if(!u||num(u.followers)===null)throw 0;
-    S.followers=num(u.followers);
-    if(num(u.following)!==null)S.following=num(u.following);
-    save();applyProfile();
+    var u=d&&d.user;if(!u||!ok(u.followers,u.following))throw 0;
   }).catch(function(){
     fetchJSON('https://api.vxtwitter.com/iamneo80').then(function(d){
-      if(!d||num(d.followers_count)===null)return;
-      S.followers=num(d.followers_count);
-      if(num(d.following_count)!==null)S.following=num(d.following_count);
-      save();applyProfile();
-    }).catch(function(){});});}
+      var u=(d&&d.user)||d||{};
+      if(!ok(u.followers_count!=null?u.followers_count:u.followers,
+             u.following_count!=null?u.following_count:u.following))throw 0;
+    }).catch(function(){
+      if(tries<3)setTimeout(function(){fetchProfile(tries+1);},4000*(tries+1));
+    });});}
 var inflight={};
 function fetchPostLive(id){
   if(inflight[id])return inflight[id];
