@@ -374,6 +374,11 @@ function load(){var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null');}
   }catch(e){}
   return s;}
 var S=load();
+/* Seed latest known profile counts only when nothing saved yet
+   (2026-12-31: followers 27155, following 372 via Vx). Live fetch
+   overwrites + saves when it succeeds; views/likes not seeded. */
+if(S.followers==null)S.followers=27155;
+if(S.following==null)S.following=372;
 function save(){S.updated=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   /* keep legacy keys in sync for any older page/root code */
