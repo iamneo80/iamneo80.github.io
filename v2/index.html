@@ -379,7 +379,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){[menu,box].
 <script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 
 <style id="close-blur-final">.lclose{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;-webkit-backdrop-filter:blur(12px) saturate(140%)!important;backdrop-filter:blur(12px) saturate(140%)!important}</style><style id="mtag-no-highlight">.menu .mtag{color:var(--mut)!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:none!important;border-radius:0!important;padding:0!important}</style><style id="mtag-est">.menu .mtag{font-size:12px!important;font-weight:700!important;letter-spacing:.35em!important;text-transform:uppercase!important}</style><style id="home-tag-est">.tag{letter-spacing:.35em!important;font-weight:700!important;text-transform:uppercase!important}</style><style id="est-mono">.menu .mtag,.tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important}.tag{color:var(--mut)!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:none!important;border-radius:0!important;padding:0!important}</style><style id="random-header-css">h1.random-long{font-size:clamp(46px,9vw,150px)!important}@media(max-width:640px){h1.random-long{font-size:13vw!important}}</style><script id="random-header">(function(){var h=document.querySelector('h1');if(!h)return;var pool=[[['Glad','serif'],["You're",'out'],['here.','']],[['Good','serif'],['To Have',''],['You Here.','']],[['Welcome.','serif'],['Take A Look',''],['Around.','']],[['Scroll In,','serif'],['Stay',''],['A While.','']],[['Step Into',''],['My <span class="serif">Creative</span>',''],['Space.','']]];var last=-1;try{last=+sessionStorage.getItem('neo-last-header');}catch(e){}var i;do{i=Math.floor(Math.random()*pool.length);}while(pool.length>1&&i===last);try{sessionStorage.setItem('neo-last-header',String(i));}catch(e){}h.classList.toggle('random-long',i>0);h.innerHTML=pool[i].map(function(l){return '<span class="ln"><span'+(l[1]?' class="'+l[1]+'"':'')+'>'+l[0]+'</span></span>';}).join('');})();</script><script id="neo-stats">
-/* Neo stats — ONE clean block per page (2026-12-30, efficiency pass 2026-12-31).
+/* Neo stats — ONE clean block per page. Stats-file system (2026-12-31):
+   stats.json (latest-at-save, same folder) renders FIRST and wins over
+   old localStorage; live Fx/Vx then overwrites. Efficiency pass below.
    Saved latest renders instantly; network refresh only when data is
    stale (>10 min), max 4 post fetches at once, 4s timeout, profile
    loser request aborted, totals id-list cached 6h, saves batched.
@@ -415,6 +417,7 @@ function load(){var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null');}
   }catch(e){}
   return s;}
 var S=load();
+var fileLoaded=false,fileTried=false; /* stats.json gate */
 /* Seed latest known profile counts only when nothing saved yet
    (2026-12-31: followers 27155, following 372 via Vx). Live fetch
    overwrites + saves when it succeeds; views/likes not seeded. */
@@ -438,6 +441,7 @@ function fresh(at){return !!at&&(Date.now()-at)<TTL;}
 function all(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
 function setText(sel,text){all(sel).forEach(function(el){el.textContent=text;});}
 function applyProfile(){
+  if(!fileTried)return; /* wait for stats.json, never flash old saved */
   setText('[data-followers]',S.followers!=null?fmt(S.followers):'—');
   setText('[data-following]',S.following!=null?fmt(S.following):'—');
   setText('[data-total-views]',S.totalViews!=null?fmt(S.totalViews)+'+':'—');
@@ -610,6 +614,33 @@ function fetchTotals(pageIds,force){
     else{S.allIds=ids;S.allIdsAt=Date.now();saveSoon();}
     return compute(ids);
   }).catch(function(){if(pageIds.length)compute(pageIds);});}
+
+function applyStatsFile(d){
+  fileTried=true;
+  if(!d||typeof d!=='object')return false;
+  fileLoaded=true;
+  if(num(d.followers)!==null)S.followers=num(d.followers);
+  if(num(d.following)!==null)S.following=num(d.following);
+  if(d.totals){
+    if(num(d.totals.views)!==null&&d.totals.views>0)S.totalViews=num(d.totals.views);
+    if(num(d.totals.likes)!==null&&d.totals.likes>0)S.totalLikes=num(d.totals.likes);}
+  if(d.posts)Object.keys(d.posts).forEach(function(id){
+    var fp=d.posts[id]||{},p=S.posts[id]||(S.posts[id]={});
+    if(num(fp.views)!==null&&fp.views>0)p.views=num(fp.views);
+    if(num(fp.likes)!==null)p.likes=num(fp.likes);
+    if(num(fp.retweets)!==null)p.retweets=num(fp.retweets);
+    if(num(fp.replies)!==null)p.replies=num(fp.replies);});
+  if(d.allIds&&d.allIds.length){S.allIds=d.allIds;S.allIdsAt=Date.now();}
+  /* persist file values so old localStorage (e.g. 9.93M) is replaced */
+  save();applyProfile();
+  pagePostIds().forEach(function(id){applyPost(id);});
+  resortIfNeeded();
+  return true;}
+function loadStatsFile(){
+  var bucket=Math.floor(Date.now()/3600000);
+  return fetchJSON('stats.json?v='+bucket)
+    .then(function(d){applyStatsFile(d);})
+    .catch(function(){fileTried=true;applyProfile();/* seed/saved path */});}
 function refresh(force){
   applyProfile();
   var ids=pagePostIds();
@@ -617,11 +648,12 @@ function refresh(force){
   function go(){fetchProfile(0,force);
     ids.forEach(function(id){fetchPost(id,force);});
     fetchTotals(ids,force);}
-  if(force)go();
-  else if(typeof requestIdleCallback!=='undefined')
-    requestIdleCallback(go,{timeout:1500});
-  else setTimeout(go,50);}
-window.__neoStats={fmt:fmt,refresh:refresh,
+  function live(){if(force)go();
+    else if(typeof requestIdleCallback!=='undefined')
+      requestIdleCallback(go,{timeout:1500});
+    else setTimeout(go,50);}
+  loadStatsFile().then(live,live);}
+window.__neoStats={fmt:fmt,refresh:refresh,applyStatsFile:applyStatsFile,state:function(){return S;},fileLoaded:function(){return fileLoaded;},
   savedPost:function(id){return S.posts[id]||null;},
   savePost:savePost};
 document.addEventListener('neo-stats-refresh',function(){refresh(true);});
