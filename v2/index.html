@@ -202,7 +202,7 @@ h1 .serif{font-size:1.25em;line-height:1.1}h1 .ln{overflow:visible}
 </style></head><body><div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Age verification">
 <div class="age">18<em>+</em></div>
 <p>This site links to adult content on X. You must be 18 or older to enter.</p>
-<div class="btns"><button class="btn fill" id="gate-yes" type="button">I am 18+</button><a class="btn line" href="https://www.google.com">Exit</a></div>
+<div class="btns"><button class="btn fill" id="gate-yes" type="button" onclick="try{sessionStorage.setItem('neo-age-ok','1')}catch(e){}document.getElementById('gate').remove();document.body.style.overflow=''">I am 18+</button><a class="btn line" href="https://www.google.com">Exit</a></div>
 <label class="rem"><input type="checkbox" id="gate-rem"> Remember me on this device</label>
 </div>
 <nav><a class="logo" href="index.html?v=131" style="text-decoration:none;color:inherit">Neo.</a><div class="links"><a class="on" href="index.html?v=131">Home</a><a href="about.html?v=131">About</a><a href="top-posts.html?v=131">Top Posts</a><a href="collections.html?v=131">Collections</a></div>
