@@ -328,7 +328,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){[menu,box].
 <script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 
 <style id="mtag-no-highlight">.menu .mtag{color:var(--mut)!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:none!important;border-radius:0!important;padding:0!important}</style><style id="mtag-est">.menu .mtag{font-size:12px!important;font-weight:700!important;letter-spacing:.35em!important;text-transform:uppercase!important}</style><style id="est-mono">.menu .mtag,.tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important}.tag{color:var(--mut)!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:none!important;border-radius:0!important;padding:0!important}</style><script id="neo-stats">
-/* Neo stats — ONE clean block per page (2026-12-30).
+/* Neo stats — ONE clean block per page (2026-12-30, efficiency pass 2026-12-31).
+   Saved latest renders instantly; network refresh only when data is
+   stale (>10 min), max 4 post fetches at once, 4s timeout, profile
+   loser request aborted, totals id-list cached 6h, saves batched.
    Rule: never show old/hardcoded numbers. Saved latest shows first;
    live Fx (Vx fallback) updates + saves; service down keeps saved
    latest; nothing saved = dash. Vx status has no views field, so a
@@ -376,6 +379,11 @@ function save(){S.updated=Date.now();
       if(p.views!=null||p.likes!=null)legacy[id]=fmt(p.views)+' views · '+fmt(p.likes)+' likes';});
     localStorage.setItem('neo-last-stats',JSON.stringify(legacy));
   }catch(e){}}
+var saveTimer=null;
+function saveSoon(){if(saveTimer)return;
+  saveTimer=setTimeout(function(){saveTimer=null;save();},300);}
+var TTL=10*60*1000;
+function fresh(at){return !!at&&(Date.now()-at)<TTL;}
 function all(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
 function setText(sel,text){all(sel).forEach(function(el){el.textContent=text;});}
 function applyProfile(){
@@ -439,39 +447,61 @@ function savePost(id,data){if(!id||!data)return null;
     var n=num(data[k]);if(n===null)return;
     if(k==='views'&&n<=0)return; /* never overwrite saved views with 0/missing */
     if(n<0)return;p[k]=n;});
-  save();applyPost(id);return p;}
+  p.at=Date.now();saveSoon();applyPost(id);return p;}
 var sortTimer=null;
 function resortIfNeeded(){if(sortTimer)return;
   sortTimer=setTimeout(function(){sortTimer=null;
     var btn=document.querySelector('.sortbar button[data-s="views"].is-on');
     if(btn)btn.click();},250);}
-function fetchJSON(url){var opts={};
+function fetchJSON(url,ctrl){
+  var opts={};
   if(typeof AbortController!=='undefined'){
-    var ctrl=new AbortController();opts.signal=ctrl.signal;
-    setTimeout(function(){ctrl.abort();},7000);}
+    ctrl=ctrl||new AbortController();opts.signal=ctrl.signal;
+    setTimeout(function(){try{ctrl.abort();}catch(e){}},4000);}
   return fetch(url,opts).then(function(r){return r.json();});}
-function fetchProfile(tries){
+function fetchProfile(tries,force){
   if(!document.querySelector('[data-followers],[data-following]'))return;
+  if(!force&&fresh(S.profileAt))return;
   tries=tries||0;
   var done=false,failed=0;
-  function ok(f,fo){if(done||num(f)===null)return false;done=true;
+  var ctrls=[null,null];
+  if(typeof AbortController!=='undefined')
+    ctrls=[new AbortController(),new AbortController()];
+  function ok(f,fo,win){if(done||num(f)===null)return false;done=true;
+    ctrls.forEach(function(c,i){if(c&&i!==win){try{c.abort();}catch(e){}}});
     S.followers=num(f);
-    if(num(fo)!==null)S.following=num(fo);save();applyProfile();return true;}
+    if(num(fo)!==null)S.following=num(fo);
+    S.profileAt=Date.now();save();applyProfile();return true;}
   function fail(){if(done)return;failed++;
-    if(failed>=2&&tries<3)
-      setTimeout(function(){fetchProfile(tries+1);},[3000,6000,10000][tries]);}
-  fetchJSON('https://api.fxtwitter.com/iamneo80').then(function(d){
-    var u=d&&d.user;if(!u||!ok(u.followers,u.following))fail();
+    if(failed>=2&&tries<1)
+      setTimeout(function(){fetchProfile(tries+1,force);},5000);}
+  fetchJSON('https://api.fxtwitter.com/iamneo80',ctrls[0]).then(function(d){
+    var u=d&&d.user;if(!u||!ok(u.followers,u.following,0))fail();
   }).catch(fail);
-  fetchJSON('https://api.vxtwitter.com/iamneo80').then(function(d){
+  fetchJSON('https://api.vxtwitter.com/iamneo80',ctrls[1]).then(function(d){
     var u=(d&&d.user)||d||{};
     if(!ok(u.followers_count!=null?u.followers_count:u.followers,
-           u.following_count!=null?u.following_count:u.following))fail();
+           u.following_count!=null?u.following_count:u.following,1))fail();
   }).catch(fail);}
-var inflight={};
-function fetchPostLive(id){
+var inflight={},poolQ=[],poolActive=0;
+function poolRun(fn){return new Promise(function(res){
+  poolQ.push({fn:fn,res:res});poolPump();});}
+function poolPump(){while(poolActive<4&&poolQ.length){
+  var job=poolQ.shift();poolActive++;
+  job.fn().then(function(v){poolActive--;job.res(v);poolPump();},
+                function(){poolActive--;job.res(null);poolPump();});}}
+function fetchPostLive(id,force){
   if(inflight[id])return inflight[id];
-  inflight[id]=fetchJSON('https://api.fxtwitter.com/iamneo80/status/'+id)
+  var cached=S.posts[id];
+  if(!force&&cached&&fresh(cached.at)){
+    return Promise.resolve({post:cached,
+      liveViews:cached.views!=null&&cached.views>0,
+      liveLikes:cached.likes!=null});}
+  inflight[id]=poolRun(function(){return fetchPostNet(id);})
+    .then(function(w){delete inflight[id];return w;});
+  return inflight[id];}
+function fetchPostNet(id){
+  return fetchJSON('https://api.fxtwitter.com/iamneo80/status/'+id)
     .then(function(d){var t=d&&d.tweet;
       if(!t||(num(t.views)===null&&num(t.likes)===null))throw 0;
       return {post:savePost(id,{views:t.views,likes:t.likes,
@@ -491,7 +521,7 @@ function fetchPostLive(id){
         .catch(function(){return {post:S.posts[id]||null,liveViews:false,liveLikes:false};});})
     .then(function(w){resortIfNeeded();return w;});
   return inflight[id];}
-function fetchPost(id){return fetchPostLive(id).then(function(w){return w.post;});}
+function fetchPost(id,force){return fetchPostLive(id,force).then(function(w){return w&&w.post;});}
 function pagePostIds(){var ids=[];
   function add(id){if(id&&ids.indexOf(id)<0)ids.push(id);}
   all('.vrow .item').forEach(function(a){
@@ -502,36 +532,48 @@ function pagePostIds(){var ids=[];
       ||el.getAttribute('data-views')||el.getAttribute('data-likes')
       ||el.getAttribute('data-mini'));});
   return ids;}
-function fetchTotals(pageIds){
+function fetchTotals(pageIds,force){
   if(!document.querySelector('[data-total-views],[data-total-likes]'))return;
-  fetch('all-works.html').then(function(r){return r.text();}).then(function(html){
-    var ids=[],re=/status\/(\d+)/g,m;
-    while((m=re.exec(html))){if(ids.indexOf(m[1])<0)ids.push(m[1]);}
-    if(!ids.length)ids=pageIds;
-    return Promise.all(ids.map(function(id){return fetchPostLive(id);}))
+  function compute(ids){
+    return Promise.all(ids.map(function(id){return fetchPostLive(id,force);}))
       .then(function(posts){
         var tv=0,tl=0,okV=0,okL=0;
         posts.forEach(function(w){var p=w&&w.post;if(!p)return;
           if(w.liveViews&&p.views!=null){tv+=p.views;okV++;}
           if(w.liveLikes&&p.likes!=null){tl+=p.likes;okL++;}});
-        /* only replace totals with a near-complete live sum;
+        /* only replace totals with a near-complete live/fresh sum;
            partial/down service keeps the saved latest total */
         var changed=false;
         if(ids.length&&okV>=ids.length*0.7){S.totalViews=tv;changed=true;}
         if(ids.length&&okL>=ids.length*0.7){S.totalLikes=tl;changed=true;}
-        if(changed){save();applyProfile();}});
-  }).catch(function(){});}
-function refresh(){
+        if(changed){S.totalsAt=Date.now();save();applyProfile();}});}
+  /* id list cached 6h: no all-works.html download on normal loads */
+  if(S.allIds&&S.allIds.length&&S.allIdsAt&&(Date.now()-S.allIdsAt)<6*3600*1000){
+    var ids=S.allIds.slice();
+    pageIds.forEach(function(id){if(ids.indexOf(id)<0)ids.push(id);});
+    compute(ids);return;}
+  fetch('all-works.html').then(function(r){return r.text();}).then(function(html){
+    var ids=[],re=/status\/(\d+)/g,m;
+    while((m=re.exec(html))){if(ids.indexOf(m[1])<0)ids.push(m[1]);}
+    if(!ids.length)ids=pageIds;
+    else{S.allIds=ids;S.allIdsAt=Date.now();saveSoon();}
+    return compute(ids);
+  }).catch(function(){if(pageIds.length)compute(pageIds);});}
+function refresh(force){
   applyProfile();
   var ids=pagePostIds();
   ids.forEach(function(id){applyPost(id);});
-  fetchProfile();
-  ids.forEach(function(id){fetchPost(id);});
-  fetchTotals(ids);}
+  function go(){fetchProfile(0,force);
+    ids.forEach(function(id){fetchPost(id,force);});
+    fetchTotals(ids,force);}
+  if(force)go();
+  else if(typeof requestIdleCallback!=='undefined')
+    requestIdleCallback(go,{timeout:1500});
+  else setTimeout(go,50);}
 window.__neoStats={fmt:fmt,refresh:refresh,
   savedPost:function(id){return S.posts[id]||null;},
   savePost:savePost};
-document.addEventListener('neo-stats-refresh',refresh);
+document.addEventListener('neo-stats-refresh',function(){refresh(true);});
 var savedBox=document.getElementById('saved-rows');
 if(savedBox&&typeof MutationObserver!=='undefined'){
   var pending=false;
