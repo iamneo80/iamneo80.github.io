@@ -507,7 +507,7 @@ function applyPost(id){
     if(!small){small=document.createElement('div');small.className='countsmall';
       small.style.cssText='font-size:12px;opacity:.55;margin-top:4px;display:none';
       var h=row.querySelector('h3');if(h)h.appendChild(small);}
-    small.textContent=metaText(p);});
+    small.textContent='';});
   all('.vrow .bmk').forEach(function(b){
     if(b.getAttribute('data-id')!==id)return;
     var row=b.closest?b.closest('.vrow'):null;if(!row)return;
